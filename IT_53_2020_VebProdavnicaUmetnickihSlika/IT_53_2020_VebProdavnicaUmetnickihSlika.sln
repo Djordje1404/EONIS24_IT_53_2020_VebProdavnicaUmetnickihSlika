@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34714.143
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IT_53_2020_VebProdavnicaUmetnickihSlika", "IT_53_2020_VebProdavnicaUmetnickihSlika\IT_53_2020_VebProdavnicaUmetnickihSlika.csproj", "{1C98B356-C01D-494A-A4E3-32528E8E0759}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1C98B356-C01D-494A-A4E3-32528E8E0759}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1C98B356-C01D-494A-A4E3-32528E8E0759}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1C98B356-C01D-494A-A4E3-32528E8E0759}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1C98B356-C01D-494A-A4E3-32528E8E0759}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FB1183AB-5290-48F5-824D-5CFF4C7AD21E}
+	EndGlobalSection
+EndGlobal

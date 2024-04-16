@@ -1,0 +1,6 @@
+@IT_53_2020_VebProdavnicaUmetnickihSlika_HostAddress = http://localhost:5163
+
+GET {{IT_53_2020_VebProdavnicaUmetnickihSlika_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
