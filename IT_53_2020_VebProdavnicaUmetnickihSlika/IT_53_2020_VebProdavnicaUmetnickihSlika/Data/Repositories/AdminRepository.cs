@@ -12,5 +12,10 @@ namespace IT_53_2020_VebProdavnicaUmetnickihSlika.Data.Repositories
             _dbContext = dbContext;
         }
         //commit test
+
+        public void Update(Admin obj)
+        {
+            _dbContext.Admins.Update(obj);
+        }
     }
 }
