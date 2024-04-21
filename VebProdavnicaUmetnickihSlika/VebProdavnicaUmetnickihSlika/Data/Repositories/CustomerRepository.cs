@@ -92,6 +92,54 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories
             
         }
 
+        public IEnumerable<Customer> FindCustomers(string? firstName, string? lastName, string? state, string? city, string? street, string? postalCode, string? email, string? phone)
+        {
+            var customers = context.Customers.AsQueryable();
+
+            if (!string.IsNullOrEmpty(firstName))
+            {
+                customers = customers.Where(a => a.FirstName == firstName);
+            }
+
+            if (!string.IsNullOrEmpty(lastName))
+            {
+                customers = customers.Where(a => a.LastName == lastName);
+            }
+
+            if (!string.IsNullOrEmpty(state))
+            {
+                customers = customers.Where(a => a.State == state);
+            }
+
+            if (!string.IsNullOrEmpty(city))
+            {
+                customers = customers.Where(a => a.City == city);
+            }
+
+            if (!string.IsNullOrEmpty(street))
+            {
+                customers = customers.Where(a => a.StreetAddress == street);
+            }
+
+            if (!string.IsNullOrEmpty(postalCode))
+            {
+                customers = customers.Where(a => a.PostalCode == postalCode);
+            }
+
+            if (!string.IsNullOrEmpty(email))
+            {
+                customers = customers.Where(a => a.Email == email);
+            }
+
+            if (!string.IsNullOrEmpty(phone))
+            {
+                customers = customers.Where(a => a.PhoneNumber == phone);
+            }
+
+
+            return customers.ToList();
+        }
+
         //private Tuple<string, string> HashPassword(string password)
         //{
         //    var sBytes = new byte[password.Length];

@@ -68,6 +68,20 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
             return Ok(mapper.Map<AdminDto>(admin));
         }
 
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [HttpGet("search")]
+        public IActionResult Search(String? firstName, String? lastName, String? state, String? city, String? street, String? postalCode, String? email, String? phone)
+        {
+            var admins = adminRepository.FindAdmins(firstName, lastName, state, city, street, postalCode, email, phone);
+            if (admins == null || !admins.Any())
+            {
+                return NotFound();
+            }
+
+            return Ok(admins);
+        }
+
         [HttpPost]
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status201Created)]

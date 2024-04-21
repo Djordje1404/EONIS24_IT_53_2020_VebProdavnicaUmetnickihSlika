@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 using VebProdavnicaUmetnickihSlika.Data;
 using VebProdavnicaUmetnickihSlika.Data.Repositories;
 using VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository;
@@ -28,6 +30,28 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories
         {
             var artist = GetArtistById(artistId);
             context.Remove(artist);
+        }
+
+        public IEnumerable<Artist> FindArtists(String? firstName, String? lastName, DateTime? dateOfBirth)
+        {
+            var artists = context.Artists.AsQueryable();
+
+           if (!string.IsNullOrEmpty(firstName))
+            {
+                artists = artists.Where(a => a.ArtistFirstName == firstName);
+            }
+
+            if (!string.IsNullOrEmpty(lastName))
+            {
+                artists = artists.Where(a => a.ArtistLastName == lastName);
+            }
+
+            if (dateOfBirth != null)
+            {
+                artists = artists.Where(a => a.DateOfBirth == dateOfBirth);
+            }
+
+            return artists.ToList();
         }
 
         public Artist GetArtistById(Guid artistId)

@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
 using VebProdavnicaUmetnickihSlika.Models.DTO;
+using VebProdavnicaUmetnickihSlika.Data.Repositories;
 
 namespace VebProdavnicaUmetnickihSlika.Controllers
 {
@@ -59,6 +60,25 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 return NotFound();
             }
             return Ok(mapper.Map<OrderHeaderDto>(orderHeader));
+        }
+
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [HttpGet("search")]
+        public IActionResult Search(Guid? adminId, Guid? customerId, DateTime? orderDate, DateTime? shippingDate,
+                                                decimal? orderTotal, OrderStatusEnum? orderStatus, PaymentMethodEnum? paymentMethod,
+                                                PaymentStatusEnum? paymentStatus, DateTime? paymentDate, String? trackingNumber, String? carrier,
+                                                String? phone, String? street, String? city, String? state)
+        {
+            var orderHeaders = orderHeaderRepository.FindOrderHeaders(adminId, customerId, orderDate, shippingDate, orderTotal,
+                                                                      orderStatus, paymentMethod, paymentStatus, paymentDate, 
+                                                                      trackingNumber, carrier, phone, street, city, state);
+            if (orderHeaders == null || !orderHeaders.Any())
+            {
+                return NotFound();
+            }
+
+            return Ok(orderHeaders);
         }
 
         [HttpPost]

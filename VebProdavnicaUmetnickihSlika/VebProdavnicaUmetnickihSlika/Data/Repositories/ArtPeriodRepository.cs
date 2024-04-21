@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using System.IO;
+using System.Numerics;
 using VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository;
 using VebProdavnicaUmetnickihSlika.Models;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
@@ -26,6 +28,28 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories
         {
             var artPeriod = GetArtPeriodById(artPeriodId);
             context.Remove(artPeriod);
+        }
+
+        public IEnumerable<ArtPeriod> FindArtPeriods(string? name, DateTime? start, DateTime? end)
+        {
+            var artPeriods = context.ArtPeriods.AsQueryable();
+
+            if (!string.IsNullOrEmpty(name))
+            {
+                artPeriods = artPeriods.Where(a => a.ArtPeriodName == name);
+            }
+
+            if (!string.IsNullOrEmpty(start.ToString()))
+            {
+                artPeriods = artPeriods.Where(a => a.StartDate == start);
+            }
+
+            if (!string.IsNullOrEmpty(end.ToString()))
+            {
+                artPeriods = artPeriods.Where(a => a.EndDate == end);
+            }
+
+            return artPeriods.ToList();
         }
 
         public ArtPeriod GetArtPeriodById(Guid artPeriodId)

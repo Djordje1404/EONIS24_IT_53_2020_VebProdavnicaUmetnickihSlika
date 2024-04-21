@@ -126,6 +126,54 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories
             //i kada promenimo taj objekat i odradimo SaveChanges sve izmene će biti perzistirane
         }
 
+        public IEnumerable<Admin> FindAdmins(string? firstName, string? lastName, string? state, string? city, string? street, string? postalCode, string? email, string? phone)
+        {
+            var admins = context.Admins.AsQueryable();
+
+            if (!string.IsNullOrEmpty(firstName))
+            {
+                admins = admins.Where(a => a.FirstName == firstName);
+            }
+
+            if (!string.IsNullOrEmpty(lastName))
+            {
+                admins = admins.Where(a => a.LastName == lastName);
+            }
+
+            if (!string.IsNullOrEmpty(state))
+            {
+                admins = admins.Where(a => a.State == state);
+            }
+
+            if (!string.IsNullOrEmpty(city))
+            {
+                admins = admins.Where(a => a.City == city);
+            }
+
+            if (!string.IsNullOrEmpty(street))
+            {
+                admins = admins.Where(a => a.StreetAddress == street);
+            }
+
+            if (!string.IsNullOrEmpty(postalCode))
+            {
+                admins = admins.Where(a => a.PostalCode == postalCode);
+            }
+
+            if (!string.IsNullOrEmpty(email))
+            {
+                admins = admins.Where(a => a.Email == email);
+            }
+
+            if (!string.IsNullOrEmpty(phone))
+            {
+                admins = admins.Where(a => a.PhoneNumber == phone);
+            }
+            
+
+            return admins.ToList();
+        }
+
         //public Tuple<string, string> HashPassword(string password)
         //{
         //    var sBytes = new byte[password.Length];

@@ -16,5 +16,7 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
         void DeleteProduct(Guid productId);
 
         bool SaveChanges();
+
+        IEnumerable<Product> FindProducts(String? name, String? code, String? technique, int? stock, Guid? artPeriodId, Guid? coverTypeId, Guid? artistId );
     }
 }

@@ -1,4 +1,5 @@
-﻿using VebProdavnicaUmetnickihSlika.Models;
+﻿using System.Linq.Expressions;
+using VebProdavnicaUmetnickihSlika.Models;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
 
 namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
@@ -16,5 +17,7 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
         void DeleteArtist(Guid artistId);
 
         bool SaveChanges();
+
+        IEnumerable<Artist> FindArtists(String? firstName, String? lastName, DateTime? dateOfBirth);
     }
 }

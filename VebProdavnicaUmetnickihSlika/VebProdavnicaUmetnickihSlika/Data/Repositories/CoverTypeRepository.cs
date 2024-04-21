@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using System.IO;
+using System.Numerics;
 using VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository;
 using VebProdavnicaUmetnickihSlika.Models;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
@@ -26,6 +28,19 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories
         {
             var coverType = GetCoverTypeById(coverTypeId);
             context.Remove(coverType);
+        }
+
+        public IEnumerable<CoverType> FindCoverType(string? name)
+        {
+            var covers = context.CoverTypes.AsQueryable();
+
+            if (!string.IsNullOrEmpty(name))
+            {
+                covers = covers.Where(a => a.Name == name);
+            }
+
+
+            return covers.ToList();
         }
 
         public CoverType GetCoverTypeById(Guid coverTypeId)

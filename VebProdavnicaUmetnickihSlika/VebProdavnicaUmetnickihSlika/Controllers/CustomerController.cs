@@ -62,6 +62,20 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
             return Ok(mapper.Map<CustomerDto>(customer));
         }
 
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [HttpGet("search")]
+        public IActionResult Search(String? firstName, String? lastName, String? state, String? city, String? street, String? postalCode, String? email, String? phone)
+        {
+            var customers = customerRepository.FindCustomers(firstName, lastName, state, city, street, postalCode, email, phone);
+            if (customers == null || !customers.Any())
+            {
+                return NotFound();
+            }
+
+            return Ok(customers);
+        }
+
         [HttpPost]
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status201Created)]

@@ -1,4 +1,5 @@
-﻿using VebProdavnicaUmetnickihSlika.Models;
+﻿using System.Data;
+using VebProdavnicaUmetnickihSlika.Models;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
 
 namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
@@ -16,5 +17,7 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
         void DeleteArtPeriod(Guid artPeriodId);
 
         bool SaveChanges();
+
+        IEnumerable<ArtPeriod> FindArtPeriods(String? name, DateTime? start, DateTime? end);
     }
 }

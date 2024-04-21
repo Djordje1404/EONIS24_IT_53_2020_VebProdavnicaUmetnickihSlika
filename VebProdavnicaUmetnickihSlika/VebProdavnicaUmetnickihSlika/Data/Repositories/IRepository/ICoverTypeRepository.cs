@@ -16,5 +16,6 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
         void DeleteCoverType(Guid coverTypeId);
 
         bool SaveChanges();
+        IEnumerable<CoverType> FindCoverType(String? name);
     }
 }

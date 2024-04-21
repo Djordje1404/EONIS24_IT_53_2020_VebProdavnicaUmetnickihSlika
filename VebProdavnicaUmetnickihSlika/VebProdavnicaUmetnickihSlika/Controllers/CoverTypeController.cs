@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
 using VebProdavnicaUmetnickihSlika.Models.DTO;
+using VebProdavnicaUmetnickihSlika.Data.Repositories;
 
 namespace VebProdavnicaUmetnickihSlika.Controllers
 {
@@ -58,6 +59,20 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 return NotFound();
             }
             return Ok(mapper.Map<CoverTypeDto>(coverType));
+        }
+
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [HttpGet("search")]
+        public IActionResult Search(String? name)
+        {
+            var covers = coverTypeRepository.FindCoverType(name);
+            if (covers == null || !covers.Any())
+            {
+                return NotFound();
+            }
+
+            return Ok(covers);
         }
 
         [HttpPost]

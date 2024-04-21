@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
 using VebProdavnicaUmetnickihSlika.Models.DTO;
+using VebProdavnicaUmetnickihSlika.Data.Repositories;
 
 namespace VebProdavnicaUmetnickihSlika.Controllers
 {
@@ -59,6 +60,20 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 return NotFound();
             }
             return Ok(mapper.Map<OrderDetailDto>(orderDetail));
+        }
+
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [HttpGet("search")]
+        public IActionResult Search(Guid? orderId, Guid? productId, int? quantity)
+        {
+            var orderDetails = orderDetailRepository.FindOrderDetails(orderId, productId, quantity);
+            if (orderDetails == null || !orderDetails.Any())
+            {
+                return NotFound();
+            }
+
+            return Ok(orderDetails);
         }
 
         [HttpPost]

@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
 using VebProdavnicaUmetnickihSlika.Models.DTO;
+using VebProdavnicaUmetnickihSlika.Data.Repositories;
 
 namespace VebProdavnicaUmetnickihSlika.Controllers
 {
@@ -58,6 +59,20 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 return NotFound();
             }
             return Ok(mapper.Map<ArtPeriodDto>(artPeriod));
+        }
+
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [HttpGet("search")]
+        public IActionResult Search(String? name, DateTime? start, DateTime? end)
+        {
+            var artPeriods = artPeriodRepository.FindArtPeriods(name, start, end);
+            if (artPeriods == null || !artPeriods.Any())
+            {
+                return NotFound();
+            }
+
+            return Ok(artPeriods);
         }
 
         [HttpPost]

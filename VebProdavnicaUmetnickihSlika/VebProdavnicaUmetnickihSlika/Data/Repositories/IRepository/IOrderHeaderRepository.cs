@@ -18,5 +18,10 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
         void DeleteOrderHeader(Guid orderId);
 
         bool SaveChanges();
+
+        IEnumerable<OrderHeader> FindOrderHeaders(Guid? adminId, Guid? customerId, DateTime? orderDate, DateTime? shippingDate, 
+                                                decimal? orderTotal, OrderStatusEnum? orderStatus, PaymentMethodEnum? paymentMethod, 
+                                                PaymentStatusEnum? paymentStatus, DateTime? paymentDate, String? trackingNumber, String? carrier, 
+                                                String? phone, String? street, String? city, String? state);
     }
 }
