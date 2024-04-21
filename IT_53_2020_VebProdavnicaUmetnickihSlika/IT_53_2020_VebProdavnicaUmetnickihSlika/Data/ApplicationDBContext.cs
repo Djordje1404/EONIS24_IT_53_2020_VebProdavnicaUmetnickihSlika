@@ -7,8 +7,10 @@ namespace IT_53_2020_VebProdavnicaUmetnickihSlika.Data
 {
     public class ApplicationDBContext : IdentityDbContext
     {
-        public ApplicationDBContext(DbContextOptions<ApplicationDBContext> options) : base(options) 
-        { 
+        private readonly IConfiguration configuration;
+        public ApplicationDBContext(DbContextOptions<ApplicationDBContext> options, IConfiguration configuration) : base(options)
+        {
+            this.configuration = configuration;
         }
 
         public DbSet<Artist> Artists { get; set; }
@@ -21,10 +23,11 @@ namespace IT_53_2020_VebProdavnicaUmetnickihSlika.Data
         public DbSet<OrderDetail> OrdersDetails { get; set; }
         public DbSet<Product> Products { get; set; }
 
-        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        //{
-        //    optionsBuilder.UseSqlServer(configuration.GetConnectionString(""));
-        //}
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            optionsBuilder.UseSqlServer(configuration.GetConnectionString("ArtWebShopDB"));
+        }
+
 
     }
 }

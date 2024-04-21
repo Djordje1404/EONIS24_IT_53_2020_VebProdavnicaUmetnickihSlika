@@ -8,15 +8,15 @@ namespace IT_53_2020_VebProdavnicaUmetnickihSlika.Models
         [Key]
         public int OrderId { get; set; }
 
-        [Required]
-        public string EmployeeId { get; set; }
-        [ForeignKey("EmployeeId")]
-        public Employee Employee { get; set; }
+        //[Required]
+        //public string EmployeeId { get; set; }
+        //[ForeignKey("EmployeeId")]
+        //public Employee? Employee { get; set; }
 
-        [Required]
-        public string CustomerId {  get; set; }
-        [ForeignKey("CustomerId")]
-        public Customer Customer { get; set; }
+        ////[Required]
+        //public string CustomerId {  get; set; }
+        //[ForeignKey("CustomerId")]
+        //public Customer? Customer { get; set; }
 
         [Required]
         public DateTime OrderDate { get; set; }

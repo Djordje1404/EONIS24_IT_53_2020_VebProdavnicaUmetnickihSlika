@@ -13,7 +13,7 @@ namespace IT_53_2020_VebProdavnicaUmetnickihSlika.Controllers
     [Route("api/admins")]
     [ApiController]
     [Produces("application/json", "application/xml")]
-    [Authorize(Roles = SD.Role_Admin)]
+    //[Authorize(Roles = SD.Role_Admin)]
     public class AdminController : ControllerBase
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -40,10 +40,19 @@ namespace IT_53_2020_VebProdavnicaUmetnickihSlika.Controllers
             }
             return Ok(admins);
         }
+        //public ActionResult<List<Admin>> GetAdmins()
+        //{
+        //    var admins = _unitOfWork.Admin.GetAdmins();
+        //    if (admins == null)
+        //    {
+        //        return NoContent();
+        //    }
+        //    return Ok(admins);
+        //}
 
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        [HttpGet("{AdminId}")]
+        [HttpGet("{Id}")]
         public ActionResult<Admin> GetAdmin(Guid Id)
         {
             var admin = _unitOfWork.Admin.GetById(Id);

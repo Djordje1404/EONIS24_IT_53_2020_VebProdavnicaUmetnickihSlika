@@ -1,0 +1,149 @@
+﻿using AutoMapper;
+using VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository;
+using VebProdavnicaUmetnickihSlika.Models;
+using VebProdavnicaUmetnickihSlika.Utility;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using VebProdavnicaUmetnickihSlika.Models.Confirmation;
+using VebProdavnicaUmetnickihSlika.Models.DTO;
+
+namespace VebProdavnicaUmetnickihSlika.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    [Produces("application/json", "application/xml")]
+    [Authorize(Roles = "Admin, Customer")]
+    public class OrderDetailController : ControllerBase
+    {
+        private readonly IOrderDetailRepository orderDetailRepository;
+        private readonly LinkGenerator linkGenerator;
+        private readonly IMapper mapper;
+        //private readonly IService service;
+
+        public OrderDetailController(IOrderDetailRepository orderDetailRepository, LinkGenerator linkGenerator, IMapper mapper)
+        {
+            this.orderDetailRepository = orderDetailRepository;
+            this.linkGenerator = linkGenerator;
+            this.mapper = mapper;
+            //service;
+        }
+
+        [HttpGet]
+        [HttpHead]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        public ActionResult<List<OrderDetailDto>> GetOrderDetails()
+        {
+            var orderDetails = orderDetailRepository.GetOrderDetails();
+
+            if (orderDetails == null)
+            {
+                return NoContent();
+            }
+
+            return Ok(mapper.Map<List<OrderDetailDto>>(orderDetails));
+
+
+        }
+
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [HttpGet("{orderDetailId}")]
+        public ActionResult<OrderDetailDto> GetOrderDetail(Guid orderDetailId)
+        {
+            var orderDetail = orderDetailRepository.GetOrderDetailById(orderDetailId);
+
+            if (orderDetail == null)
+            {
+                return NotFound();
+            }
+            return Ok(mapper.Map<OrderDetailDto>(orderDetail));
+        }
+
+        [HttpPost]
+        [Consumes("application/json")]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public ActionResult<OrderDetailConfirmationDto> CreateOrderDetail([FromBody] OrderDetailCreationDto orderDetail)
+        {
+            try
+            {
+                OrderDetail orderDetailEntity = mapper.Map<OrderDetail>(orderDetail);
+                OrderDetailConfirmation confirmation = orderDetailRepository.CreateOrderDetail(orderDetailEntity);
+                orderDetailRepository.SaveChanges();
+
+                string location = linkGenerator.GetPathByAction("GetOrderDetail", "OrderDetail", new { orderDetailId = confirmation.OrderDetailId });
+
+                return Created(location, mapper.Map<OrderDetailConfirmationDto>(confirmation));
+            }
+
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, "Create error" + ex.ToString());
+            }
+        }
+
+        [HttpPut]
+        [Consumes("application/json")]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public ActionResult<OrderDetailDto> UpdateOrderDetail(OrderDetailUpdateDto orderDetail)
+        {
+            try
+            {
+                var oldOrderDetail = orderDetailRepository.GetOrderDetailById(orderDetail.OrderDetailId);
+                if (oldOrderDetail == null)
+                {
+                    return NotFound();
+                }
+                OrderDetail orderDetailEntity = mapper.Map<OrderDetail>(orderDetail);
+                mapper.Map(orderDetailEntity, oldOrderDetail);
+                orderDetailRepository.SaveChanges();
+                return Ok(mapper.Map<OrderDetailDto>(oldOrderDetail));
+            }
+
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, "Update error");
+            }
+        }
+
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpDelete("{orderDetailId}")]
+        public IActionResult DeleteOrderDetail(Guid orderDetailId)
+        {
+            try
+            {
+                var orderDetail = orderDetailRepository.GetOrderDetailById(orderDetailId);
+
+                if (orderDetail == null)
+                {
+                    return NotFound();
+                }
+
+                orderDetailRepository.DeleteOrderDetail(orderDetailId);
+                orderDetailRepository.SaveChanges();
+                return NoContent();
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, "Delete error");
+            }
+        }
+
+        [HttpOptions]
+        [AllowAnonymous]
+        public IActionResult GetOrderDetailOptions()
+        {
+            Response.Headers.Add("Allow", "GET, POST, PUT, DELETE");
+            return Ok();
+        }
+
+
+
+    }
+}

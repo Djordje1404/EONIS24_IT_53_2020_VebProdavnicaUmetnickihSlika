@@ -19,9 +19,6 @@ namespace IT_53_2020_VebProdavnicaUmetnickihSlika.Data.Repositories
             OrderDetail = new OrderDetailRepository(_dbContext);
             OrderHeader = new OrderHeaderRepository(_dbContext);
             Product = new ProductRepository(_dbContext);
-
-
-
         }
 
         public IAdminRepository Admin { get; private set; }

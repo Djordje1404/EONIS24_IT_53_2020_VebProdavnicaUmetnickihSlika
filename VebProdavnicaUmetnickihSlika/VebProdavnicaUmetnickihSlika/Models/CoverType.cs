@@ -1,0 +1,14 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace VebProdavnicaUmetnickihSlika.Models
+{
+    public class CoverType
+    {
+        [Key]
+        public Guid CoverTypeId { get; set; }
+        [Display(Name = "Cover Type")]
+        [Required]
+        public string Name { get; set;}
+        public string Description { get; set;}
+    }
+}

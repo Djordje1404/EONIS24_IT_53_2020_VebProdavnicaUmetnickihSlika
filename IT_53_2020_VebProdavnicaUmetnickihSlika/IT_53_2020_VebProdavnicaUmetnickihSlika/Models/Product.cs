@@ -30,20 +30,20 @@ namespace IT_53_2020_VebProdavnicaUmetnickihSlika.Models
 
         public string Technique { get; set; }
 
-        [Required]
+        //[Required]
         public int ArtPeriodId { get; set; }
         [ForeignKey("ArtPeriodId")]
-        public ArtPeriod ArtPeriod { get; set; }
+        public ArtPeriod? ArtPeriod { get; set; }
 
-        [Required]
+        //[Required]
         public int CoverTypeId { get; set; }
         [ForeignKey("CoverTypeId")]
-        public CoverType CoverType { get; set; }
+        public CoverType? CoverType { get; set; }
 
-        [Required]
+        //[Required]
         public int ArtistId { get; set; }
         [ForeignKey("ArtistId")]
-        public Artist Artist { get; set;}
+        public Artist? Artist { get; set;}
 
     }
 }

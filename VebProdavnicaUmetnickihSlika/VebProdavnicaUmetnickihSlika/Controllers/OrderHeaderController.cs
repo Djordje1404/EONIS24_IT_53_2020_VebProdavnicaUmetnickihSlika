@@ -1,0 +1,149 @@
+﻿using AutoMapper;
+using VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository;
+using VebProdavnicaUmetnickihSlika.Models;
+using VebProdavnicaUmetnickihSlika.Utility;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using VebProdavnicaUmetnickihSlika.Models.Confirmation;
+using VebProdavnicaUmetnickihSlika.Models.DTO;
+
+namespace VebProdavnicaUmetnickihSlika.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    [Produces("application/json", "application/xml")]
+    [Authorize(Roles = "Admin, Customer")]
+    public class OrderHeaderController : ControllerBase
+    {
+        private readonly IOrderHeaderRepository orderHeaderRepository;
+        private readonly LinkGenerator linkGenerator;
+        private readonly IMapper mapper;
+        //private readonly IService service;
+
+        public OrderHeaderController(IOrderHeaderRepository orderHeaderRepository, LinkGenerator linkGenerator, IMapper mapper)
+        {
+            this.orderHeaderRepository = orderHeaderRepository;
+            this.linkGenerator = linkGenerator;
+            this.mapper = mapper;
+            //service;
+        }
+
+        [HttpGet]
+        [HttpHead]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        public ActionResult<List<OrderHeaderDto>> GetOrderHeaders()
+        {
+            var orderHeaders = orderHeaderRepository.GetOrderHeaders();
+
+            if (orderHeaders == null)
+            {
+                return NoContent();
+            }
+
+            return Ok(mapper.Map<List<OrderHeaderDto>>(orderHeaders));
+
+
+        }
+
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [HttpGet("{orderId}")]
+        public ActionResult<OrderHeaderDto> GetOrderHeader(Guid orderId)
+        {
+            var orderHeader = orderHeaderRepository.GetOrderHeaderById(orderId);
+
+            if (orderHeader == null)
+            {
+                return NotFound();
+            }
+            return Ok(mapper.Map<OrderHeaderDto>(orderHeader));
+        }
+
+        [HttpPost]
+        [Consumes("application/json")]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public ActionResult<OrderHeaderConfirmationDto> CreateOrderHeader([FromBody] OrderHeaderCreationDto orderHeader)
+        {
+            try
+            {
+                OrderHeader orderHeaderEntity = mapper.Map<OrderHeader>(orderHeader);
+                OrderHeaderConfirmation confirmation = orderHeaderRepository.CreateOrderHeader(orderHeaderEntity);
+                orderHeaderRepository.SaveChanges();
+
+                string location = linkGenerator.GetPathByAction("GetOrderHeader", "OrderHeader", new { orderId = confirmation.OrderId });
+
+                return Created(location, mapper.Map<OrderHeaderConfirmationDto>(confirmation));
+            }
+
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, "Create error" + ex.ToString());
+            }
+        }
+
+        [HttpPut]
+        [Consumes("application/json")]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public ActionResult<OrderHeaderDto> UpdateOrderHeader(OrderHeaderUpdateDto orderHeader)
+        {
+            try
+            {
+                var oldOrderHeader = orderHeaderRepository.GetOrderHeaderById(orderHeader.OrderId);
+                if (oldOrderHeader == null)
+                {
+                    return NotFound();
+                }
+                OrderHeader orderHeaderEntity = mapper.Map<OrderHeader>(orderHeader);
+                mapper.Map(orderHeaderEntity, oldOrderHeader);
+                orderHeaderRepository.SaveChanges();
+                return Ok(mapper.Map<OrderHeaderDto>(oldOrderHeader));
+            }
+
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, "Update error");
+            }
+        }
+
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpDelete("{orderId}")]
+        public IActionResult DeleteOrderHeader(Guid orderId)
+        {
+            try
+            {
+                var orderHeader = orderHeaderRepository.GetOrderHeaderById(orderId);
+
+                if (orderHeader == null)
+                {
+                    return NotFound();
+                }
+
+                orderHeaderRepository.DeleteOrderHeader(orderId);
+                orderHeaderRepository.SaveChanges();
+                return NoContent();
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, "Delete error");
+            }
+        }
+
+        [HttpOptions]
+        [AllowAnonymous]
+        public IActionResult GetOrderHeaderOptions()
+        {
+            Response.Headers.Add("Allow", "GET, POST, PUT, DELETE");
+            return Ok();
+        }
+
+
+
+    }
+}

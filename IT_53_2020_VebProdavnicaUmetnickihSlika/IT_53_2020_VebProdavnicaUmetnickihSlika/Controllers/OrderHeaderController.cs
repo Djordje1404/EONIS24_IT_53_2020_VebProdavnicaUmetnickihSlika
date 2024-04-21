@@ -12,7 +12,7 @@ namespace IT_53_2020_VebProdavnicaUmetnickihSlika.Controllers
     [ApiController]
     [Produces("application/json", "application/xml")]
     [Authorize]
-    public class OrderHeaderController : ControllerBase
+    public class OrderHeaderController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly LinkGenerator _linkGenerator;
@@ -42,9 +42,10 @@ namespace IT_53_2020_VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("{OrderHeaderId}")]
-        public ActionResult<OrderHeader> GetOrderHeader(Guid Id)
+        public ActionResult<OrderHeader> GetOrderHeader(int? Id) //int? -> Guid
         {
-            var orderHeader = _unitOfWork.OrderHeader.GetById(Id);
+            //var orderHeader = _unitOfWork.OrderHeader.GetById(Id);
+            var orderHeader = _unitOfWork.OrderHeader.GetFirstOrDefault(u => u.OrderId == Id, includeProperties: "OrderDetails, Employee"); // Ukljucuje OrderDetails i Employee
             if (orderHeader == null)
             {
                 return NoContent();

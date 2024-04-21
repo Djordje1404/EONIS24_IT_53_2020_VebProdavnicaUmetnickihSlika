@@ -1,5 +1,6 @@
 ﻿using IT_53_2020_VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository;
 using IT_53_2020_VebProdavnicaUmetnickihSlika.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace IT_53_2020_VebProdavnicaUmetnickihSlika.Data.Repositories
 {
@@ -11,6 +12,12 @@ namespace IT_53_2020_VebProdavnicaUmetnickihSlika.Data.Repositories
         {
             _dbContext = dbContext;
         }
+
+        public List<Admin> GetAdmins()
+        {
+            return _dbContext.Admins.ToList();
+        }
+
         //commit test
 
         public void Update(Admin obj)

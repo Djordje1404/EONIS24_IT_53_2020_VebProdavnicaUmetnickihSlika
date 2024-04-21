@@ -8,15 +8,15 @@ namespace IT_53_2020_VebProdavnicaUmetnickihSlika.Models
         [Key]
         public int OrderDetailId { get; set; }
         
-        [Required]
+        //[Required]
         public int OrderId { get; set; }
         [ForeignKey("OrderId")]
         public OrderHeader Order { get; set; }
 
-        [Required]
+        //[Required]
         public int ProductId { get; set; }
         [ForeignKey("ProductId")]
-        public Product Product { get; set; }
+        public Product? Product { get; set; }
         
         public int Quantity { get; set; }
         public double Price { get; set; }

@@ -22,11 +22,11 @@ namespace IT_53_2020_VebProdavnicaUmetnickihSlika.Data.Repositories
         public IEnumerable<T> GetAll(Expression<Func<T, bool>>? filter = null, string? includeProperties = null)
         {
             IQueryable<T> query = _dbSet;
-            if(filter != null)
+            if (filter != null)
             {
                 query = query.Where(filter);
             }
-            if(includeProperties != null)
+            if (includeProperties != null)
             {
                 foreach (var includeProp in includeProperties.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
                 {
@@ -35,6 +35,14 @@ namespace IT_53_2020_VebProdavnicaUmetnickihSlika.Data.Repositories
             }
             return query.ToList();
         }
+        //public List<T> GetAll2(Expression<Func<T, bool>>? filter = null, string? includeProperties = null)
+        //{
+        //    List<T> query = _dbSet.ToList();
+           
+
+        //    return query.ToList<T>(); // Eksplicitna konverzija u List<T>
+        //}
+
 
         public T GetById(object id)
         {
