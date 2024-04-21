@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Sieve.Attributes;
+using System.ComponentModel.DataAnnotations;
 
 namespace VebProdavnicaUmetnickihSlika.Models
 {
@@ -7,9 +8,9 @@ namespace VebProdavnicaUmetnickihSlika.Models
         [Key]
         public Guid ArtistId { get; set; }
         [Required]
-        public string ArtistFirstName { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public string ArtistFirstName { get; set; }
         [Required]
-        public string ArtistLastName { get; set; }
-        public DateTime? DateOfBirth { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public string ArtistLastName { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public DateTime? DateOfBirth { get; set; }
     }
 }

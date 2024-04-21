@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Sieve.Services;
+
 //using Sieve.Services;
 using Swashbuckle.AspNetCore.Filters;
 using System.Text;
@@ -43,6 +45,8 @@ builder.Services.AddAuthentication().AddJwtBearer(options =>
                 builder.Configuration.GetSection("AppSettings:Token").Value!))
     };
 });
+
+builder.Services.AddSingleton<SieveProcessor>();
 
 builder.Services.AddScoped<IAdminRepository, AdminRepository>();
 builder.Services.AddScoped<IArtistRepository, ArtistRepository>();

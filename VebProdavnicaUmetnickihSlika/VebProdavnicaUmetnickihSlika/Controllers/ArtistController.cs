@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
 using VebProdavnicaUmetnickihSlika.Models.DTO;
 using VebProdavnicaUmetnickihSlika.Data.Repositories;
+using Sieve.Services;
+using Sieve.Models;
 
 namespace VebProdavnicaUmetnickihSlika.Controllers
 {
@@ -20,12 +22,14 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         private readonly LinkGenerator linkGenerator;
         private readonly IMapper mapper;
         //private readonly IService service;
+        private readonly SieveProcessor sieveProcessor;
 
-        public ArtistController(IArtistRepository artistRepository, LinkGenerator linkGenerator, IMapper mapper)
+        public ArtistController(IArtistRepository artistRepository, LinkGenerator linkGenerator, IMapper mapper, SieveProcessor sieveProcessor)
         {
             this.artistRepository = artistRepository;
             this.linkGenerator = linkGenerator;
             this.mapper = mapper;
+            this.sieveProcessor = sieveProcessor;
             //service;
         }
 
@@ -35,7 +39,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [Authorize(Roles = "Admin, Customer")]
 
-        public ActionResult<List<ArtistDto>> GetArtists()
+        public ActionResult<List<ArtistDto>> GetArtists([FromQuery] SieveModel model)
         {
             var artists = artistRepository.GetArtists();
 
@@ -44,9 +48,8 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 return NoContent();
             }
 
+            artists = sieveProcessor.Apply<Artist>(model, artists.AsQueryable()).ToList();
             return Ok(mapper.Map<List<ArtistDto>>(artists));
-
-
         }
 
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -59,7 +62,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
 
             if (artist == null)
             {
-                return NotFound();
+                return NotFound("Artist not found.");
             }
             return Ok(mapper.Map<ArtistDto>(artist));
         }
@@ -72,7 +75,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
             var artists = artistRepository.FindArtists(firstName, lastName, dateOfBirth);
             if (artists == null || !artists.Any())
             {
-                return NotFound();
+                return NotFound("Artist not found.");
             }
 
             return Ok(artists);
@@ -81,10 +84,16 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpPost]
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [Authorize(Roles = "Admin")]
         public ActionResult<ArtistConfirmationDto> CreateArtist([FromBody] ArtistCreationDto artist)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
             try
             {
                 Artist artistEntity = mapper.Map<Artist>(artist);

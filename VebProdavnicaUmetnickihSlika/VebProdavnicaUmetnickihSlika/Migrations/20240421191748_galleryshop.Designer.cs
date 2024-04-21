@@ -12,7 +12,7 @@ using VebProdavnicaUmetnickihSlika.Data;
 namespace VebProdavnicaUmetnickihSlika.Migrations
 {
     [DbContext(typeof(ApplicationDBContext))]
-    [Migration("20240421125435_galleryshop")]
+    [Migration("20240421191748_galleryshop")]
     partial class galleryshop
     {
         /// <inheritdoc />
@@ -93,7 +93,7 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
                             Email = "markomarkovic@gmail.com",
                             FirstName = "Marko",
                             LastName = "Markovic",
-                            Password = "$2a$10$myomZB/.TKAriF1VIhTpzumG.akPefkJR7hQPZBbxhL/IuOq8zBu6",
+                            Password = "password",
                             PhoneNumber = "0111234567",
                             PostalCode = "11000",
                             Role = 0,

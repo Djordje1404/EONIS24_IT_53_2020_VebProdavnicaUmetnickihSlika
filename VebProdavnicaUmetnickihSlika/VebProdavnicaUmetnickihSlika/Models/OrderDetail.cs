@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Sieve.Attributes;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace VebProdavnicaUmetnickihSlika.Models
@@ -9,16 +10,16 @@ namespace VebProdavnicaUmetnickihSlika.Models
         public Guid OrderDetailId { get; set; }
         
         [Required]
-        public Guid OrderId { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public Guid OrderId { get; set; }
         [ForeignKey("OrderId")]
         public OrderHeader? Order { get; set; }
 
         [Required]
-        public Guid? ProductId { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public Guid? ProductId { get; set; }
         [ForeignKey("ProductId")]
         public Product? Product { get; set; }
-        
-        public int Quantity { get; set; }
+
+        [Sieve(CanFilter = true, CanSort = true)] public int Quantity { get; set; }
 
 
 

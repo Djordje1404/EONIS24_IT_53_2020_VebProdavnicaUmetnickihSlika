@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
 using VebProdavnicaUmetnickihSlika.Models.DTO;
 using VebProdavnicaUmetnickihSlika.Data.Repositories;
+using Sieve.Services;
+using Sieve.Models;
 
 namespace VebProdavnicaUmetnickihSlika.Controllers
 {
@@ -20,12 +22,14 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         private readonly LinkGenerator linkGenerator;
         private readonly IMapper mapper;
         //private readonly IService service;
+        private readonly SieveProcessor sieveProcessor;
 
-        public ArtPeriodController(IArtPeriodRepository artPeriodRepository, LinkGenerator linkGenerator, IMapper mapper)
+        public ArtPeriodController(IArtPeriodRepository artPeriodRepository, LinkGenerator linkGenerator, IMapper mapper, SieveProcessor sieveProcessor)
         {
             this.artPeriodRepository = artPeriodRepository;
             this.linkGenerator = linkGenerator;
             this.mapper = mapper;
+            this.sieveProcessor = sieveProcessor;
             //service;
         }
 
@@ -33,7 +37,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpHead]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        public ActionResult<List<ArtPeriodDto>> GetArtPeriods()
+        public ActionResult<List<ArtPeriodDto>> GetArtPeriods([FromQuery] SieveModel model)
         {
             var artPeriods = artPeriodRepository.GetArtPeriods();
 
@@ -42,6 +46,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 return NoContent();
             }
 
+            artPeriods = sieveProcessor.Apply<ArtPeriod>(model, artPeriods.AsQueryable()).ToList();
             return Ok(mapper.Map<List<ArtPeriodDto>>(artPeriods));
 
 
@@ -56,7 +61,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
 
             if (artPeriod == null)
             {
-                return NotFound();
+                return NotFound("Art period not found.");
             }
             return Ok(mapper.Map<ArtPeriodDto>(artPeriod));
         }
@@ -69,7 +74,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
             var artPeriods = artPeriodRepository.FindArtPeriods(name, start, end);
             if (artPeriods == null || !artPeriods.Any())
             {
-                return NotFound();
+                return NotFound("Art period not found.");
             }
 
             return Ok(artPeriods);

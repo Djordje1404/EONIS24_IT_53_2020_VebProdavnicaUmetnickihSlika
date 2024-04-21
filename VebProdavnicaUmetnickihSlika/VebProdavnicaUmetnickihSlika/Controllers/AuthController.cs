@@ -54,7 +54,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 return Ok(token);
             }
             
-            return NotFound();
+            return NotFound("The user does not exist. Please enter the correct username and password.");
         }
 
         private string CreateTokenCustomer(Customer customer)

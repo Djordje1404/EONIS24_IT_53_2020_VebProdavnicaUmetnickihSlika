@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Sieve.Attributes;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace VebProdavnicaUmetnickihSlika.Models
@@ -9,34 +10,34 @@ namespace VebProdavnicaUmetnickihSlika.Models
         public Guid OrderId { get; set; }
 
         [Required]
-        public Guid AdminId { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public Guid AdminId { get; set; }
         [ForeignKey("AdminId")]
         public Admin? Admin { get; set; }
 
         [Required]
-        public Guid CustomerId { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public Guid CustomerId { get; set; }
         [ForeignKey("CustomerId")]
         public Customer? Customer { get; set; }
 
         [Required]
-        public DateTime OrderDate { get; set; }
-        public DateTime ShippingDate { get; set; }
-        public decimal OrderTotal { get; set; }
-        public OrderStatusEnum? OrderStatus { get; set; }
-        public PaymentMethodEnum? PaymentMethod { get; set; }
-        public PaymentStatusEnum? PaymentStatus { get; set; }
-        public DateTime PaymentDate { get; set; }
-        public string? TrackingNumber { get; set; }
-        public string? Carrier { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public DateTime OrderDate { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public DateTime ShippingDate { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public decimal OrderTotal { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public OrderStatusEnum? OrderStatus { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public PaymentMethodEnum? PaymentMethod { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public PaymentStatusEnum? PaymentStatus { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public DateTime PaymentDate { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public string? TrackingNumber { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public string? Carrier { get; set; }
 
         [Required]
-        public string PhoneNumber { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public string PhoneNumber { get; set; }
         [Required]
-        public string StreetAddress { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public string StreetAddress { get; set; }
         [Required]
-        public string City { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public string City { get; set; }
         [Required]
-        public string State { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public string State { get; set; }
 
         //public List<OrderDetail>? OrderDetails { get; set; }
 

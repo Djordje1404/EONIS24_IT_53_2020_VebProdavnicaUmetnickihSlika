@@ -10,36 +10,41 @@ using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using VebProdavnicaUmetnickihSlika.Models.DTO;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
 using VebProdavnicaUmetnickihSlika.Data;
+using Sieve.Services;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
+using Sieve.Models;
 
 namespace VebProdavnicaUmetnickihSlika.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
     [Produces("application/json", "application/xml")]
-    [Authorize(Roles = "Admin")]
+    
     public class AdminController : ControllerBase
     {
         private readonly IAdminRepository adminRepository;
         private readonly LinkGenerator linkGenerator;
         private readonly IMapper mapper;
         private readonly ApplicationDBContext context;
+        private readonly SieveProcessor sieveProcessor;
         //private readonly IService service;
 
-        public AdminController(IAdminRepository adminRepository, LinkGenerator linkGenerator, IMapper mapper, ApplicationDBContext context)
+        public AdminController(IAdminRepository adminRepository, LinkGenerator linkGenerator, IMapper mapper, ApplicationDBContext context, SieveProcessor sieveProcessor)
         {
             this.adminRepository = adminRepository;
             this.linkGenerator = linkGenerator;
             this.mapper = mapper;
             this.context = context;
+            this.sieveProcessor = sieveProcessor;
             //service;
         }
 
         [HttpGet]
         [HttpHead]
-        //[Authorize]
+        [Authorize(Roles = "Admin")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        public ActionResult<List<AdminDto>> GetAdmins()
+        public ActionResult<List<AdminDto>> GetAdmins([FromQuery] SieveModel model)
         {
             var admins = adminRepository.GetAdmins();
 
@@ -48,6 +53,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 return NoContent();
             }
 
+            admins = sieveProcessor.Apply<Admin>(model, admins.AsQueryable()).ToList();
             return Ok(mapper.Map<List<AdminDto>>(admins));
 
 
@@ -56,14 +62,14 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("{adminId}")]
-        //[Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin")]
         public ActionResult<AdminDto> GetAdmin(Guid adminId)
         {
             var admin = adminRepository.GetAdminById(adminId);
 
             if (admin == null)
             {
-                return NotFound();
+                return NotFound("Admin not found.");
             }
             return Ok(mapper.Map<AdminDto>(admin));
         }
@@ -71,12 +77,13 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("search")]
+        [Authorize(Roles = "Admin")]
         public IActionResult Search(String? firstName, String? lastName, String? state, String? city, String? street, String? postalCode, String? email, String? phone)
         {
             var admins = adminRepository.FindAdmins(firstName, lastName, state, city, street, postalCode, email, phone);
             if (admins == null || !admins.Any())
             {
-                return NotFound();
+                return NotFound("Admin not found.");
             }
 
             return Ok(admins);
@@ -141,7 +148,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        //[Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin")]
         public ActionResult<AdminDto> UpdateAdmin(AdminUpdateDto admin)
         {
             try
@@ -167,7 +174,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpDelete("{adminId}")]
-        //[Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin")]
         public IActionResult DeleteAdmin(Guid adminId)
         {
             try

@@ -7,6 +7,7 @@ namespace VebProdavnicaUmetnickihSlika.Models.DTO
         
         public string ArtistFirstName { get; set; }
         public string ArtistLastName { get; set; }
+        [DataType(DataType.Date, ErrorMessage = "Please enter the correct date format.")]
         public DateTime? DateOfBirth { get; set; }
     }
 }

@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
 using VebProdavnicaUmetnickihSlika.Models.DTO;
 using VebProdavnicaUmetnickihSlika.Data.Repositories;
+using Sieve.Services;
+using Sieve.Models;
 
 namespace VebProdavnicaUmetnickihSlika.Controllers
 {
@@ -20,13 +22,15 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         private readonly IProductRepository productRepository;
         private readonly LinkGenerator linkGenerator;
         private readonly IMapper mapper;
+        private readonly SieveProcessor sieveProcessor;
         //private readonly IService service;
 
-        public ProductController(IProductRepository productRepository, LinkGenerator linkGenerator, IMapper mapper)
+        public ProductController(IProductRepository productRepository, LinkGenerator linkGenerator, IMapper mapper, SieveProcessor sieveProcessor)
         {
             this.productRepository = productRepository;
             this.linkGenerator = linkGenerator;
             this.mapper = mapper;
+            this.sieveProcessor = sieveProcessor;
             //service;
         }
 
@@ -34,7 +38,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpHead]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        public ActionResult<List<ProductDto>> GetProducts()
+        public ActionResult<List<ProductDto>> GetProducts([FromQuery] SieveModel model)
         {
             var products = productRepository.GetProducts();
 
@@ -42,7 +46,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
             {
                 return NoContent();
             }
-
+            products = sieveProcessor.Apply<Product>(model, products.AsQueryable()).ToList();
             return Ok(mapper.Map<List<ProductDto>>(products));
 
 
@@ -57,7 +61,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
 
             if (product == null)
             {
-                return NotFound();
+                return NotFound("Product not found.");
             }
             return Ok(mapper.Map<ProductDto>(product));
         }
@@ -70,7 +74,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
             var products = productRepository.FindProducts(name, code, technique, stock, artPeriodId, coverTypeId, artistId);
             if (products == null || !products.Any())
             {
-                return NotFound();
+                return NotFound("Product not found.");
             }
 
             return Ok(products);

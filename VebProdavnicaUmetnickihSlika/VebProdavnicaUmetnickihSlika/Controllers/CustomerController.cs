@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
 using VebProdavnicaUmetnickihSlika.Models.DTO;
 using VebProdavnicaUmetnickihSlika.Data.Repositories;
+using Sieve.Services;
+using Sieve.Models;
 
 namespace VebProdavnicaUmetnickihSlika.Controllers
 {
@@ -20,13 +22,15 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         private readonly ICustomerRepository customerRepository;
         private readonly LinkGenerator linkGenerator;
         private readonly IMapper mapper;
+        private readonly SieveProcessor sieveProcessor;
         //private readonly IService service;
 
-        public CustomerController(ICustomerRepository customerRepository, LinkGenerator linkGenerator, IMapper mapper)
+        public CustomerController(ICustomerRepository customerRepository, LinkGenerator linkGenerator, IMapper mapper, SieveProcessor sieveProcessor)
         {
             this.customerRepository = customerRepository;
             this.linkGenerator = linkGenerator;
             this.mapper = mapper;
+            this.sieveProcessor = sieveProcessor;
             //service;
         }
 
@@ -34,7 +38,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpHead]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        public ActionResult<List<CustomerDto>> GetCustomers()
+        public ActionResult<List<CustomerDto>> GetCustomers([FromQuery] SieveModel model)
         {
             var customers = customerRepository.GetCustomers();
 
@@ -43,6 +47,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 return NoContent();
             }
 
+            customers = sieveProcessor.Apply<Customer>(model, customers.AsQueryable()).ToList();
             return Ok(mapper.Map<List<CustomerDto>>(customers));
 
 
@@ -57,7 +62,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
 
             if (customer == null)
             {
-                return NotFound();
+                return NotFound("Customer not found.");
             }
             return Ok(mapper.Map<CustomerDto>(customer));
         }
@@ -70,7 +75,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
             var customers = customerRepository.FindCustomers(firstName, lastName, state, city, street, postalCode, email, phone);
             if (customers == null || !customers.Any())
             {
-                return NotFound();
+                return NotFound("Customer not found.");
             }
 
             return Ok(customers);

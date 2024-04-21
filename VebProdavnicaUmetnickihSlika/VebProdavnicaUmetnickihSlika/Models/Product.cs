@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Sieve.Attributes;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace VebProdavnicaUmetnickihSlika.Models
@@ -8,41 +9,41 @@ namespace VebProdavnicaUmetnickihSlika.Models
         [Key]
         public Guid ProductId { get; set; }
         [Required]
-        public string ProductName { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public string ProductName { get; set; }
         public string Description { get; set; }
-        public string Code { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public string Code { get; set; }
 
         [Required]
         [Display(Name = "List Price")]
-        public decimal ListPrice { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public decimal ListPrice { get; set; }
 
         [Required]
         [Display(Name = "Price for 1-5")]
-        public decimal Price { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public decimal Price { get; set; }
 
         [Required]
         [Display(Name = "Price for 6-10")]
-        public decimal Price5 { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public decimal Price5 { get; set; }
 
         [Required]
         [Display(Name = "Price for 10+")]
-        public decimal Price10 { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public decimal Price10 { get; set; }
 
-        public string Technique { get; set; }
-        public int QuantityOnStock { get; set; } 
+        [Sieve(CanFilter = true, CanSort = true)] public string Technique { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public int QuantityOnStock { get; set; } 
 
         [Required]
-        public Guid ArtPeriodId { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public Guid ArtPeriodId { get; set; }
         [ForeignKey("ArtPeriodId")]
         public ArtPeriod? ArtPeriod { get; set; }
 
         [Required]
-        public Guid CoverTypeId { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public Guid CoverTypeId { get; set; }
         [ForeignKey("CoverTypeId")]
         public CoverType? CoverType { get; set; }
 
         [Required]
-        public Guid ArtistId { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public Guid ArtistId { get; set; }
         [ForeignKey("ArtistId")]
         public Artist? Artist { get; set;}
 

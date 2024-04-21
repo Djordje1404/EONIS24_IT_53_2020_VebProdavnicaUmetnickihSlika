@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
 using VebProdavnicaUmetnickihSlika.Models.DTO;
 using VebProdavnicaUmetnickihSlika.Data.Repositories;
+using Sieve.Services;
+using Sieve.Models;
 
 namespace VebProdavnicaUmetnickihSlika.Controllers
 {
@@ -20,13 +22,15 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         private readonly IOrderHeaderRepository orderHeaderRepository;
         private readonly LinkGenerator linkGenerator;
         private readonly IMapper mapper;
+        private readonly SieveProcessor sieveProcessor;
         //private readonly IService service;
 
-        public OrderHeaderController(IOrderHeaderRepository orderHeaderRepository, LinkGenerator linkGenerator, IMapper mapper)
+        public OrderHeaderController(IOrderHeaderRepository orderHeaderRepository, LinkGenerator linkGenerator, IMapper mapper, SieveProcessor sieveProcessor)
         {
             this.orderHeaderRepository = orderHeaderRepository;
             this.linkGenerator = linkGenerator;
             this.mapper = mapper;
+            this.sieveProcessor = sieveProcessor;
             //service;
         }
 
@@ -34,15 +38,15 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpHead]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        public ActionResult<List<OrderHeaderDto>> GetOrderHeaders()
+        public ActionResult<List<OrderHeaderDto>> GetOrderHeaders([FromQuery] SieveModel model)
         {
             var orderHeaders = orderHeaderRepository.GetOrderHeaders();
-
+                
             if (orderHeaders == null)
             {
                 return NoContent();
             }
-
+            orderHeaders = sieveProcessor.Apply<OrderHeader>(model, orderHeaders.AsQueryable()).ToList();
             return Ok(mapper.Map<List<OrderHeaderDto>>(orderHeaders));
 
 
@@ -57,7 +61,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
 
             if (orderHeader == null)
             {
-                return NotFound();
+                return NotFound("Order not found.");
             }
             return Ok(mapper.Map<OrderHeaderDto>(orderHeader));
         }
@@ -75,7 +79,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                                                                       trackingNumber, carrier, phone, street, city, state);
             if (orderHeaders == null || !orderHeaders.Any())
             {
-                return NotFound();
+                return NotFound("Order not found.");
             }
 
             return Ok(orderHeaders);

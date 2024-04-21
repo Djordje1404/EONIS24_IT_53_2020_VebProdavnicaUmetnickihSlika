@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Sieve.Attributes;
+using System.ComponentModel.DataAnnotations;
 
 namespace VebProdavnicaUmetnickihSlika.Models
 {
@@ -8,7 +9,7 @@ namespace VebProdavnicaUmetnickihSlika.Models
         public Guid CoverTypeId { get; set; }
         [Display(Name = "Cover Type")]
         [Required]
-        public string Name { get; set;}
+        [Sieve(CanFilter = true, CanSort = true)] public string Name { get; set;}
         public string Description { get; set;}
     }
 }

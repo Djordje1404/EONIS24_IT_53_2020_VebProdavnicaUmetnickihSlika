@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
 using VebProdavnicaUmetnickihSlika.Models.DTO;
 using VebProdavnicaUmetnickihSlika.Data.Repositories;
+using Sieve.Services;
+using Sieve.Models;
 
 namespace VebProdavnicaUmetnickihSlika.Controllers
 {
@@ -19,13 +21,16 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         private readonly ICoverTypeRepository coverTypeRepository;
         private readonly LinkGenerator linkGenerator;
         private readonly IMapper mapper;
+        private readonly SieveProcessor sieveProcessor;
         //private readonly IService service;
 
-        public CoverTypeController(ICoverTypeRepository coverTypeRepository, LinkGenerator linkGenerator, IMapper mapper)
+        public CoverTypeController(ICoverTypeRepository coverTypeRepository, LinkGenerator linkGenerator, IMapper mapper, SieveProcessor sieveProcessor)
         {
             this.coverTypeRepository = coverTypeRepository;
             this.linkGenerator = linkGenerator;
             this.mapper = mapper;
+            this.sieveProcessor = sieveProcessor;
+            this.sieveProcessor = sieveProcessor;
             //service;
         }
 
@@ -33,7 +38,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpHead]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        public ActionResult<List<CoverTypeDto>> GetCoverTypes()
+        public ActionResult<List<CoverTypeDto>> GetCoverTypes([FromQuery] SieveModel model)
         {
             var coverTypes = coverTypeRepository.GetCoverTypes();
 
@@ -42,6 +47,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 return NoContent();
             }
 
+            coverTypes = sieveProcessor.Apply<CoverType>(model, coverTypes.AsQueryable()).ToList();
             return Ok(mapper.Map<List<CoverTypeDto>>(coverTypes));
 
 
@@ -56,7 +62,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
 
             if (coverType == null)
             {
-                return NotFound();
+                return NotFound("Cover type not found.");
             }
             return Ok(mapper.Map<CoverTypeDto>(coverType));
         }
@@ -69,7 +75,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
             var covers = coverTypeRepository.FindCoverType(name);
             if (covers == null || !covers.Any())
             {
-                return NotFound();
+                return NotFound("Cover type not found.");
             }
 
             return Ok(covers);
