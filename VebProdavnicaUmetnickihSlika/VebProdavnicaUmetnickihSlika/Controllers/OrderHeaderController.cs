@@ -16,7 +16,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
     [ApiController]
     [Route("api/[controller]")]
     [Produces("application/json", "application/xml")]
-    [Authorize(Roles = "Admin, Customer")]
+    
     public class OrderHeaderController : ControllerBase
     {
         private readonly IOrderHeaderRepository orderHeaderRepository;
@@ -38,6 +38,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpHead]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [Authorize(Roles = "Admin")]
         public ActionResult<List<OrderHeaderDto>> GetOrderHeaders([FromQuery] SieveModel model)
         {
             var orderHeaders = orderHeaderRepository.GetOrderHeaders();
@@ -55,6 +56,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("{orderId}")]
+        [Authorize(Roles = "Admin,Customer")]
         public ActionResult<OrderHeaderDto> GetOrderHeader(Guid orderId)
         {
             var orderHeader = orderHeaderRepository.GetOrderHeaderById(orderId);
@@ -64,6 +66,21 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 return NotFound("Order not found.");
             }
             return Ok(mapper.Map<OrderHeaderDto>(orderHeader));
+        }
+
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [HttpGet("customer/{customerId}")]
+        [Authorize(Roles = "Admin,Customer")]
+        public ActionResult<OrderHeaderDto> GetOrderHeaderByCustomer(Guid customerId)
+        {
+            var orderHeaders = orderHeaderRepository.GetOrderHeadersByCustomerId(customerId);
+
+            if (orderHeaders == null)
+            {
+                return NotFound("Order not found.");
+            }
+            return Ok(mapper.Map<List<OrderHeaderDto>>(orderHeaders));
         }
 
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -89,6 +106,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [Authorize(Roles = "Admin,Customer")]
         public ActionResult<OrderHeaderConfirmationDto> CreateOrderHeader([FromBody] OrderHeaderCreationDto orderHeader)
         {
             try
@@ -113,6 +131,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [Authorize(Roles = "Admin,Customer")]
         public ActionResult<OrderHeaderDto> UpdateOrderHeader(OrderHeaderUpdateDto orderHeader)
         {
             try
@@ -138,6 +157,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpDelete("{orderId}")]
+        [Authorize(Roles = "Admin,Customer")]
         public IActionResult DeleteOrderHeader(Guid orderId)
         {
             try

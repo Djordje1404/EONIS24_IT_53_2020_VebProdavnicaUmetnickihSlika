@@ -7,7 +7,7 @@ namespace VebProdavnicaUmetnickihSlika.Models
 {
     [Index(nameof(UserName), IsUnique = true)]
     [Index(nameof(Email), IsUnique = true)]
-    public class Customer
+    public class Customer : IUser
     {
         [Key]
         public Guid CustomerId { get; set; }

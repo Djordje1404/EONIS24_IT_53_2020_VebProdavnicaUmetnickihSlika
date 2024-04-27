@@ -43,7 +43,21 @@ namespace VebProdavnicaUmetnickihSlika.Data
         
         protected override void OnModelCreating(ModelBuilder builder)
         {
-            
+
+            builder.Entity<Admin>()
+                .HasIndex(a => a.UserName)
+                .IsUnique();
+            builder.Entity<Admin>()
+                .HasIndex(a => a.Email)
+                .IsUnique();
+            builder.Entity<Customer>()
+                .HasIndex(c => c.UserName)
+                .IsUnique();
+
+            builder.Entity<Customer>()
+                .HasIndex(c => c.Email)
+                .IsUnique();
+
             builder.Entity<OrderHeader>()
             .Property(o => o.OrderTotal)
             .HasColumnType("decimal(18,2)");
@@ -165,6 +179,25 @@ namespace VebProdavnicaUmetnickihSlika.Data
                     PostalCode = "11000",
                     Role = RoleEnum.Admin,
                     Email = "markomarkovic@gmail.com",
+                    PhoneNumber = "0111234567",
+                    Password = "password",
+                    //Password = BCrypt.Net.BCrypt.HashPassword("password"),
+                    Salt = "salt"
+
+                });
+            builder.Entity<Admin>()
+                .HasData(new
+                {
+                    AdminId = Guid.Parse("88436e2e-38b0-4f4b-9469-86b6e0f71f56"),
+                    FirstName = "Milan",
+                    LastName = "Milanovic",
+                    UserName = "MilanMilanovic",
+                    State = "Serbia",
+                    City = "Beograd",
+                    StreetAddress = "Knez Mihailova 13",
+                    PostalCode = "11000",
+                    Role = RoleEnum.Admin,
+                    Email = "milanmilanovic@gmail.com",
                     PhoneNumber = "0111234567",
                     Password = "password",
                     //Password = BCrypt.Net.BCrypt.HashPassword("password"),

@@ -98,6 +98,22 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
                             State = "Serbia",
                             StreetAddress = "Knez Mihailova 13",
                             UserName = "MarkoMarkovic"
+                        },
+                        new
+                        {
+                            AdminId = new Guid("88436e2e-38b0-4f4b-9469-86b6e0f71f56"),
+                            City = "Beograd",
+                            Email = "milanmilanovic@gmail.com",
+                            FirstName = "Milan",
+                            LastName = "Milanovic",
+                            Password = "password",
+                            PhoneNumber = "0111234567",
+                            PostalCode = "11000",
+                            Role = 0,
+                            Salt = "salt",
+                            State = "Serbia",
+                            StreetAddress = "Knez Mihailova 13",
+                            UserName = "MilanMilanovic"
                         });
                 });
 
@@ -333,7 +349,8 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("AdminId")
+                    b.Property<Guid?>("AdminId")
+                        .IsRequired()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Carrier")

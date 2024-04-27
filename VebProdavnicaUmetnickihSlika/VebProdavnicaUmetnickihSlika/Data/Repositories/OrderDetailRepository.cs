@@ -1,9 +1,13 @@
 ﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using System.IO;
+using System.Linq;
+using System.Linq.Expressions;
 using System.Numerics;
 using VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository;
 using VebProdavnicaUmetnickihSlika.Models;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
+using static Sieve.Extensions.MethodInfoExtended;
 
 namespace VebProdavnicaUmetnickihSlika.Data.Repositories
 {
@@ -54,12 +58,47 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories
             return orderDetails.ToList();
         }
 
+        public IEnumerable<OrderDetail> GetAll(Expression<Func<OrderDetail, bool>>? filter = null, string? includeProperties = null)
+        {
+            IQueryable<OrderDetail> query = context.OrderDetails.AsQueryable();
+
+            if (filter != null)
+            {
+                query = query.Where(filter);
+            }
+
+            if (includeProperties != null)
+            {
+                foreach (var includeProp in includeProperties.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    query = query.Include(includeProp);
+                }
+            }
+
+            return query.ToList();
+        }
+
         public OrderDetail GetOrderDetailById(Guid orderDetailId)
         {
             return context.OrderDetails.FirstOrDefault(e => e.OrderDetailId == orderDetailId);
         }
 
-        public List<OrderDetail> GetOrderDetails()
+        public List<OrderDetail> GetOrderDetailsByOrderId(Guid orderId, string? includeProperties = null)
+        {
+            IQueryable<OrderDetail> query = context.OrderDetails.Where(e => e.OrderId == orderId);
+
+            if (!string.IsNullOrEmpty(includeProperties))
+            {
+                foreach (var includeProp in includeProperties.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    query = query.Include(includeProp);
+                }
+            }
+
+            return query.ToList();
+        }
+
+        public List<OrderDetail> GetOrderDetails(Guid? orderId)
         {
             return context.OrderDetails.ToList();
         }

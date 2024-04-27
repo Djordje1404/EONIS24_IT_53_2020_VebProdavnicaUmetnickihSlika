@@ -93,7 +93,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        //[Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin")]
         public ActionResult<AdminConfirmationDto> CreateAdmin([FromBody] AdminCreationDto admin)
         {
             try
@@ -118,29 +118,6 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, "Create Error");
             }
 
-
-            //try
-            //{
-            //    var admin1 = context.HashPassword(admin.Password);
-            //    var salt = context.HashPassword(admin.Salt);
-            //    Admin adminEntity = mapper.Map<Admin>(admin);
-            //    adminEntity.Password = admin1.Item1;
-            //    adminEntity.Salt = salt.Item2;
-            //    //String HashPassword = admin1.Item1;
-            //    //String HashSalt = admin1.Item2;
-            //    //admin.Password = HashPassword;
-            //    AdminConfirmation confirmation = adminRepository.CreateAdmin(adminEntity);
-            //    adminRepository.SaveChanges();
-
-            //    string location = linkGenerator.GetPathByAction("GetAdmin", "Admin", new { adminId = confirmation.AdminId });
-
-            //    return Created(location, mapper.Map<AdminConfirmationDto>(confirmation));
-            //}
-
-            //catch (Exception ex)
-            //{
-            //    return StatusCode(StatusCodes.Status500InternalServerError, "Create error" + ex.ToString());
-            //}
         }
 
         [HttpPut]

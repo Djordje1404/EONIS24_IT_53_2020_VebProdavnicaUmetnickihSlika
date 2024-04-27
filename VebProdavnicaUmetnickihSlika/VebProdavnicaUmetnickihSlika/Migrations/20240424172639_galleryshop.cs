@@ -213,7 +213,11 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
             migrationBuilder.InsertData(
                 table: "Admins",
                 columns: new[] { "AdminId", "City", "Email", "FirstName", "LastName", "Password", "PhoneNumber", "PostalCode", "Role", "Salt", "State", "StreetAddress", "UserName" },
-                values: new object[] { new Guid("52436e2e-38b0-4f4b-9469-86b6e0f71f56"), "Beograd", "markomarkovic@gmail.com", "Marko", "Markovic", "password", "0111234567", "11000", 0, "salt", "Serbia", "Knez Mihailova 13", "MarkoMarkovic" });
+                values: new object[,]
+                {
+                    { new Guid("52436e2e-38b0-4f4b-9469-86b6e0f71f56"), "Beograd", "markomarkovic@gmail.com", "Marko", "Markovic", "password", "0111234567", "11000", 0, "salt", "Serbia", "Knez Mihailova 13", "MarkoMarkovic" },
+                    { new Guid("88436e2e-38b0-4f4b-9469-86b6e0f71f56"), "Beograd", "milanmilanovic@gmail.com", "Milan", "Milanovic", "password", "0111234567", "11000", 0, "salt", "Serbia", "Knez Mihailova 13", "MilanMilanovic" }
+                });
 
             migrationBuilder.InsertData(
                 table: "ArtPeriods",

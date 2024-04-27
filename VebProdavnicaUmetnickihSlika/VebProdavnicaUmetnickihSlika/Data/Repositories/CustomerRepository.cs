@@ -1,8 +1,11 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using System.Security.Cryptography;
 using VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository;
 using VebProdavnicaUmetnickihSlika.Models;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
+using VebProdavnicaUmetnickihSlika.Models.DTO;
 
 namespace VebProdavnicaUmetnickihSlika.Data.Repositories
 {
@@ -43,23 +46,7 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories
             return mapper.Map<CustomerConfirmation>(createdCustomer.Entity);
         }
 
-        //public bool CustomerWithCredentialsExists(string username, string password)
-        //{
-        //    //Ukoliko je username jedinstveno ovo je uredu
-        //    Customer customer = Customers.FirstOrDefault(u => u.UserName == username);
-
-        //    if (customer == null)
-        //    {
-        //        return false;
-        //    }
-
-        //    //Ako smo našli korisnika sa tim korisničkim imenom proveravamo lozinku
-        //    if (VerifyPassword(password, customer.Password, customer.Salt))
-        //    {
-        //        return true;
-        //    }
-        //    return false;
-        //}
+        
 
         public void DeleteCustomer(Guid customerId)
         {
@@ -81,6 +68,7 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories
         {
             return context.Customers.ToList();
         }
+
 
         public bool SaveChanges()
         {
@@ -160,6 +148,24 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories
         //    var saltBytes = Convert.FromBase64String(savedSalt);
         //    var rfc2898DeriveBytes = new Rfc2898DeriveBytes(password, saltBytes, iterations);
         //    if (Convert.ToBase64String(rfc2898DeriveBytes.GetBytes(256)) == savedHash)
+        //    {
+        //        return true;
+        //    }
+        //    return false;
+        //}
+
+        //public bool CustomerWithCredentialsExists(string username, string password)
+        //{
+        //    //Ukoliko je username jedinstveno ovo je uredu
+        //    Customer customer = Customers.FirstOrDefault(u => u.UserName == username);
+
+        //    if (customer == null)
+        //    {
+        //        return false;
+        //    }
+
+        //    //Ako smo našli korisnika sa tim korisničkim imenom proveravamo lozinku
+        //    if (VerifyPassword(password, customer.Password, customer.Salt))
         //    {
         //        return true;
         //    }

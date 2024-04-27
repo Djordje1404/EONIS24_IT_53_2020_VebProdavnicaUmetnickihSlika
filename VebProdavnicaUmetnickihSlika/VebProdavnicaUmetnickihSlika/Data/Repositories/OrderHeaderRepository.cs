@@ -1,9 +1,14 @@
 ﻿using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Sieve.Extensions;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
 using VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository;
 using VebProdavnicaUmetnickihSlika.Models;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
+using static Sieve.Extensions.MethodInfoExtended;
 
 namespace VebProdavnicaUmetnickihSlika.Data.Repositories
 {
@@ -115,14 +120,80 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories
             return orderHeaders.ToList();
         }
 
-        public OrderHeader GetOrderHeaderById(Guid orderId)
+        public IEnumerable<OrderHeader> GetAll(Expression<Func<OrderHeader, bool>>? filter = null, string? includeProperties = null)
         {
-            return context.OrderHeaders.FirstOrDefault(e => e.OrderId == orderId);
+            IQueryable<OrderHeader> query = context.OrderHeaders.AsQueryable();
+
+            if (filter != null)
+            {
+                query = query.Where(filter);
+            }
+
+            if (includeProperties != null)
+            {
+                foreach (var includeProp in includeProperties.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    query = query.Include(includeProp);
+                }
+            }
+
+            return query.ToList();
+        }
+
+        public OrderHeader GetFirstOrDefault(Expression<Func<OrderHeader, bool>> filter, string? includeProperties = null)
+        {
+            IQueryable<OrderHeader> query;
+
+            query = context.Set<OrderHeader>();
+            if (includeProperties != null)
+            {
+                foreach (var includeProp in includeProperties.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    query = query.Include(includeProp);
+                }
+            }
+
+            return query.Where(filter).FirstOrDefault();
+        }
+
+        public OrderHeader GetOrderHeaderById(Guid orderId, string? includeProperties = null)
+        {
+            IQueryable<OrderHeader> query = context.OrderHeaders;
+
+            if (!string.IsNullOrEmpty(includeProperties))
+            {
+                foreach (var includeProp in includeProperties.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    query = query.Include(includeProp);
+                }
+            }
+
+            return query.FirstOrDefault(e => e.OrderId == orderId);
         }
 
         public List<OrderHeader> GetOrderHeaders()
         {
             return context.OrderHeaders.ToList();
+        }
+
+        public List<OrderHeader> GetOrderHeadersByCustomerId(Guid customerId)
+        {
+            return context.OrderHeaders.Where(c => c.CustomerId == customerId).ToList();
+        }
+
+        public List<OrderHeader> GetOrderHeadersByCustomerId(Guid customerId, string? includeProperties = null)
+        {
+            IQueryable<OrderHeader> query = context.OrderHeaders.Where(c => c.CustomerId == customerId);
+
+            if (includeProperties != null)
+            {
+                foreach (var includeProp in includeProperties.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    query = query.Include(includeProp);
+                }
+            }
+
+            return query.ToList();
         }
 
         public bool SaveChanges()

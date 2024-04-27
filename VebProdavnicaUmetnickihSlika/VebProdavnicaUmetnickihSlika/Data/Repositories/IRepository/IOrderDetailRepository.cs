@@ -1,13 +1,16 @@
-﻿using VebProdavnicaUmetnickihSlika.Models;
+﻿using System.Linq.Expressions;
+using VebProdavnicaUmetnickihSlika.Models;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
 
 namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
 {
     public interface IOrderDetailRepository
     {
-        List<OrderDetail> GetOrderDetails();
+        List<OrderDetail> GetOrderDetails(Guid? orderId);
 
         OrderDetail GetOrderDetailById(Guid orderDetailId);
+
+        List<OrderDetail> GetOrderDetailsByOrderId(Guid orderId, string? includeProperties = null);
 
         OrderDetailConfirmation CreateOrderDetail(OrderDetail orderDetail);
 
@@ -18,6 +21,8 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
         bool SaveChanges();
 
         IEnumerable<OrderDetail> FindOrderDetails(Guid? orderId, Guid? productId, int? quantity);
+
+        IEnumerable<OrderDetail> GetAll(Expression<Func<OrderDetail, bool>>? filter=null, string? includeProperties = null);
 
     }
 }

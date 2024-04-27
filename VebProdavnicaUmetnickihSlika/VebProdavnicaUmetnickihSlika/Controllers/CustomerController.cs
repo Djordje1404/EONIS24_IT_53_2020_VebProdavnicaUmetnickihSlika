@@ -115,6 +115,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [Authorize(Roles = "Admin,Customer")]
         public ActionResult<CustomerDto> UpdateCustomer(CustomerUpdateDto customer)
         {
             try
@@ -140,6 +141,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpDelete("{customerId}")]
+        [Authorize(Roles = "Admin,Customer")]
         public IActionResult DeleteCustomer(Guid customerId)
         {
             try

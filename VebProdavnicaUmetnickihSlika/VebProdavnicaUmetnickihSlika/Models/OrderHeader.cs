@@ -10,7 +10,7 @@ namespace VebProdavnicaUmetnickihSlika.Models
         public Guid OrderId { get; set; }
 
         [Required]
-        [Sieve(CanFilter = true, CanSort = true)] public Guid AdminId { get; set; }
+        [Sieve(CanFilter = true, CanSort = true)] public Guid? AdminId { get; set; }
         [ForeignKey("AdminId")]
         public Admin? Admin { get; set; }
 

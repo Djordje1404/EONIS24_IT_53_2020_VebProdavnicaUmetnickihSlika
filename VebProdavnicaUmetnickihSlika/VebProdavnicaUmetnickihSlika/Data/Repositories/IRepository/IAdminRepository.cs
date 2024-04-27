@@ -21,5 +21,6 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
         public Admin GetAdminByUsernameAndPassword(string username, string password);
 
         IEnumerable<Admin> FindAdmins(String? firstName, String? lastName, String? state, String? city, String? street, String? postalCode, String? email, String? phone);
+
     }
 }

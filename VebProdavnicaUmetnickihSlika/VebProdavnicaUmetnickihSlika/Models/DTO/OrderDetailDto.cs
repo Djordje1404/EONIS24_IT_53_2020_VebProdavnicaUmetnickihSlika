@@ -6,7 +6,7 @@ namespace VebProdavnicaUmetnickihSlika.Models.DTO
 {
     public class OrderDetailDto
     {
-        public Guid OrderDetailId { get; set; }
+        public Guid? OrderDetailId { get; set; }
 
         public Guid? OrderId { get; set; }
 

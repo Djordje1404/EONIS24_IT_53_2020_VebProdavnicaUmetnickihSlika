@@ -88,6 +88,7 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories
             //return context.korisnik.FirstOrDefault(e => e.username == username && BCrypt.Net.BCrypt.Verify(password, e.pasword));
         }
 
+
         public AdminConfirmation CreateAdmin(Admin admin)
         {
             var createdEntity = context.Add(admin);

@@ -7,7 +7,7 @@ namespace VebProdavnicaUmetnickihSlika.Models
 {
     [Index(nameof(UserName), IsUnique = true)]
     [Index(nameof(Email), IsUnique = true)]
-    public class Admin
+    public class Admin : IUser
     {
         [Key]
         public Guid AdminId { get; set; }

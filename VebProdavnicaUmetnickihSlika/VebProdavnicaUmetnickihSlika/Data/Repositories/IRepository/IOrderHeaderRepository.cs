@@ -1,7 +1,9 @@
 ﻿
 
+using System.Linq.Expressions;
 using VebProdavnicaUmetnickihSlika.Models;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
+using static Sieve.Extensions.MethodInfoExtended;
 
 namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
 {
@@ -9,7 +11,7 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
     {
         List<OrderHeader> GetOrderHeaders();
 
-        OrderHeader GetOrderHeaderById(Guid orderId);
+        OrderHeader GetOrderHeaderById(Guid orderId, string? includeProperties = null);
 
         OrderHeaderConfirmation CreateOrderHeader(OrderHeader orderHeader);
 
@@ -23,5 +25,11 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
                                                 decimal? orderTotal, OrderStatusEnum? orderStatus, PaymentMethodEnum? paymentMethod, 
                                                 PaymentStatusEnum? paymentStatus, DateTime? paymentDate, String? trackingNumber, String? carrier, 
                                                 String? phone, String? street, String? city, String? state);
+
+        List<OrderHeader> GetOrderHeadersByCustomerId(Guid customerId, string? includeProperties = null);
+
+        OrderHeader GetFirstOrDefault(Expression<Func<OrderHeader, bool>> filter, string? includeProperties = null);
+
+        IEnumerable<OrderHeader> GetAll(Expression<Func<OrderHeader, bool>>? filter = null, string? includeProperties = null);
     }
 }

@@ -22,5 +22,7 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
 
         public Customer GetCustomerByUsernameAndPassword(string username, string password);
         IEnumerable<Customer> FindCustomers(String? firstName, String? lastName, String? state, String? city, String? street, String? postalCode, String? email, String? phone);
+
+        
     }
 }

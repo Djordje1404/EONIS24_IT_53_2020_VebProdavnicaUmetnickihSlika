@@ -37,7 +37,6 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpHead]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [Authorize(Roles = "Admin, Customer")]
 
         public ActionResult<List<ArtistDto>> GetArtists([FromQuery] SieveModel model)
         {
@@ -55,7 +54,6 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("{artistId}")]
-        [Authorize(Roles = "Admin, Customer")]
         public ActionResult<ArtistDto> GetArtist(Guid artistId)
         {
             var artist = artistRepository.GetArtistById(artistId);
