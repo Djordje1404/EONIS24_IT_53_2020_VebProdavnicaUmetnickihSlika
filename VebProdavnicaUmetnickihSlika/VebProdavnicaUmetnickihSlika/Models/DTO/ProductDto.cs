@@ -20,7 +20,7 @@ namespace VebProdavnicaUmetnickihSlika.Models.DTO
 
         public string Technique { get; set; }
         public int QuantityOnStock { get; set; }
-
+        public string ImageUrl { get; set; }
         public Guid? ArtPeriodId { get; set; }
         public Guid? CoverTypeId { get; set; }
 

@@ -1,0 +1,13 @@
+.square-btn {
+    padding: 0.3rem 0.6rem; /* Prilagodite veličinu polja za dugme prema potrebi */
+}
+
+.text-dim {
+    font-size: 1.1em; /* Prilagodite veličinu teksta prema potrebi */
+    margin-left: 10px; /* Prilagodite razmak između ikonice i teksta */
+}
+
+.btn-group{
+    margin-left: 30px;
+}
+

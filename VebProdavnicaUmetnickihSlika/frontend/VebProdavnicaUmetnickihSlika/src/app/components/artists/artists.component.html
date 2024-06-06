@@ -1,0 +1,43 @@
+<!-- Navigation Bar -->
+<div>
+  <app-navbar></app-navbar>
+</div>
+
+<!-- Hero Section -->
+<div class="panel-header panel-header-sm"></div>
+<div class="main-content beige">
+  <div class="row p-4">
+    <div class="col-lg-4 p-2" *ngFor="let artist of artists">
+      <div class="card card-user lightYellow">
+        <div class="image">
+          <img [src]="artist.imageUrl"  alt="...">
+        </div>
+        <div class="card-body">
+          <div class="author">
+            <a href="javascript:void(0);">
+              
+              <h5 class="title">{{ artist.artistFirstName }} {{ artist.artistLastName }}</h5>
+            </a>
+          </div>
+          <p class="description text-justify">
+            {{ artist.desc }}
+          </p>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+</div>
+
+ 
+ <!-- <div *ngIf="artists.length > 0; else noArtists">
+  <ul>
+    <li *ngFor="let artist of artists">
+      {{ artist.artistFirstName }}  Prilagodite prema poljima u vašem `Artist` modelu 
+    </li>
+  </ul>
+</div>
+<ng-template #noArtists>
+  <p>No artists found.</p>
+</ng-template> -->

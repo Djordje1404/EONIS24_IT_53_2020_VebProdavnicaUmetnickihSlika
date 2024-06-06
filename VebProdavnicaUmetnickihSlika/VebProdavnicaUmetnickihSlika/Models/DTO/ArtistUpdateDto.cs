@@ -8,5 +8,7 @@ namespace VebProdavnicaUmetnickihSlika.Models.DTO
         public string ArtistFirstName { get; set; }
         public string ArtistLastName { get; set; }
         public DateTime? DateOfBirth { get; set; }
+        public string Desc { get; set; }
+        public string ImageUrl { get; set; }
     }
 }

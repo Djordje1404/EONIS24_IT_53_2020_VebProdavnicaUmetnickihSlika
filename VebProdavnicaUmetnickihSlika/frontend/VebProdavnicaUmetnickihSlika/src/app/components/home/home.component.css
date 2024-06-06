@@ -1,0 +1,86 @@
+html {
+    scroll-behavior: smooth;
+}
+
+/* Hero Section */
+#hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('/assets/homepage2.jpg'); /* Ispravna putanja do vaše slike */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-bottom: 0;
+}
+
+body, html {
+    height: 100%;
+    margin: 0;
+}
+
+.jumbotron .container-fluid {
+    padding: 0; /* Uklanjanje paddinga */
+    margin: 0; /* Uklanjanje margina */
+}
+
+.jumbotron .overlay {
+    background-color: rgba(7, 7, 7, 0.6); /* Siva boja sa providnošću */
+    padding: 20px;
+    /* Uklonjen border-radius */
+}
+
+.jumbotron .display-4 {
+    font-weight: bold; /* Boldovano */
+    color: #fff; /* Beli tekst za bolju vidljivost */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Dodavanje senke za bolju čitljivost */
+}
+
+.jumbotron p.lead {
+    background-color: rgba(128, 128, 128, 0.5); /* Siva boja sa providnošću za lead paragraf */
+    padding: 20px;
+    width: 85%;
+    /* Uklonjen border-radius */
+    color: #fff; /* Beli tekst za bolju vidljivost */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); /* Dodavanje senke za bolju čitljivost */
+    margin: 0 auto; /* Centriranje elementa */
+}
+
+.jumbotron .btn-primary {
+    background-color: #fff;
+    color: #000;
+    border: 2px solid #000;
+}
+
+.jumbotron .btn-primary:hover {
+    background-color: #000;
+    color: #fff;
+    border: 2px solid #fff;
+}
+
+.container {
+    margin-top: 50px; /* Adjust as needed to add space between navbar and main content */
+}
+
+.footer {
+    background-color: #00000000; /* Crna pozadina */
+    padding: 10px 0; /* Manja visina */
+    color: #fff; /* Bela slova */
+}
+
+.footer h5 {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.footer .bi-envelope {
+    margin-right: 5px;
+    font-size: 1.2rem;
+}
+

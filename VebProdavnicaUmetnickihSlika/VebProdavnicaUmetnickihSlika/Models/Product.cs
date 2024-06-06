@@ -30,7 +30,8 @@ namespace VebProdavnicaUmetnickihSlika.Models
         [Sieve(CanFilter = true, CanSort = true)] public decimal Price10 { get; set; }
 
         [Sieve(CanFilter = true, CanSort = true)] public string Technique { get; set; }
-        [Sieve(CanFilter = true, CanSort = true)] public int QuantityOnStock { get; set; } 
+        [Sieve(CanFilter = true, CanSort = true)] public int QuantityOnStock { get; set; }
+        public string ImageUrl { get; set; }
 
         [Required]
         [Sieve(CanFilter = true, CanSort = true)] public Guid ArtPeriodId { get; set; }

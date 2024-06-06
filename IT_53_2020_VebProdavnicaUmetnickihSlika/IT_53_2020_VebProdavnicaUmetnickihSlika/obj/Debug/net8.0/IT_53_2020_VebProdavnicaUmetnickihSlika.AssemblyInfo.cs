@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("IT_53_2020_VebProdavnicaUmetnickihSlika")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+402d7beae2c0da17b80ae1e80e5045e28def8e64")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+78eed5ae63fa963ad68e730ea6cf23e49603c0b1")]
 [assembly: System.Reflection.AssemblyProductAttribute("IT_53_2020_VebProdavnicaUmetnickihSlika")]
 [assembly: System.Reflection.AssemblyTitleAttribute("IT_53_2020_VebProdavnicaUmetnickihSlika")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

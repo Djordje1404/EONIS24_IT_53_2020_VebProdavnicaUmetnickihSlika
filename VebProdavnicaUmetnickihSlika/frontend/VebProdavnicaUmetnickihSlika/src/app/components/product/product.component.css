@@ -1,0 +1,15 @@
+.card {
+    margin: 20px 0;
+  }
+  
+.card-img-top {
+    height: 300px;
+    object-fit: cover;
+  }
+
+.artist-link {
+    color: blue;
+    cursor: pointer;
+  }
+  
+  

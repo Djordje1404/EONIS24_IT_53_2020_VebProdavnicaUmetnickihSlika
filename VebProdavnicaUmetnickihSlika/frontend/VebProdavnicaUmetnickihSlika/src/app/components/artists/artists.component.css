@@ -1,0 +1,38 @@
+.card-user .image img {
+    width: 100%; /* Postavite širinu slike na 100% širine kontejnera */
+    height: 400px; /* Postavite visinu slike na željenu visinu */
+
+    /* Osigurajte da se slika prilagodi dimenzijama, bez deformacije */
+  }
+  /* Stil za karticu umetnika */
+.card-user {
+    height: 800px; /* Postavite fiksnu visinu kartice umetnika */
+    width: flex; /* Postavite fiksnu širinu kartice umetnika */
+    display: flex; /* Koristite fleksibilni prikaz kako biste vertikalno centrirali sadržaj */
+    justify-content: center; /* Centrirajte sadržaj vertikalno */
+    align-items: center; /* Centrirajte sadržaj horizontalno */
+  }
+  
+  /* Stil za sliku unutar kartice umetnika */
+  .card-user .image {
+    height: flex; /* Postavite visinu slike */
+    margin: 10px;
+  }
+  
+  /* Stil za opis unutar kartice umetnika */
+  .card-user .card-body {
+    height: flex; /* Postavite visinu za opis */
+    overflow: hidden; /* Osigurajte da se opis ne preklapa */
+  }
+ 
+  .beige {
+    background-color: burlywood;
+  }
+
+  .saddleBrown {
+    background-color: SaddleBrown;
+  }
+
+  .lightYellow {
+    background-color: lightgoldenrodyellow;
+  }

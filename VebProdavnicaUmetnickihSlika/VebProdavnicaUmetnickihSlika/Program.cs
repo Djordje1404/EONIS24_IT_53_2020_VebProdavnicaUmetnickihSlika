@@ -63,7 +63,10 @@ builder.Services.AddAutoMapper(typeof(Program).Assembly);
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowOrigin",
-        builder => builder.WithOrigins("http://localhost:5242"));
+        builder => builder.WithOrigins("http://localhost:5242", "http://localhost:4200")
+                          .AllowAnyMethod()
+                          .AllowAnyHeader());
+
 });
 
 builder.Services.AddDbContext<ApplicationDBContext>(options =>

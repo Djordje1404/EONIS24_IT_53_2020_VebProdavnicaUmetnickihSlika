@@ -164,6 +164,14 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
                     b.Property<DateTime?>("DateOfBirth")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("Desc")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("ArtistId");
 
                     b.ToTable("Artists", (string)null);
@@ -174,21 +182,27 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
                             ArtistId = new Guid("c127dd32-9958-4922-803e-8a157e79f1c5"),
                             ArtistFirstName = "Leonardo",
                             ArtistLastName = "da Vinci",
-                            DateOfBirth = new DateTime(1452, 4, 15, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            DateOfBirth = new DateTime(1452, 4, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Desc = "Leonardo da Vinci, a Renaissance polymath born on April 15, 1452, in Vinci, Italy, is renowned for his remarkable contributions to various fields including art, science, and engineering. His masterpieces, such as the iconic \"Mona Lisa\" and \"The Last Supper,\" reflect his unparalleled skill and creativity in the realm of visual arts. Beyond his artistic prowess, da Vinci's innovative ideas and inventions continue to inspire and influence generations to this day. He passed away on May 2, 1519, leaving behind a legacy that transcends time and disciplines.",
+                            ImageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyHfVbRa7fOzbIpvWSyQ274tIK9Tc3zTB5lg&s"
                         },
                         new
                         {
                             ArtistId = new Guid("8f59ebdc-1d1d-4a01-8de1-8d25a903d1d4"),
                             ArtistFirstName = "Michelangelo",
                             ArtistLastName = "Buonarroti",
-                            DateOfBirth = new DateTime(1475, 3, 6, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            DateOfBirth = new DateTime(1475, 3, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Desc = "Michelangelo Buonarroti, an Italian sculptor, painter, and architect, was born on March 6, 1475, in Caprese, Italy. Renowned for his iconic sculptures such as \"David\" and the \"Pietà,\" as well as his breathtaking frescoes in the Sistine Chapel, Michelangelo is celebrated as one of the greatest artists of the Italian Renaissance. His works embody unparalleled skill, emotional intensity, and a profound understanding of human anatomy. Michelangelo's artistic legacy continues to captivate and inspire countless individuals around the world.",
+                            ImageUrl = "https://cdn.britannica.com/46/75046-050-0973B0E8/Michelangelo.jpg"
                         },
                         new
                         {
                             ArtistId = new Guid("b452a2a9-7b61-4322-9965-84446d1f6ef0"),
                             ArtistFirstName = "Claude",
                             ArtistLastName = "Monet",
-                            DateOfBirth = new DateTime(1840, 11, 14, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            DateOfBirth = new DateTime(1840, 11, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Desc = "Claude Monet (14.11.1840. - 05.12.1926.) was a French painter and founder of impressionism painting who is seen as a key precursor to modernism, especially in his attempts to paint nature as he perceived it. During his long career, he was the most consistent and prolific practitioner of impressionism's philosophy of expressing one's perceptions of nature, especially as applied to plein air (outdoor) landscape painting. The term \"Impressionism\" is derived from the title of his painting Impression, soleil levant, exhibited in 1874 (the exhibition of rejects) initiated by Monet and his associates as an alternative to the Salon.",
+                            ImageUrl = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Claude_Monet_1899_Nadar_crop.jpg/220px-Claude_Monet_1899_Nadar_crop.jpg"
                         });
                 });
 
@@ -315,7 +329,8 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("OrderId")
+                    b.Property<Guid?>("OrderId")
+                        .IsRequired()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid?>("ProductId")
@@ -459,6 +474,10 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<decimal>("ListPrice")
                         .HasColumnType("decimal(18,2)");
 
@@ -501,6 +520,7 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
                             Code = "ML001",
                             CoverTypeId = new Guid("3bf7e1b8-0d38-4f03-91c1-8b5b3c7c8750"),
                             Description = "Painting by da Vinci",
+                            ImageUrl = "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/450px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
                             ListPrice = 110000m,
                             Price = 100000m,
                             Price10 = 60000m,
@@ -517,6 +537,7 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
                             Code = "DV003",
                             CoverTypeId = new Guid("3bf7e1b8-0d38-4f03-91c1-8b5b3c7c8750"),
                             Description = "Painting by Michelangelo",
+                            ImageUrl = "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg/405px-Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg",
                             ListPrice = 7000m,
                             Price = 6500m,
                             Price10 = 3300m,
@@ -533,6 +554,7 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
                             Code = "KM024",
                             CoverTypeId = new Guid("f4ee79bf-9b4a-4cf5-a66f-2e2f94e0cb17"),
                             Description = "Painting by Claude Monet",
+                            ImageUrl = "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/450px-Monet_-_Impression%2C_Sunrise.jpg",
                             ListPrice = 35000m,
                             Price = 31000m,
                             Price10 = 21200m,
