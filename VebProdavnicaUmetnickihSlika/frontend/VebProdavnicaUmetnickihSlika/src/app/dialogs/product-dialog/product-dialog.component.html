@@ -1,0 +1,83 @@
+<h2 mat-dialog-title *ngIf="action === 'create'">Create New Product</h2>
+<h2 mat-dialog-title *ngIf="action === 'edit'">Edit Product</h2>
+<h2 mat-dialog-title *ngIf="action === 'delete'">Delete Product</h2>
+
+<mat-dialog-content *ngIf="action !== 'delete'">
+    <mat-form-field>
+      <mat-label>Product Name</mat-label>
+      <input matInput [(ngModel)]="product.productName">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Description</mat-label>
+        <input matInput [(ngModel)]="product.description">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>ISBN</mat-label>
+        <input matInput [(ngModel)]="product.code">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>List Price</mat-label>
+        <input matInput [(ngModel)]="product.listPrice">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Price</mat-label>
+        <input matInput [(ngModel)]="product.price">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Price5</mat-label>
+        <input matInput [(ngModel)]="product.price5">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Price10</mat-label>
+        <input matInput [(ngModel)]="product.price10">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Technique</mat-label>
+        <input matInput [(ngModel)]="product.technique">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Quantity on Stock</mat-label>
+        <input matInput [(ngModel)]="product.quantityOnStock">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>ImageURL</mat-label>
+        <input matInput [(ngModel)]="product.imageUrl">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Period</mat-label>
+        <mat-select [(ngModel)]="product.artPeriodId">
+          <mat-option *ngFor="let period of artPeriods" [value]="period.artPeriodId">
+            {{ period.artPeriodName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Cover</mat-label>
+        <mat-select [(ngModel)]="product.coverTypeId">
+          <mat-option *ngFor="let cover of coverTypes" [value]="cover.coverTypeId">
+            {{ cover.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Artist</mat-label>
+        <mat-select [(ngModel)]="product.artistId">
+          <mat-option *ngFor="let artist of artists" [value]="artist.artistId">
+            {{ artist.artistFirstName }} {{ artist.artistLastName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+    
+  </mat-dialog-content>
+
+<mat-dialog-content *ngIf="action === 'delete'">
+  <p>Are you sure you want to delete this product?</p>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-button *ngIf="action === 'create'" (click)="onSave()">Create</button>
+  <button mat-button *ngIf="action === 'edit'" (click)="onSave()">Save</button>
+  <button mat-button *ngIf="action === 'delete'" (click)="onDelete()">Delete</button>
+</mat-dialog-actions>

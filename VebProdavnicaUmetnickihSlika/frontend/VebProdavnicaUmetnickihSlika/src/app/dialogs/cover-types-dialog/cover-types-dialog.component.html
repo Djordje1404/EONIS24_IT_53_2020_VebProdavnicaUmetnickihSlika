@@ -1,0 +1,26 @@
+<h2 mat-dialog-title *ngIf="action === 'create'">Create New Cover Type</h2>
+<h2 mat-dialog-title *ngIf="action === 'edit'">Edit Cover Type</h2>
+<h2 mat-dialog-title *ngIf="action === 'delete'">Delete Cover Type</h2>
+
+<mat-dialog-content *ngIf="action !== 'delete'">
+    <mat-form-field>
+      <mat-label>Name</mat-label>
+      <input matInput [(ngModel)]="coverType.name">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Description</mat-label>
+        <input matInput [(ngModel)]="coverType.description">
+      </mat-form-field>
+    
+  </mat-dialog-content>
+
+<mat-dialog-content *ngIf="action === 'delete'">
+  <p>Are you sure you want to delete this cover type?</p>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-button *ngIf="action === 'create'" (click)="onSave()">Create</button>
+  <button mat-button *ngIf="action === 'edit'" (click)="onSave()">Save</button>
+  <button mat-button *ngIf="action === 'delete'" (click)="onDelete()">Delete</button>
+</mat-dialog-actions>

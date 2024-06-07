@@ -33,19 +33,14 @@
                 </div>
             </div>
             <p>Technique: {{ product.technique }}</p>
+            <p>Cover Type: {{ getCoverTypeName(product.coverTypeId) }}</p>
+            <p>Art Period: {{ getArtPeriodName(product.artPeriodId) }}</p>
 
             <p>{{ product.description }}</p>
             <div class="row">
                 <div class="col">
                     <label for="quantityInput">COUNT</label>
                     <input type="number" id="quantityInput" class="form-control" [(ngModel)]="quantity" min="1" [max]="product.quantityOnStock">
-                </div>
-                <div class="col">
-                    <label for="coverTypeSelect">COVER TYPE</label>
-                    <select id="coverTypeSelect" class="form-control" [(ngModel)]="selectedCoverType">
-                        <option value="" disabled selected>Select Cover Type</option>
-                        <option *ngFor="let coverType of coverTypes" [value]="coverType">{{ coverType }}</option>
-                    </select>
                 </div>
             </div>
 

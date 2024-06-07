@@ -13,5 +13,6 @@ export class Customer{
     email: string;
     phoneNumber: string;
     password: string;
+    salt: string;
     
 }

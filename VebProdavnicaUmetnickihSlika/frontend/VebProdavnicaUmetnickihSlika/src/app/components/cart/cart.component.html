@@ -1,0 +1,55 @@
+<div>
+  <app-navbar></app-navbar>
+</div>
+<!-- cart.component.html -->
+<div class="container mt-4">
+  <h2>My Cart</h2>
+  <div *ngIf="orderDetails.length > 0; else emptyCart">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Price</th>
+          <th>Total</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let orderDetail of orderDetails">
+          <td>{{ getProductName(orderDetail.productId) }}</td>
+          <td>{{ orderDetail.quantity }}</td>
+          <td>
+            <ng-container *ngIf="orderDetail.quantity > 5 && orderDetail.quantity <= 10">
+              <del>{{ productMap[orderDetail.productId].price | currency }}</del>
+              <br>
+              <span>{{ productMap[orderDetail.productId].price5 | currency }}</span>
+            </ng-container>
+            <ng-container *ngIf="orderDetail.quantity > 10">
+              <del>{{ productMap[orderDetail.productId].price | currency }}</del>
+              <br>
+              <span>{{ productMap[orderDetail.productId].price10 | currency }}</span>
+            </ng-container>
+            <ng-container *ngIf="orderDetail.quantity <= 5">
+              {{ productMap[orderDetail.productId].price | currency }}
+            </ng-container>
+          </td>
+          <td>{{ orderDetail.quantity * getPrice(orderDetail) | currency }}</td>
+          <td>
+            <button class="btn btn-success btn-sm quantity-btn" (click)="decreaseQuantity(orderDetail)">
+              <i class="bi bi-dash"></i>
+            </button>
+            <button class="btn btn-success btn-sm quantity-btn" (click)="increaseQuantity(orderDetail)">
+              <i class="bi bi-plus"></i>
+            </button>
+            <button class="btn btn-danger btn-sm" (click)="removeFromCart(orderDetail.orderDetailId)">Remove</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <button class="btn btn-warning" (click)="clearCart()">Clear Cart</button>
+  </div>
+  <ng-template #emptyCart>
+    <p>Your cart is empty.</p>
+  </ng-template>
+</div>

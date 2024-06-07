@@ -1,0 +1,68 @@
+<h2 mat-dialog-title *ngIf="action === 'create'">Create New Customer</h2>
+<h2 mat-dialog-title *ngIf="action === 'edit'">Edit Customer</h2>
+<h2 mat-dialog-title *ngIf="action === 'delete'">Delete Customer</h2>
+
+<mat-dialog-content *ngIf="action !== 'delete'">
+    <mat-form-field>
+      <mat-label>First Name</mat-label>
+      <input matInput [(ngModel)]="customer.firstName">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Last Name</mat-label>
+        <input matInput [(ngModel)]="customer.lastName">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Username</mat-label>
+        <input matInput [(ngModel)]="customer.userName">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>State</mat-label>
+        <input matInput [(ngModel)]="customer.state">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>City</mat-label>
+        <input matInput [(ngModel)]="customer.city">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Street Address</mat-label>
+        <input matInput [(ngModel)]="customer.streetAddress">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>PostalCode</mat-label>
+        <input matInput [(ngModel)]="customer.postalCode">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Role</mat-label>
+        <mat-select [(ngModel)]="customer.role" disabled>
+          <mat-option [value]="getRoleValue('Customer')">Customer</mat-option>
+        </mat-select>
+      </mat-form-field>
+    <mat-form-field>
+        <mat-label>Email</mat-label>
+        <input matInput [(ngModel)]="customer.email">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>PhoneNumber</mat-label>
+        <input matInput [(ngModel)]="customer.phoneNumber">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Password</mat-label>
+        <input matInput [(ngModel)]="customer.password">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Salt</mat-label>
+        <input matInput [(ngModel)]="customer.salt">
+    </mat-form-field>
+    
+  </mat-dialog-content>
+
+<mat-dialog-content *ngIf="action === 'delete'">
+  <p>Are you sure you want to delete this customer?</p>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-button *ngIf="action === 'create'" (click)="onSave()">Create</button>
+  <button mat-button *ngIf="action === 'edit'" (click)="onSave()">Save</button>
+  <button mat-button *ngIf="action === 'delete'" (click)="onDelete()">Delete</button>
+</mat-dialog-actions>

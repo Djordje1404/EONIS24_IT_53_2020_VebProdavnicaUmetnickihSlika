@@ -9,6 +9,8 @@ import { NavbarComponent } from '../navbar/navbar.component';
 import { ProductService } from '../../services/product.service';
 import { ArtistService } from '../../services/artist.service';
 import { Artist } from '../../models/Artist';
+import { CoverType } from '../../models/CoverType';
+import { CoverTypeService } from '../../services/cover-type.service';
 
 @Component({
   selector: 'app-product',
@@ -20,14 +22,17 @@ import { Artist } from '../../models/Artist';
 export class ProductComponent {
   products: Product[] = [];
   artists: Artist[] = [];
+  coverTypes: CoverType[] = [];
   artistMap: { [key: string]: string } = {};
+  coverTypeMap: { [key: string]: string } = {};
   private subscription: Subscription = new Subscription();
 
-  constructor(private productService: ProductService, private artistService: ArtistService) { }
+  constructor(private productService: ProductService, private artistService: ArtistService, private coverTypesService: CoverTypeService) { }
 
   ngOnInit(): void {
     this.loadProducts();
     this.loadArtists();
+    this.loadCoverTypes();
   }
 
   loadProducts(): void {
@@ -45,6 +50,13 @@ export class ProductComponent {
     });
   }
 
+  loadCoverTypes(): void {
+    this.coverTypesService.getAllCoverTypes().subscribe(coverTypes => {
+      this.coverTypes = coverTypes;
+      this.mapCoverTypes();
+    });
+  }
+
   mapArtists(): void {
     if (this.products.length > 0 && this.artists.length > 0) {
       this.products.forEach(product => {
@@ -56,8 +68,23 @@ export class ProductComponent {
     }
   }
 
+  mapCoverTypes(): void {
+    if (this.products.length > 0 && this.coverTypes.length > 0) {
+      this.products.forEach(product => {
+        const coverType = this.coverTypes.find(a => a.coverTypeId === product.coverTypeId);
+        if (coverType) {
+          this.coverTypeMap[product.coverTypeId] = `${coverType.name}`;
+        }
+      });
+    }
+  }
+
   getArtistName(artistId: string): string {
     return this.artistMap[artistId] || 'Unknown Artist';
+  }
+
+  getCoverTypeName(coverTypeId: string): string {
+    return this.coverTypeMap[coverTypeId] || 'Unknown CoverType';
   }
 
   ngOnChanges(): void {

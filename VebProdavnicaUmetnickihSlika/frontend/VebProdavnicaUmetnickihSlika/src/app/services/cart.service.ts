@@ -1,0 +1,59 @@
+import { Injectable } from '@angular/core';
+import { OrderDetail } from '../models/OrderDetail';
+import { BehaviorSubject } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class CartService {
+  private orderDetailsSubject = new BehaviorSubject<OrderDetail[]>(this.loadCartFromLocalStorage());
+  orderDetails$ = this.orderDetailsSubject.asObservable();
+
+  get orderDetails(): OrderDetail[] {
+    return this.orderDetailsSubject.getValue();
+  }
+
+  addToCart(orderDetail: OrderDetail): void {
+    const currentOrderDetails = this.orderDetails;
+    const existingOrderDetail = currentOrderDetails.find(detail => detail.productId === orderDetail.productId);
+
+    if (existingOrderDetail) {
+      existingOrderDetail.quantity += orderDetail.quantity;
+    } else {
+      currentOrderDetails.push(orderDetail);
+    }
+
+    this.orderDetailsSubject.next(currentOrderDetails);
+    this.saveCartToLocalStorage(currentOrderDetails);
+  }
+
+  updateCart(orderDetails: OrderDetail[]): void {
+    this.orderDetailsSubject.next(orderDetails);
+    this.saveCartToLocalStorage(orderDetails);
+  }
+
+  removeFromCart(orderDetailId: string): void {
+    const currentOrderDetails = this.orderDetails.filter(detail => detail.orderDetailId !== orderDetailId);
+    this.orderDetailsSubject.next(currentOrderDetails);
+    this.saveCartToLocalStorage(currentOrderDetails);
+  }
+
+  clearCart(): void {
+    this.orderDetailsSubject.next([]);
+    this.saveCartToLocalStorage([]);
+  }
+
+  private saveCartToLocalStorage(orderDetails: OrderDetail[]): void {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem('cart', JSON.stringify(orderDetails));
+    }
+  }
+
+  private loadCartFromLocalStorage(): OrderDetail[] {
+    if (typeof localStorage !== 'undefined') {
+      const cart = localStorage.getItem('cart');
+      return cart ? JSON.parse(cart) : [];
+    }
+    return [];
+  }
+}

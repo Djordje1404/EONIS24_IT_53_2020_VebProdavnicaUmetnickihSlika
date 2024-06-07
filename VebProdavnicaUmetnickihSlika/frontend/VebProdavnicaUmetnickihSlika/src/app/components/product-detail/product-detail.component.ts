@@ -8,6 +8,12 @@ import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { Artist } from '../../models/Artist';
 import { FormsModule } from '@angular/forms';
+import { CartService } from '../../services/cart.service';
+import { OrderDetail } from '../../models/OrderDetail';
+import { CoverTypeService } from '../../services/cover-type.service';
+import { CoverType } from '../../models/CoverType';
+import { ArtPeriodService } from '../../services/art-period.service';
+import { ArtPeriod } from '../../models/ArtPeriod';
 
 @Component({
     selector: 'app-product-detail',
@@ -21,13 +27,16 @@ export class ProductDetailComponent {
   artist: Artist[] = [];
   artistMap: { [key: string]: string } = {};
   quantity: number = 1;
-  coverTypes: string[] = ['Wooden Frame', 'Metal Frame', 'Plastic Frame']; // Primer tipova rama
-  selectedCoverType: string = '';
+  coverTypeMap: { [key: string]: string } = {};
+  artPeriodMap: { [key: string]: string } = {};
 
   constructor(
     private route: ActivatedRoute,
     private productService: ProductService,
-    private artistService: ArtistService
+    private artistService: ArtistService,
+    private coverTypeService: CoverTypeService,
+    private artPeriodService: ArtPeriodService,
+    private cartService: CartService
   ) { }
 
   ngOnInit(): void {
@@ -37,6 +46,8 @@ export class ProductDetailComponent {
       this.productService.getProduct(id).subscribe(data => {
         this.product = data;
         this.loadArtists();
+        this.loadCoverTypes();
+        this.loadArtPeriods();
       }, error => {
         console.error('Error fetching product:', error);
       });
@@ -53,8 +64,36 @@ export class ProductDetailComponent {
     });
   }
 
+  loadCoverTypes(): void {
+      this.coverTypeService.getAllCoverTypes().subscribe(data => {
+      data.forEach((coverType: CoverType) => {
+        this.coverTypeMap[coverType.coverTypeId] = coverType.name;
+      });
+    }, error => {
+      console.error('Error fetching cover types:', error);
+    });
+  }
+
+  loadArtPeriods(): void {
+      this.artPeriodService.getAllArtPeriods().subscribe(data => {
+      data.forEach((artPeriod: ArtPeriod) => {
+        this.artPeriodMap[artPeriod.artPeriodId] = artPeriod.artPeriodName;
+      });
+    }, error => {
+      console.error('Error fetching cover types:', error);
+    });
+  }
+
   getArtistName(artistId: string): string {
     return this.artistMap[artistId] || 'Unknown Artist';
+  }
+
+  getCoverTypeName(coverTypeId: string): string {
+    return this.coverTypeMap[coverTypeId] || 'Unknown CoverType';
+  }
+
+  getArtPeriodName(artPeriodId: string): string {
+    return this.artPeriodMap[artPeriodId] || 'Unknown ArtPeriod';
   }
 
   addToCart(): void {
@@ -62,11 +101,18 @@ export class ProductDetailComponent {
       alert('You must order at least 1 item.');
     } else if (this.quantity > (this.product?.quantityOnStock || 0)) {
       alert(`Cannot add ${this.quantity} items to the cart. Only ${this.product?.quantityOnStock} available in stock.`);
-    } else if (!this.selectedCoverType) {
-      alert('You must select a cover type.');
     } else if (this.product?.productId) {
-      // Implement the logic to add the product to the cart with the specified quantity and cover type
-      console.log(`Adding ${this.quantity} of ${this.product?.productName} with ${this.selectedCoverType} to the cart.`);
+      const orderDetail: OrderDetail = {
+        orderDetailId: `${new Date().getTime()}`, // Generišite jedinstveni ID
+        quantity: this.quantity,
+        productId: this.product.productId,
+        orderId: '', // Možete dodati logiku za postavljanje ID-a porudžbine ako je potrebno
+        price: this.product.price,
+        price5: this.product.price5,
+        price10: this.product.price10
+      };
+
+      this.cartService.addToCart(orderDetail);
 
       // Update the product quantity on stock
       if (this.product) {

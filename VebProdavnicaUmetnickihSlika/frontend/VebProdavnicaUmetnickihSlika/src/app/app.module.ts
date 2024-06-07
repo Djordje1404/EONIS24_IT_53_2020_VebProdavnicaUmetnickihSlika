@@ -7,6 +7,7 @@ import { routes } from "./app.routes";
 import { NgbPagination } from "@ng-bootstrap/ng-bootstrap";
 import { FormsModule } from "@angular/forms";
 import { NgxPaginationModule } from "ngx-pagination";
+import { BehaviorSubject } from "rxjs";
 //import { MatDialogModule } from "@angular/material/dialog"
 
 @NgModule({
