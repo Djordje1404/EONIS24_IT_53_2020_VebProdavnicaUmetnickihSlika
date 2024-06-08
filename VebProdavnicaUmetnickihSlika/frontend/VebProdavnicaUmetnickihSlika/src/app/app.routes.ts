@@ -10,17 +10,22 @@ import { ArtPeriodsComponent } from './components/art-periods/art-periods.compon
 import { CoverTypesComponent } from './components/cover-types/cover-types.component';
 import { AdminProductComponent } from './components/admin-product/admin-product.component';
 import { CustomersComponent } from './components/customers/customers.component';
+import { LoginComponent } from './components/login/login.component';
+import { AuthGuard } from './components/auth.guard';
+import { RegisterComponent } from './components/register/register.component';
 
 export const routes: Routes = [
     { path: '',         component: HomeComponent},
-    { path: 'admins',    component: AdminsComponent},
+    { path: 'admins',    component: AdminsComponent, canActivate: [AuthGuard]},
     { path: 'artists',    component: ArtistsComponent},
-    { path: 'admin-artists',    component: AdminArtistsComponent},
-    { path: 'artPeriod',    component: ArtPeriodsComponent},
-    { path: 'customers',    component: CustomersComponent},
-    { path: 'coverType',    component: CoverTypesComponent},
-    { path: 'cart', component: CartComponent },
+    { path: 'admin-artists',    component: AdminArtistsComponent, canActivate: [AuthGuard]},
+    { path: 'artPeriod',    component: ArtPeriodsComponent, canActivate: [AuthGuard]},
+    { path: 'customers',    component: CustomersComponent, canActivate: [AuthGuard]},
+    { path: 'coverType',    component: CoverTypesComponent, canActivate: [AuthGuard]},
+    { path: 'cart', component: CartComponent, canActivate: [AuthGuard] },
     { path: 'products',    component: ProductComponent},
-    { path: 'admin-products',    component: AdminProductComponent},
+    { path: 'admin-products',    component: AdminProductComponent, canActivate: [AuthGuard]},
     { path: 'product-detail/:id', component: ProductDetailComponent },
+    { path: 'login', component: LoginComponent },
+    { path: 'register', component: RegisterComponent }
 ];

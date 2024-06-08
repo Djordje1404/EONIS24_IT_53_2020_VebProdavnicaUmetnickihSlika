@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { ArtistService } from '../../services/artist.service';
 import { Artist } from '../../models/Artist';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 import { NavbarComponent } from "../navbar/navbar.component";
 import { ArtistDialogComponent } from '../../dialogs/artist-dialog/artist-dialog.component';
@@ -20,11 +20,13 @@ export class ArtistsComponent {
   artists: Artist[] = [];
   private subscription: Subscription = new Subscription();
 
-  constructor(private artistService: ArtistService, public dialog: MatDialog) { }
+  constructor(private artistService: ArtistService, public dialog: MatDialog, private http: HttpClient) { }
+
+  
 
   ngOnInit(): void {
-    this.loadArtists();
-  }
+     this.loadArtists();
+   }
 
   loadArtists(): void {
     this.subscription.add(

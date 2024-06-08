@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { OrderDetail } from '../models/OrderDetail';
 import { BehaviorSubject } from 'rxjs';
+import { LocalStorageService } from './local-storage.service';
 
 @Injectable({
   providedIn: 'root'
@@ -8,6 +9,8 @@ import { BehaviorSubject } from 'rxjs';
 export class CartService {
   private orderDetailsSubject = new BehaviorSubject<OrderDetail[]>(this.loadCartFromLocalStorage());
   orderDetails$ = this.orderDetailsSubject.asObservable();
+
+  constructor(private localStorageService: LocalStorageService) {}
 
   get orderDetails(): OrderDetail[] {
     return this.orderDetailsSubject.getValue();
@@ -44,16 +47,11 @@ export class CartService {
   }
 
   private saveCartToLocalStorage(orderDetails: OrderDetail[]): void {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('cart', JSON.stringify(orderDetails));
-    }
+    this.localStorageService.setItem('cart', JSON.stringify(orderDetails));
   }
 
   private loadCartFromLocalStorage(): OrderDetail[] {
-    if (typeof localStorage !== 'undefined') {
-      const cart = localStorage.getItem('cart');
-      return cart ? JSON.parse(cart) : [];
-    }
-    return [];
+    const cart = this.localStorageService.getItem('cart');
+    return cart ? JSON.parse(cart) : [];
   }
 }
