@@ -19,7 +19,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
     [ApiController]
     [Route("api/[controller]")]
     [Produces("application/json", "application/xml")]
-    
+
     public class AdminController : ControllerBase
     {
         private readonly IAdminRepository adminRepository;
@@ -41,7 +41,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
 
         [HttpGet]
         [HttpHead]
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         public ActionResult<List<AdminDto>> GetAdmins([FromQuery] SieveModel model)
@@ -62,7 +62,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("{adminId}")]
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public ActionResult<AdminDto> GetAdmin(Guid adminId)
         {
             var admin = adminRepository.GetAdminById(adminId);
@@ -77,7 +77,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("search")]
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public IActionResult Search(String? firstName, String? lastName, String? state, String? city, String? street, String? postalCode, String? email, String? phone)
         {
             var admins = adminRepository.FindAdmins(firstName, lastName, state, city, street, postalCode, email, phone);
@@ -103,6 +103,11 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                     return BadRequest(ModelState); // Vraćajte 400 Bad Request za validacione greške
                 }
 
+                if (context.Admins.Any(a => a.UserName == admin.UserName) || context.Customers.Any(c => c.UserName == admin.UserName))
+                {
+                    return BadRequest("Username already exists.");
+                }
+
                 string passwordHash = BCrypt.Net.BCrypt.HashPassword(admin.Password);
                 admin.Password = passwordHash;
 
@@ -125,7 +130,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public ActionResult<AdminDto> UpdateAdmin(AdminUpdateDto admin)
         {
             try
@@ -151,7 +156,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpDelete("{adminId}")]
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public IActionResult DeleteAdmin(Guid adminId)
         {
             try

@@ -27,7 +27,7 @@ namespace VebProdavnicaUmetnickihSlika.Data
 
         #region GalleryWebShopDB3
 
-        
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer(configuration.GetConnectionString("DefaultConnectionString"));
@@ -40,7 +40,7 @@ namespace VebProdavnicaUmetnickihSlika.Data
         public DbSet<OrderHeader> OrderHeaders { get; set; }
         public DbSet<OrderDetail> OrderDetails { get; set; }
         public DbSet<Product> Products { get; set; }
-        
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
 
@@ -57,6 +57,8 @@ namespace VebProdavnicaUmetnickihSlika.Data
             builder.Entity<Customer>()
                 .HasIndex(c => c.Email)
                 .IsUnique();
+
+
 
             builder.Entity<OrderHeader>()
             .Property(o => o.OrderTotal)
@@ -88,6 +90,12 @@ namespace VebProdavnicaUmetnickihSlika.Data
 
             builder.Entity<Admin>().ToTable("Admins");
             builder.Entity<Admin>().HasCheckConstraint("CHK_Admin_Role", "Role IN (0)");
+            builder.Entity<Admin>()
+                .HasIndex(a => a.UserName)
+                .IsUnique();
+            builder.Entity<Admin>()
+                .HasIndex(a => a.Email)
+                .IsUnique();
 
             builder.Entity<ArtPeriod>().ToTable("ArtPeriods");
 
@@ -95,6 +103,12 @@ namespace VebProdavnicaUmetnickihSlika.Data
 
             builder.Entity<Customer>().ToTable("Customers");
             builder.Entity<Customer>().HasCheckConstraint("CHK_Customer_Role", "Role IN (1)");
+            builder.Entity<Customer>()
+                .HasIndex(c => c.UserName)
+                .IsUnique();
+            builder.Entity<Customer>()
+                .HasIndex(c => c.Email)
+                .IsUnique();
 
             builder.Entity<OrderHeader>().ToTable("OrderHeaders");
             builder.Entity<OrderHeader>().HasCheckConstraint("CHK_Order_Status", "OrderStatus IN (0,1,2,3,4)");
@@ -107,7 +121,7 @@ namespace VebProdavnicaUmetnickihSlika.Data
 
             builder.Entity<Artist>().ToTable("Artists");
 
-            
+
 
             builder.Entity<CoverType>()
                 .HasData(new

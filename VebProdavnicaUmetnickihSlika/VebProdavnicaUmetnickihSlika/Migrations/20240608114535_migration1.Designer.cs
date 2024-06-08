@@ -12,8 +12,8 @@ using VebProdavnicaUmetnickihSlika.Data;
 namespace VebProdavnicaUmetnickihSlika.Migrations
 {
     [DbContext(typeof(ApplicationDBContext))]
-    [Migration("20240606184352_mig1")]
-    partial class mig1
+    [Migration("20240608114535_migration1")]
+    partial class migration1
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

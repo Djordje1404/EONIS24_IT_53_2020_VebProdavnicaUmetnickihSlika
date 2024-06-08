@@ -37,6 +37,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpHead]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
+        //[Authorize(Roles = "Admin")]
 
         public ActionResult<List<ArtistDto>> GetArtists([FromQuery] SieveModel model)
         {
@@ -84,7 +85,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        //[Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin")]
         public ActionResult<ArtistConfirmationDto> CreateArtist([FromBody] ArtistCreationDto artist)
         {
             if (!ModelState.IsValid)

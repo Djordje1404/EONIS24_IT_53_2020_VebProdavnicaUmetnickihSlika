@@ -10,19 +10,21 @@ using VebProdavnicaUmetnickihSlika.Models.DTO;
 using VebProdavnicaUmetnickihSlika.Data.Repositories;
 using Sieve.Services;
 using Sieve.Models;
+using VebProdavnicaUmetnickihSlika.Data;
 
 namespace VebProdavnicaUmetnickihSlika.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
     [Produces("application/json", "application/xml")]
-    [Authorize(Roles = "Admin")]
+    //[Authorize(Roles = "Admin")]
     public class CustomerController : ControllerBase
     {
         private readonly ICustomerRepository customerRepository;
         private readonly LinkGenerator linkGenerator;
         private readonly IMapper mapper;
         private readonly SieveProcessor sieveProcessor;
+        private readonly ApplicationDBContext context;
         //private readonly IService service;
 
         public CustomerController(ICustomerRepository customerRepository, LinkGenerator linkGenerator, IMapper mapper, SieveProcessor sieveProcessor)
@@ -94,6 +96,8 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                     return BadRequest(ModelState); // Vraćajte 400 Bad Request za validacione greške
                 }
 
+
+
                 string passwordHash = BCrypt.Net.BCrypt.HashPassword(customer.Password);
                 customer.Password = passwordHash;
 
@@ -115,7 +119,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [Authorize(Roles = "Admin,Customer")]
+        //[Authorize(Roles = "Admin,Customer")]
         public ActionResult<CustomerDto> UpdateCustomer(CustomerUpdateDto customer)
         {
             try
@@ -125,6 +129,9 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 {
                     return NotFound();
                 }
+
+
+
                 Customer customerEntity = mapper.Map<Customer>(customer);
                 mapper.Map(customerEntity, oldCustomer);
                 customerRepository.SaveChanges();
@@ -141,7 +148,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpDelete("{customerId}")]
-        [Authorize(Roles = "Admin,Customer")]
+        //[Authorize(Roles = "Admin,Customer")]
         public IActionResult DeleteCustomer(Guid customerId)
         {
             try
@@ -152,6 +159,8 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 {
                     return NotFound();
                 }
+
+
 
                 customerRepository.DeleteCustomer(customerId);
                 customerRepository.SaveChanges();

@@ -17,10 +17,10 @@ var configuration = new ConfigurationBuilder()
     .SetBasePath(Directory.GetCurrentDirectory())
     .AddJsonFile("appsettings.json")
     .Build();
+
 // Add services to the container.
 
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
@@ -34,17 +34,18 @@ builder.Services.AddSwaggerGen(options =>
     options.OperationFilter<SecurityRequirementsOperationFilter>();
 });
 
-builder.Services.AddAuthentication().AddJwtBearer(options =>
-{
-    options.TokenValidationParameters = new TokenValidationParameters
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
     {
-        ValidateIssuerSigningKey = true,
-        ValidateAudience = false,
-        ValidateIssuer = false,
-        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuerSigningKey = true,
+            ValidateAudience = false,
+            ValidateIssuer = false,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(
                 builder.Configuration.GetSection("AppSettings:Token").Value!))
-    };
-});
+        };
+    });
 
 builder.Services.AddSingleton<SieveProcessor>();
 
@@ -57,7 +58,6 @@ builder.Services.AddScoped<IOrderDetailRepository, OrderDetailRepository>();
 builder.Services.AddScoped<IOrderHeaderRepository, OrderHeaderRepository>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
-//Dodajte registraciju AutoMapper-a
 builder.Services.AddAutoMapper(typeof(Program).Assembly);
 
 builder.Services.AddCors(options =>
@@ -66,7 +66,6 @@ builder.Services.AddCors(options =>
         builder => builder.WithOrigins("http://localhost:5242", "http://localhost:4200")
                           .AllowAnyMethod()
                           .AllowAnyHeader());
-
 });
 
 builder.Services.AddDbContext<ApplicationDBContext>(options =>
@@ -74,11 +73,6 @@ builder.Services.AddDbContext<ApplicationDBContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnectionString"))
     .LogTo(Console.WriteLine, LogLevel.Information);
 });
-
-
-
-
-
 
 var app = builder.Build();
 
@@ -97,13 +91,14 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+// Dodajte ovaj middleware pre autorizacije
+app.UseAuthentication();
+
 app.UseAuthorization();
 
 app.MapControllers();
-//app.MapRazorPages();
 
 app.Run();
-
 
 
 

@@ -46,7 +46,7 @@ namespace VebProdavnicaUmetnickihSlika.Models
         [Required]
         [Sieve(CanFilter = true, CanSort = true)] public Guid ArtistId { get; set; }
         [ForeignKey("ArtistId")]
-        public Artist? Artist { get; set;}
+        public Artist? Artist { get; set; }
 
     }
 }

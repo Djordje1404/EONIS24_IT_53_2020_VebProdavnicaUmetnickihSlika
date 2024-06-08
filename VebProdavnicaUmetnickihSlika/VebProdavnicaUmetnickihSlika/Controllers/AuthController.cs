@@ -13,22 +13,24 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    
+
     public class AuthController : ControllerBase
     {
         private IAdminRepository adminRepository;
         private ICustomerRepository customerRepository;
         private readonly IConfiguration _configuration;
+        private readonly ApplicationDBContext context;
 
-        public AuthController(IAdminRepository adminRepository, ICustomerRepository customerRepository, IConfiguration _configuration) 
+        public AuthController(IAdminRepository adminRepository, ICustomerRepository customerRepository, IConfiguration _configuration)
         {
             this.adminRepository = adminRepository;
             this._configuration = _configuration;
             this.customerRepository = customerRepository;
+            this.context = context;
         }
 
         [HttpPost("login")]
-        public ActionResult<Admin> Login (LoginDto request)
+        public ActionResult<Admin> Login(LoginDto request)
         {
             /* if(korisnik.username != request.username)
              {
@@ -46,15 +48,43 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
             if (admin != null)
             {
                 string token = CreateToken(admin);
-                return Ok(token);
+                return Ok(new { token });
             }
             else if (customer != null)
             {
                 string token = CreateTokenCustomer(customer);
-                return Ok(token);
+                return Ok(new { token });
             }
-            
+
             return NotFound("The user does not exist. Please enter the correct username and password.");
+        }
+
+        [HttpPost("register")]
+        public ActionResult Register(RegisterDto request)
+        {
+
+
+            string passwordHash = BCrypt.Net.BCrypt.HashPassword(request.Password);
+            Customer newCustomer = new Customer
+            {
+                CustomerId = Guid.NewGuid(),
+                UserName = request.UserName,
+                Password = passwordHash,
+                Email = request.Email,
+                FirstName = request.FirstName,
+                LastName = request.LastName,
+                State = request.State,
+                City = request.City,
+                StreetAddress = request.StreetAddress,
+                PostalCode = request.PostalCode,
+                PhoneNumber = request.PhoneNumber,
+                Role = RoleEnum.Customer
+            };
+
+            customerRepository.CreateCustomer(newCustomer);
+            customerRepository.SaveChanges();
+
+            return Ok(new { message = "Registration successful." });
         }
 
         private string CreateTokenCustomer(Customer customer)
