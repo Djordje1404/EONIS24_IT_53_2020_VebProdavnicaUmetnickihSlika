@@ -145,3 +145,4 @@ C:\Users\djord\git\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\VebProdavnica
 C:\Users\djord\git\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\VebProdavnicaUmetnickihSlika\VebProdavnicaUmetnickihSlika\bin\Debug\net8.0\Swashbuckle.AspNetCore.Filters.dll
 C:\Users\djord\git\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\VebProdavnicaUmetnickihSlika\VebProdavnicaUmetnickihSlika\bin\Debug\net8.0\Swashbuckle.AspNetCore.Filters.Abstractions.dll
 C:\Users\djord\git\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\VebProdavnicaUmetnickihSlika\VebProdavnicaUmetnickihSlika\bin\Debug\net8.0\Sieve.dll
+C:\Users\djord\git\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\VebProdavnicaUmetnickihSlika\VebProdavnicaUmetnickihSlika\bin\Debug\net8.0\Stripe.net.dll

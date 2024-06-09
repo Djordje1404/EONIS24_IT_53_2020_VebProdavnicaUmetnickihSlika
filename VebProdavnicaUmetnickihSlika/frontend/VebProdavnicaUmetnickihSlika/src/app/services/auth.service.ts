@@ -3,6 +3,8 @@ import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, catchError, map, throwError } from 'rxjs';
 import { LocalStorageService } from './local-storage.service';
+import { CartService } from './cart.service';
+import { jwtDecode } from 'jwt-decode';
 
 @Injectable({
   providedIn: 'root'
@@ -15,6 +17,7 @@ export class AuthService {
     private http: HttpClient,
     private router: Router,
     private localStorageService: LocalStorageService,
+    private cartService: CartService
   ) {}
 
   register(user: any): Observable<any> {
@@ -50,6 +53,7 @@ export class AuthService {
 
   logout(): void {
     this.localStorageService.removeItem('token');
+    this.cartService.clearCart();
     this.router.navigate(['/login']);
   }
 
@@ -61,6 +65,25 @@ export class AuthService {
     const token = this.localStorageService.getItem('token');
     console.log('Retrieved token from localStorage:', token);
     return this.localStorageService.getItem('token');
+  }
+
+  getCurrentUser(): Observable<any> {
+    const token = this.getToken();
+    if (!token) return throwError(() => new Error('No token found'));
+
+    const tokenPayload = jwtDecode<any>(token);
+    const username = tokenPayload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
+
+    return this.http.get<any>(`${this.baseUrl}/user/${username}`).pipe(
+      map(user => {
+        console.log("getCurrentUser in authServicets" + user);
+        return user;
+      }),
+      catchError((error) => {
+        console.error('Error fetching user data: ', error);
+        return throwError(error);
+      })
+    );
   }
 
   setRedirectUrl(url: string): void {

@@ -40,6 +40,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpHead]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [Authorize(Roles = "Admin")]
         public ActionResult<List<CustomerDto>> GetCustomers([FromQuery] SieveModel model)
         {
             var customers = customerRepository.GetCustomers();
@@ -58,6 +59,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("{customerId}")]
+        [Authorize(Roles = "Admin")]
         public ActionResult<CustomerDto> GetCustomer(Guid customerId)
         {
             var customer = customerRepository.GetCustomerById(customerId);
@@ -72,6 +74,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("search")]
+        [Authorize(Roles = "Admin")]
         public IActionResult Search(String? firstName, String? lastName, String? state, String? city, String? street, String? postalCode, String? email, String? phone)
         {
             var customers = customerRepository.FindCustomers(firstName, lastName, state, city, street, postalCode, email, phone);
@@ -119,7 +122,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        //[Authorize(Roles = "Admin,Customer")]
+        [Authorize(Roles = "Admin,Customer")]
         public ActionResult<CustomerDto> UpdateCustomer(CustomerUpdateDto customer)
         {
             try
@@ -148,7 +151,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpDelete("{customerId}")]
-        //[Authorize(Roles = "Admin,Customer")]
+        [Authorize(Roles = "Admin,Customer")]
         public IActionResult DeleteCustomer(Guid customerId)
         {
             try

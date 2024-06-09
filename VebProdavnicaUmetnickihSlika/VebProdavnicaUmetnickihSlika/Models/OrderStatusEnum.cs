@@ -6,7 +6,8 @@
         Approved,
         Processing,
         Shipped,
-        Cancelled
+        Cancelled,
+        Failed
 
     }
 }

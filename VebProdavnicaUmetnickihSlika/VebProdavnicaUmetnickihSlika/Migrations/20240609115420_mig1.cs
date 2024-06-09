@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace VebProdavnicaUmetnickihSlika.Migrations
 {
     /// <inheritdoc />
-    public partial class migration1 : Migration
+    public partial class mig1 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -165,14 +165,15 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
                     PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     StreetAddress = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     City = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    State = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    State = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    PostalCode = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_OrderHeaders", x => x.OrderId);
                     table.CheckConstraint("CHK_Order_PaymentMethod", "PaymentMethod IN (0,1,2)");
                     table.CheckConstraint("CHK_Order_PaymentStatus", "PaymentStatus IN (0,1,2)");
-                    table.CheckConstraint("CHK_Order_Status", "OrderStatus IN (0,1,2,3,4)");
+                    table.CheckConstraint("CHK_Order_Status", "OrderStatus IN (0,1,2,3,4,5)");
                     table.ForeignKey(
                         name: "FK_OrderHeaders_Admins_AdminId",
                         column: x => x.AdminId,
@@ -254,8 +255,8 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
 
             migrationBuilder.InsertData(
                 table: "OrderHeaders",
-                columns: new[] { "OrderId", "AdminId", "Carrier", "City", "CustomerId", "OrderDate", "OrderStatus", "OrderTotal", "PaymentDate", "PaymentMethod", "PaymentStatus", "PhoneNumber", "ShippingDate", "State", "StreetAddress", "TrackingNumber" },
-                values: new object[] { new Guid("dda25e9a-8d2f-4b1b-99ff-8b1454b6f455"), new Guid("52436e2e-38b0-4f4b-9469-86b6e0f71f56"), "DHL Express", "Novi Sad", new Guid("90a3b671-6489-4984-b40d-ec38e8c579aa"), new DateTime(2024, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified), 3, 62000m, new DateTime(2024, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified), 1, 1, "01112346234", new DateTime(2024, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified), "Serbia", "Trg Mladenaca 47", "DHLEXP123456" });
+                columns: new[] { "OrderId", "AdminId", "Carrier", "City", "CustomerId", "OrderDate", "OrderStatus", "OrderTotal", "PaymentDate", "PaymentMethod", "PaymentStatus", "PhoneNumber", "PostalCode", "ShippingDate", "State", "StreetAddress", "TrackingNumber" },
+                values: new object[] { new Guid("dda25e9a-8d2f-4b1b-99ff-8b1454b6f455"), new Guid("52436e2e-38b0-4f4b-9469-86b6e0f71f56"), "DHL Express", "Novi Sad", new Guid("90a3b671-6489-4984-b40d-ec38e8c579aa"), new DateTime(2024, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified), 3, 62000m, new DateTime(2024, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified), 1, 1, "01112346234", "22000", new DateTime(2024, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified), "Serbia", "Trg Mladenaca 47", "DHLEXP123456" });
 
             migrationBuilder.InsertData(
                 table: "Products",

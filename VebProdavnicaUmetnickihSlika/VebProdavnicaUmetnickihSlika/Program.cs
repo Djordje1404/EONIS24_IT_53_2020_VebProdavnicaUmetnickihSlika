@@ -4,6 +4,8 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Sieve.Services;
+using Stripe;
+
 
 //using Sieve.Services;
 using Swashbuckle.AspNetCore.Filters;
@@ -17,6 +19,8 @@ var configuration = new ConfigurationBuilder()
     .SetBasePath(Directory.GetCurrentDirectory())
     .AddJsonFile("appsettings.json")
     .Build();
+
+StripeConfiguration.ApiKey = builder.Configuration.GetSection("Stripe:SecretKey").Value;
 
 // Add services to the container.
 
@@ -73,6 +77,8 @@ builder.Services.AddDbContext<ApplicationDBContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnectionString"))
     .LogTo(Console.WriteLine, LogLevel.Information);
 });
+
+
 
 var app = builder.Build();
 

@@ -9,6 +9,7 @@ import { LocalStorageService } from './local-storage.service';
 export class CartService {
   private orderDetailsSubject = new BehaviorSubject<OrderDetail[]>(this.loadCartFromLocalStorage());
   orderDetails$ = this.orderDetailsSubject.asObservable();
+  private cartKey = 'cart';
 
   constructor(private localStorageService: LocalStorageService) {}
 
@@ -28,6 +29,11 @@ export class CartService {
 
     this.orderDetailsSubject.next(currentOrderDetails);
     this.saveCartToLocalStorage(currentOrderDetails);
+  }
+
+  getCart(): OrderDetail[] {
+    const cart = localStorage.getItem(this.cartKey);
+    return cart ? JSON.parse(cart) : [];
   }
 
   updateCart(orderDetails: OrderDetail[]): void {

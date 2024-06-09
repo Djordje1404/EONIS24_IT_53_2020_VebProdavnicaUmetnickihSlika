@@ -99,4 +99,16 @@ export class CartComponent implements OnInit {
     console.log('Clearing cart');
     this.cartService.clearCart();
   }
+
+  isStockSufficient(): boolean {
+    return this.orderDetails.every(orderDetail => 
+      orderDetail.quantity <= this.productMap[orderDetail.productId]?.quantityOnStock
+    );
+  }
+
+  getInsufficientStockProductNames(): string[] {
+    return this.orderDetails
+      .filter(orderDetail => orderDetail.quantity > this.productMap[orderDetail.productId]?.quantityOnStock)
+      .map(orderDetail => this.productNameMap[orderDetail.productId]);
+  }
 }

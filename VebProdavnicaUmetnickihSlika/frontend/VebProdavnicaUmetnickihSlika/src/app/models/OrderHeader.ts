@@ -3,7 +3,8 @@ export enum orderStatusEnum{
     Approved = 1,
     Processing = 2,
     Shipped = 3, 
-    Cancelled = 4
+    Cancelled = 4,
+    Failed = 5
 }
 
 export enum paymentMethodEnum{
@@ -19,7 +20,7 @@ export enum paymentStatusEnum{
 
 
 export class OrderHeader {
-    orderId!: string;
+    orderId: string;
     orderDate!: Date;
     shippingDate!: Date;
     orderTotal: number;
@@ -33,6 +34,7 @@ export class OrderHeader {
     streetAddress!: string;
     city!: string;
     state!: string;
+    postalCode!: string;
     customerId!: string;
     adminId!: string;
 }

@@ -38,7 +38,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpHead]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public ActionResult<List<OrderHeaderDto>> GetOrderHeaders([FromQuery] SieveModel model)
         {
             var orderHeaders = orderHeaderRepository.GetOrderHeaders();
@@ -56,7 +56,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("{orderId}")]
-        [Authorize(Roles = "Admin,Customer")]
+        //[Authorize(Roles = "Admin,Customer")]
         public ActionResult<OrderHeaderDto> GetOrderHeader(Guid orderId)
         {
             var orderHeader = orderHeaderRepository.GetOrderHeaderById(orderId);
@@ -71,7 +71,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("customer/{customerId}")]
-        [Authorize(Roles = "Admin,Customer")]
+        //[Authorize(Roles = "Admin,Customer")]
         public ActionResult<OrderHeaderDto> GetOrderHeaderByCustomer(Guid customerId)
         {
             var orderHeaders = orderHeaderRepository.GetOrderHeadersByCustomerId(customerId);
@@ -106,7 +106,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [Authorize(Roles = "Admin,Customer")]
+        //[Authorize(Roles = "Admin,Customer")]
         public ActionResult<OrderHeaderConfirmationDto> CreateOrderHeader([FromBody] OrderHeaderCreationDto orderHeader)
         {
             try
@@ -131,7 +131,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [Authorize(Roles = "Admin,Customer")]
+        //[Authorize(Roles = "Admin,Customer")]
         public ActionResult<OrderHeaderDto> UpdateOrderHeader(OrderHeaderUpdateDto orderHeader)
         {
             try
@@ -157,7 +157,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpDelete("{orderId}")]
-        [Authorize(Roles = "Admin,Customer")]
+        //[Authorize(Roles = "Admin,Customer")]
         public IActionResult DeleteOrderHeader(Guid orderId)
         {
             try
@@ -176,6 +176,31 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
             catch (Exception)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError, "Delete error");
+            }
+        }
+
+        [HttpPut("update-status/{orderId}")]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> UpdateOrderStatus(Guid orderId, [FromBody] OrderStatusUpdateDto updateDto)
+        {
+            try
+            {
+                var orderHeader = await orderHeaderRepository.GetOrderHeaderByIdAsync(orderId);
+                if (orderHeader == null)
+                {
+                    return NotFound(new { message = "Order not found." });
+                }
+
+                orderHeader.OrderStatus = updateDto.Status;
+                await orderHeaderRepository.SaveChangesAsync();
+
+                return Ok(new { message = "Order status updated successfully." });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { message = "Error updating order status.", details = ex.Message });
             }
         }
 

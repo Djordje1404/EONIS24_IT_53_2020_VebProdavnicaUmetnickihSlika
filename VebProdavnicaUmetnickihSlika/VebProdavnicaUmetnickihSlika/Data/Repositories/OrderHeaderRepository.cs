@@ -196,6 +196,16 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories
             return query.ToList();
         }
 
+        public async Task<OrderHeader> GetOrderHeaderByIdAsync(Guid orderId)
+        {
+            return await context.OrderHeaders.FindAsync(orderId);
+        }
+
+        public async Task SaveChangesAsync()
+        {
+            await context.SaveChangesAsync();
+        }
+
         public bool SaveChanges()
         {
             return context.SaveChanges() > 0;

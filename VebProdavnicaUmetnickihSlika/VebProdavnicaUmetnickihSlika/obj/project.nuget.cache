@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "RPY9eBWUm8VgqKm8RfZUFH8RfXIqf5z0WycOwTY178HYKGSHgnr8Vj6r1TDis2oydZGb1lmu3RYKtKpE4+MDOA==",
+  "dgSpecHash": "nixRrsiGFuhfOlMFfky0ti34druCGwpMobdNsI18daKL9pYnK7rr59IyOX2LeCLlp2pSyoG6i0d+WljyvfPedQ==",
   "success": true,
   "projectFilePath": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj",
   "expectedPackageFiles": [
@@ -53,6 +53,7 @@
     "C:\\Users\\djord\\.nuget\\packages\\newtonsoft.json\\13.0.3\\newtonsoft.json.13.0.3.nupkg.sha512",
     "C:\\Users\\djord\\.nuget\\packages\\scrutor\\3.3.0\\scrutor.3.3.0.nupkg.sha512",
     "C:\\Users\\djord\\.nuget\\packages\\sieve\\2.5.5\\sieve.2.5.5.nupkg.sha512",
+    "C:\\Users\\djord\\.nuget\\packages\\stripe.net\\44.11.0\\stripe.net.44.11.0.nupkg.sha512",
     "C:\\Users\\djord\\.nuget\\packages\\swashbuckle.aspnetcore\\6.4.0\\swashbuckle.aspnetcore.6.4.0.nupkg.sha512",
     "C:\\Users\\djord\\.nuget\\packages\\swashbuckle.aspnetcore.filters\\8.0.0\\swashbuckle.aspnetcore.filters.8.0.0.nupkg.sha512",
     "C:\\Users\\djord\\.nuget\\packages\\swashbuckle.aspnetcore.filters.abstractions\\8.0.0\\swashbuckle.aspnetcore.filters.abstractions.8.0.0.nupkg.sha512",

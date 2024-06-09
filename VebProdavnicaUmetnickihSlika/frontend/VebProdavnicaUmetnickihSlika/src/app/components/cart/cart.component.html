@@ -3,6 +3,11 @@
 </div>
 <!-- cart.component.html -->
 <div class="container mt-4">
+  <div *ngIf="!isStockSufficient()" class="alert alert-danger">
+    <p *ngFor="let productName of getInsufficientStockProductNames()">
+      Please correct the product quantity. The quantity of {{ productName }} products is greater than the current stock balance.
+    </p>
+  </div>
   <h2>My Cart</h2>
   <div *ngIf="orderDetails.length > 0; else emptyCart">
     <table class="table">
@@ -42,12 +47,14 @@
             <button class="btn btn-success btn-sm quantity-btn" (click)="increaseQuantity(orderDetail)">
               <i class="bi bi-plus"></i>
             </button>
-            <button class="btn btn-danger btn-sm" (click)="removeFromCart(orderDetail.orderDetailId)">Remove</button>
+            <button class="btn btn-danger btn-sm" *ngIf="orderDetail.orderDetailId" (click)="removeFromCart(orderDetail.orderDetailId!)">Remove</button>
           </td>
         </tr>
       </tbody>
     </table>
+    
     <button class="btn btn-warning" (click)="clearCart()">Clear Cart</button>
+    <button class="btn btn-primary" [routerLink]="['/order-summary']" [disabled]="!isStockSufficient()">Proceed to Order Summary</button>
   </div>
   <ng-template #emptyCart>
     <p>Your cart is empty.</p>

@@ -8,6 +8,7 @@ using System.Security.Claims;
 using System.Text;
 using VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 
 namespace VebProdavnicaUmetnickihSlika.Controllers
 {
@@ -21,12 +22,36 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         private readonly IConfiguration _configuration;
         private readonly ApplicationDBContext context;
 
-        public AuthController(IAdminRepository adminRepository, ICustomerRepository customerRepository, IConfiguration _configuration)
+        public AuthController(IAdminRepository adminRepository, ICustomerRepository customerRepository, IConfiguration _configuration, ApplicationDBContext context)
         {
             this.adminRepository = adminRepository;
             this._configuration = _configuration;
             this.customerRepository = customerRepository;
             this.context = context;
+        }
+
+
+        [HttpGet("user/{username}")]
+        public async Task<IActionResult> GetUserByUsername(string username)
+        {
+            var user = await context.Customers.FirstOrDefaultAsync(c => c.UserName == username);
+            if (user == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(new
+            {
+                user.CustomerId,
+                user.FirstName,
+                user.LastName,
+                user.Email,
+                user.StreetAddress,
+                user.City,
+                user.State,
+                user.PostalCode,
+                user.PhoneNumber
+            });
         }
 
         [HttpPost("login")]
@@ -47,7 +72,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
             Customer customer = customerRepository.GetCustomerByUsernameAndPassword(username, password);
             if (admin != null)
             {
-                string token = CreateToken(admin);
+                string token = CreateToken(admin); 
                 return Ok(new { token });
             }
             else if (customer != null)

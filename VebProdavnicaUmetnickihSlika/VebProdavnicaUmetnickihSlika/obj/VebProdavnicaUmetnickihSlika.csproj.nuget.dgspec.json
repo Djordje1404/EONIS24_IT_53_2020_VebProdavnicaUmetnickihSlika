@@ -92,6 +92,10 @@
               "target": "Package",
               "version": "[2.5.5, )"
             },
+            "Stripe.net": {
+              "target": "Package",
+              "version": "[44.11.0, )"
+            },
             "Swashbuckle.AspNetCore": {
               "target": "Package",
               "version": "[6.4.0, )"

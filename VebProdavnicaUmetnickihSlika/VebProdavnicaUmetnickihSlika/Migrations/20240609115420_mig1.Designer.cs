@@ -12,8 +12,8 @@ using VebProdavnicaUmetnickihSlika.Data;
 namespace VebProdavnicaUmetnickihSlika.Migrations
 {
     [DbContext(typeof(ApplicationDBContext))]
-    [Migration("20240608114535_migration1")]
-    partial class migration1
+    [Migration("20240609115420_mig1")]
+    partial class mig1
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -328,7 +328,7 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
 
             modelBuilder.Entity("VebProdavnicaUmetnickihSlika.Models.OrderDetail", b =>
                 {
-                    b.Property<Guid>("OrderDetailId")
+                    b.Property<Guid?>("OrderDetailId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
@@ -403,6 +403,10 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("PostalCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("ShippingDate")
                         .HasColumnType("datetime2");
 
@@ -429,7 +433,7 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
 
                             t.HasCheckConstraint("CHK_Order_PaymentStatus", "PaymentStatus IN (0,1,2)");
 
-                            t.HasCheckConstraint("CHK_Order_Status", "OrderStatus IN (0,1,2,3,4)");
+                            t.HasCheckConstraint("CHK_Order_Status", "OrderStatus IN (0,1,2,3,4,5)");
                         });
 
                     b.HasData(
@@ -447,6 +451,7 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
                             PaymentMethod = 1,
                             PaymentStatus = 1,
                             PhoneNumber = "01112346234",
+                            PostalCode = "22000",
                             ShippingDate = new DateTime(2024, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             State = "Serbia",
                             StreetAddress = "Trg Mladenaca 47",

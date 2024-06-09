@@ -9,6 +9,7 @@ import { FormsModule } from "@angular/forms";
 import { NgxPaginationModule } from "ngx-pagination";
 import { BehaviorSubject } from "rxjs";
 import { AuthInterceptor } from "./components/auth.interceptor";
+import { StripeService } from "./services/stripe.service";
 //import { MatDialogModule } from "@angular/material/dialog"
 
 @NgModule({
@@ -27,7 +28,8 @@ import { AuthInterceptor } from "./components/auth.interceptor";
       // Dodajte ostale module ako ih koristite
     ],
     providers: [
-      { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }
+      { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
+      StripeService
     ],
     bootstrap: []
   })

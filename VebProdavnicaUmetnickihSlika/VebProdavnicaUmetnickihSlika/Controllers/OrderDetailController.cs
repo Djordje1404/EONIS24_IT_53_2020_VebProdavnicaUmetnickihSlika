@@ -16,7 +16,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
     [ApiController]
     [Route("api/[controller]")]
     [Produces("application/json", "application/xml")]
-    [Authorize(Roles = "Admin, Customer")]
+    //[Authorize(Roles = "Admin, Customer")]
     public class OrderDetailController : ControllerBase
     {
         private readonly IOrderDetailRepository orderDetailRepository;
@@ -38,7 +38,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpHead]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public ActionResult<List<OrderDetailDto>> GetOrderDetails([FromQuery] SieveModel model)
         {
             var orderDetails = orderDetailRepository.GetOrderDetails(null);
@@ -56,7 +56,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("{orderDetailId}")]
-        [Authorize(Roles = "Admin,Customer")]
+        //[Authorize(Roles = "Admin,Customer")]
         public ActionResult<OrderDetailDto> GetOrderDetail(Guid orderDetailId)
         {
             var orderDetail = orderDetailRepository.GetOrderDetailById(orderDetailId);
@@ -86,7 +86,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [Authorize(Roles = "Admin,Customer")]
+        //[Authorize(Roles = "Admin,Customer")]
         public ActionResult<OrderDetailConfirmationDto> CreateOrderDetail([FromBody] OrderDetailCreationDto orderDetail)
         {
             try
@@ -111,7 +111,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [Authorize(Roles = "Admin,Customer")]
+        //[Authorize(Roles = "Admin,Customer")]
         public ActionResult<OrderDetailDto> UpdateOrderDetail(OrderDetailUpdateDto orderDetail)
         {
             try
@@ -137,7 +137,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpDelete("{orderDetailId}")]
-        [Authorize(Roles = "Admin,Customer")]
+        
         public IActionResult DeleteOrderDetail(Guid orderDetailId)
         {
             try

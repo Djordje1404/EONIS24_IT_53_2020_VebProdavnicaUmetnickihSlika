@@ -13,6 +13,10 @@ import { CustomersComponent } from './components/customers/customers.component';
 import { LoginComponent } from './components/login/login.component';
 import { AuthGuard } from './components/auth.guard';
 import { RegisterComponent } from './components/register/register.component';
+import { OrderSummaryComponent } from './components/order-summary/order-summary.component';
+import { StripePaymentComponent } from './components/stripe-payment/stripe-payment.component';
+import { OrderHeadersComponent } from './components/order-headers/order-headers.component';
+import { OrderDetailsComponent } from './components/order-details/order-details.component';
 
 export const routes: Routes = [
     { path: '',         component: HomeComponent},
@@ -23,9 +27,13 @@ export const routes: Routes = [
     { path: 'customers',    component: CustomersComponent, canActivate: [AuthGuard]},
     { path: 'coverType',    component: CoverTypesComponent, canActivate: [AuthGuard]},
     { path: 'cart', component: CartComponent, canActivate: [AuthGuard] },
+    { path: 'order-summary', component: OrderSummaryComponent },
     { path: 'products',    component: ProductComponent},
     { path: 'admin-products',    component: AdminProductComponent, canActivate: [AuthGuard]},
     { path: 'product-detail/:id', component: ProductDetailComponent },
     { path: 'login', component: LoginComponent },
-    { path: 'register', component: RegisterComponent }
+    { path: 'register', component: RegisterComponent },
+    { path: 'stripe-payment', component: StripePaymentComponent },
+    { path: 'orderHeader', component: OrderHeadersComponent },
+    { path: 'orderDetails', component: OrderDetailsComponent },
 ];

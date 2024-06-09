@@ -30,5 +30,7 @@ namespace VebProdavnicaUmetnickihSlika.Models.DTO
         public string City { get; set; }
         [Required]
         public string State { get; set; }
+
+        public string PostalCode { get; set; }
     }
 }

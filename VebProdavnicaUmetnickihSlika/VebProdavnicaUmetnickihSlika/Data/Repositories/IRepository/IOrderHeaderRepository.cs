@@ -1,5 +1,6 @@
 ﻿
 
+using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 using VebProdavnicaUmetnickihSlika.Models;
 using VebProdavnicaUmetnickihSlika.Models.Confirmation;
@@ -31,5 +32,9 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
         OrderHeader GetFirstOrDefault(Expression<Func<OrderHeader, bool>> filter, string? includeProperties = null);
 
         IEnumerable<OrderHeader> GetAll(Expression<Func<OrderHeader, bool>>? filter = null, string? includeProperties = null);
+
+        Task<OrderHeader> GetOrderHeaderByIdAsync(Guid orderId);
+
+        Task SaveChangesAsync();
     }
 }

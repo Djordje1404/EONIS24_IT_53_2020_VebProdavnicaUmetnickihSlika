@@ -36,7 +36,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpGet("AllOrders")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public ActionResult<List<OrderVM>> GetAllOrders()
         {
             var allOrderHeaders = orderHeaderRepository.GetAll(includeProperties: "Admin,Customer");
@@ -65,7 +65,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpGet("{orderId}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public ActionResult<OrderVM> GetOrderById(Guid orderId)
         {
             var orderHeader = orderHeaderRepository.GetOrderHeaderById(orderId, includeProperties: "Admin,Customer");
@@ -89,7 +89,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpHead]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public ActionResult<OrderVM> GetOrderDetailsByOrderId(Guid orderId) //vraća sve detalje za neku prosleđenu porudžbinu (OrderHeaderId)
         {
             var orderHeader = orderHeaderRepository.GetFirstOrDefault(u => u.OrderId == orderId, includeProperties: "Admin,Customer");
@@ -112,7 +112,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpGet("customer/{customerId}")]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        [Authorize(Roles = "Admin,Customer")]
+        //[Authorize(Roles = "Admin,Customer")]
         public ActionResult<List<OrderVM>> GetOrdersByCustomer(Guid customerId)
         {
             // Dobij sve porudžbine za prosleđenog customera

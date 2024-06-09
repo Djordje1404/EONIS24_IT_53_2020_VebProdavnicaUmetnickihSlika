@@ -55,6 +55,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("{productId}")]
+        //[Authorize(Roles = "Admin")]
         public ActionResult<ProductDto> GetProduct(Guid productId)
         {
             var product = productRepository.GetProductById(productId);
@@ -69,6 +70,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("search")]
+        [Authorize(Roles = "Admin")]
         public IActionResult Search(String? name, String? code, String? technique, int? stock, Guid? artPeriodId, Guid? coverTypeId, Guid? artistId)
         {
             var products = productRepository.FindProducts(name, code, technique, stock, artPeriodId, coverTypeId, artistId);
@@ -84,7 +86,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        //[Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin")]
         public ActionResult<ProductConfirmationDto> CreateProduct([FromBody] ProductCreationDto product)
         {
             try
@@ -109,7 +111,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        //[Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin")]
         public ActionResult<ProductDto> UpdateProduct(ProductUpdateDto product)
         {
             try
@@ -135,7 +137,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpDelete("{productId}")]
-        //[Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin")]
         public IActionResult DeleteProduct(Guid productId)
         {
             try

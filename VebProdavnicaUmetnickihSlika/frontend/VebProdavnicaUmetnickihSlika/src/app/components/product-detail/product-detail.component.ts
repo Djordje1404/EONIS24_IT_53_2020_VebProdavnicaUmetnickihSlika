@@ -113,10 +113,7 @@ export class ProductDetailComponent implements OnInit {
           orderDetailId: `${new Date().getTime()}`, // Generišite jedinstveni ID
           quantity: this.quantity,
           productId: this.product.productId,
-          orderId: '', // Možete dodati logiku za postavljanje ID-a porudžbine ako je potrebno
-          price: this.product.price,
-          price5: this.product.price5,
-          price10: this.product.price10
+          orderId: '' // Možete dodati logiku za postavljanje ID-a porudžbine ako je potrebno
         };
 
         this.cartService.addToCart(orderDetail);

@@ -111,7 +111,7 @@ namespace VebProdavnicaUmetnickihSlika.Data
                 .IsUnique();
 
             builder.Entity<OrderHeader>().ToTable("OrderHeaders");
-            builder.Entity<OrderHeader>().HasCheckConstraint("CHK_Order_Status", "OrderStatus IN (0,1,2,3,4)");
+            builder.Entity<OrderHeader>().HasCheckConstraint("CHK_Order_Status", "OrderStatus IN (0,1,2,3,4,5)");
             builder.Entity<OrderHeader>().HasCheckConstraint("CHK_Order_PaymentStatus", "PaymentStatus IN (0,1,2)");
             builder.Entity<OrderHeader>().HasCheckConstraint("CHK_Order_PaymentMethod", "PaymentMethod IN (0,1,2)");
 
@@ -259,7 +259,8 @@ namespace VebProdavnicaUmetnickihSlika.Data
                     PhoneNumber = "01112346234",
                     StreetAddress = "Trg Mladenaca 47",
                     City = "Novi Sad",
-                    State = "Serbia"
+                    State = "Serbia",
+                    PostalCode = "22000"
 
                 });
             builder.Entity<Product>()

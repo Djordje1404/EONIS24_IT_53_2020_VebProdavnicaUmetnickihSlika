@@ -39,6 +39,8 @@ namespace VebProdavnicaUmetnickihSlika.Models
         [Required]
         [Sieve(CanFilter = true, CanSort = true)] public string State { get; set; }
 
+        [Sieve(CanFilter = true, CanSort = true)] public string PostalCode { get; set; }
+
         //public List<OrderDetail>? OrderDetails { get; set; }
 
     }

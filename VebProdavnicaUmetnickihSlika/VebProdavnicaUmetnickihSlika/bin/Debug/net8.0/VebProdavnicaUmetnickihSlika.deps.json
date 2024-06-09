@@ -18,6 +18,7 @@
           "Microsoft.EntityFrameworkCore.Tools": "8.0.0",
           "Newtonsoft.Json": "13.0.3",
           "Sieve": "2.5.5",
+          "Stripe.net": "44.11.0",
           "Swashbuckle.AspNetCore": "6.4.0",
           "Swashbuckle.AspNetCore.Filters": "8.0.0"
         },
@@ -701,6 +702,18 @@
           }
         }
       },
+      "Stripe.net/44.11.0": {
+        "dependencies": {
+          "Newtonsoft.Json": "13.0.3",
+          "System.Configuration.ConfigurationManager": "8.0.0"
+        },
+        "runtime": {
+          "lib/net6.0/Stripe.net.dll": {
+            "assemblyVersion": "44.11.0.0",
+            "fileVersion": "44.11.0.0"
+          }
+        }
+      },
       "Swashbuckle.AspNetCore/6.4.0": {
         "dependencies": {
           "Microsoft.Extensions.ApiDescription.Server": "6.0.5",
@@ -1290,6 +1303,13 @@
       "sha512": "sha512-JNT/m73vu7lzUfi+DNGVRptWYDJTRhS7BgVwqcvlEq5sAhrMmiFZJxM3LPagjsJbcuscMrmMfLgLvhyDNGv/Bg==",
       "path": "sieve/2.5.5",
       "hashPath": "sieve.2.5.5.nupkg.sha512"
+    },
+    "Stripe.net/44.11.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-v93nRUs0KGrqbetHMKo28rRkuujaXq9Y3dUr5j4gO0R+l/hN/BnX6EVFGXOa5bCNYFGZXheJTszIFDTMdhKuRw==",
+      "path": "stripe.net/44.11.0",
+      "hashPath": "stripe.net.44.11.0.nupkg.sha512"
     },
     "Swashbuckle.AspNetCore/6.4.0": {
       "type": "package",
