@@ -86,6 +86,23 @@ export class AuthService {
     );
   }
 
+  getCustomerId(): string | null {
+    const token = this.getToken();
+    if (!token) return null;
+  
+    const tokenPayload = jwtDecode<any>(token);
+    const customerId = tokenPayload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'];
+    return customerId;
+  }
+
+  getUserRole(): string {
+    const token = this.getToken();
+    if (!token) return '';
+  
+    const tokenPayload = JSON.parse(atob(token.split('.')[1]));
+    return tokenPayload["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"] || '';
+  }
+
   setRedirectUrl(url: string): void {
     this.redirectUrl = url;
   }

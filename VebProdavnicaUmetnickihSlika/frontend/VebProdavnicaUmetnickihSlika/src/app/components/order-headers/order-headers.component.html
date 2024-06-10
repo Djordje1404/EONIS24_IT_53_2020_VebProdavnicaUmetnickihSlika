@@ -1,1 +1,110 @@
-<p>order-headers works!</p>
+<div>
+    <app-navbar></app-navbar>
+</div>
+<div class="container p-3">
+    <div *ngIf="alertMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ alertMessage }}
+        <button type="button" class="btn-close" aria-label="Close" (click)="closeAlert()"></button>
+    </div>
+    <div class="row pt-4">
+       <div class="col-6">
+           <h2 class="text-primary">Orders List</h2>
+       </div>
+       <!-- <div class="col-6 text-end">
+        <button (click)="openCreateDialog()" class="btn btn-primary mt-2">
+            <i class="bi bi-plus-circle"></i> &nbsp; Create New Order Header
+        </button>
+       </div> -->
+    </div>
+    <br /><br />
+
+    <div class="row">
+        <div class="col-12 d-flex justify-content-end mb-3">
+            <input type="text" [(ngModel)]="searchText" placeholder="Search" class="form-control" style="width: 322px;">
+        </div>
+    </div>
+    
+    <table class="table table-bordered table-striped" style="width:100%">
+        <thead>
+            <tr>
+                <th (click)="sort('orderId')">
+                    Order_Id
+                    <i [ngClass]="{
+                      'bi bi-caret-up-fill': sortField === 'orderId' && ascending,
+                      'bi bi-caret-down-fill': sortField === 'orderId' && !ascending,
+                      'bi bi-sort': sortField !== 'orderId'
+                    }"></i>
+                </th>
+                <th (click)="sort('customerId')">
+                    Customer
+                    <i [ngClass]="{
+                      'bi bi-caret-up-fill': sortField === 'customerId' && ascending,
+                      'bi bi-caret-down-fill': sortField === 'customerId' && !ascending,
+                      'bi bi-sort': sortField !== 'customerId'
+                    }"></i>
+                </th>   
+                <th (click)="sort('adminId')">
+                    Admin
+                    <i [ngClass]="{
+                      'bi bi-caret-up-fill': sortField === 'adminId' && ascending,
+                      'bi bi-caret-down-fill': sortField === 'adminId' && !ascending,
+                      'bi bi-sort': sortField !== 'adminId'
+                    }"></i>
+                </th>
+                <th (click)="sort('orderDate')">
+                    Order_Date
+                    <i [ngClass]="{
+                      'bi bi-caret-up-fill': sortField === 'orderDate' && ascending,
+                      'bi bi-caret-down-fill': sortField === 'orderDate' && !ascending,
+                      'bi bi-sort': sortField !== 'orderDate'
+                    }"></i>
+                </th> 
+                <th (click)="sort('shippingDate')">
+                    Shipping_Date
+                    <i [ngClass]="{
+                      'bi bi-caret-up-fill': sortField === 'shippingDate' && ascending,
+                      'bi bi-caret-down-fill': sortField === 'shippingDate' && !ascending,
+                      'bi bi-sort': sortField !== 'shippingDate'
+                    }"></i>
+                </th>
+                <th (click)="sort('orderStatus')">
+                    Order_Status
+                    <i [ngClass]="{
+                      'bi bi-caret-up-fill': sortField === 'orderStatus' && ascending,
+                      'bi bi-caret-down-fill': sortField === 'orderStatus' && !ascending,
+                      'bi bi-sort': sortField !== 'orderStatus'
+                    }"></i>
+                </th>
+                <th (click)="sort('orderTotal')">
+                    Order_Total
+                    <i [ngClass]="{
+                      'bi bi-caret-up-fill': sortField === 'orderTotal' && ascending,
+                      'bi bi-caret-down-fill': sortField === 'orderTotal' && !ascending,
+                      'bi bi-sort': sortField !== 'orderTotal'
+                    }"></i>
+                </th>                   
+                <th>Options</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let order of orderHeaders | filterBy: ['orderId']: searchText | orderBy: sortField : ascending | paginate: { itemsPerPage: pageSize, currentPage: page, id: 'order' }">
+              <td>{{ order.orderId }}</td>
+              <td>{{ customerMap[order.customerId] }}</td>
+              <td>{{ adminMap[order.adminId] }}</td>
+              <td>{{ order.orderDate | date }}</td>
+              <td>{{ order.shippingDate | date }}</td>
+              <td>{{ order.orderStatus | enumToString:'orderStatus' }}</td>
+              <td>{{ order.orderTotal | currency }}</td>
+              <td>
+                <button (click)="openEditOrder(order.orderId)" class="btn btn-primary square-btn mx-2">
+                    <i class="bi bi-pencil-square"></i><span class="text-dim">Edit</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        
+    </table>
+
+    <!-- Paginacija -->
+    <pagination-controls (pageChange)="page = $event" id="order"></pagination-controls>
+</div>

@@ -41,7 +41,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
 
         [HttpGet]
         [HttpHead]
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         public ActionResult<List<AdminDto>> GetAdmins([FromQuery] SieveModel model)
@@ -62,7 +62,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("{adminId}")]
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public ActionResult<AdminDto> GetAdmin(Guid adminId)
         {
             var admin = adminRepository.GetAdminById(adminId);

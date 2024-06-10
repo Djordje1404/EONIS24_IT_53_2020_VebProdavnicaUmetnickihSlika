@@ -14,6 +14,8 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
 
         OrderHeader GetOrderHeaderById(Guid orderId, string? includeProperties = null);
 
+        IEnumerable<OrderHeader> GetOrderHeadersByStatus(OrderStatusEnum status, string includeProperties = null);
+
         OrderHeaderConfirmation CreateOrderHeader(OrderHeader orderHeader);
 
         void UpdateOrderHeader(OrderHeader orderHeader);

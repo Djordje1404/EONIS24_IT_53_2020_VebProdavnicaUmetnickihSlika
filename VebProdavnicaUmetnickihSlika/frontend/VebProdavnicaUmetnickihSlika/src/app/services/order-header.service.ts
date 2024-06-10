@@ -1,7 +1,7 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, concatMap, from, toArray } from 'rxjs';
-import { ORDERDETAIL_URL, ORDERHEADER_URL } from '../app.constants';
+import { ORDERDETAIL_URL, ORDERHEADER_URL, ORDER_URL } from '../app.constants';
 import { OrderDetail } from '../models/OrderDetail';
 import { OrderHeader, orderStatusEnum } from '../models/OrderHeader';
 
@@ -21,6 +21,8 @@ export class OrderHeaderService {
   createOrderDetail(orderDetail: OrderDetail): Observable<OrderDetail> {
     return this.http.post<OrderDetail>(`${ORDERDETAIL_URL}`, orderDetail);
   }
+
+  
 
   placeOrder(orderHeader: OrderHeader, orderDetails: OrderDetail[]): Observable<{ orderHeader: OrderHeader, orderDetails: OrderDetail[] }> {
     return new Observable<{ orderHeader: OrderHeader, orderDetails: OrderDetail[] }>((observer) => {
@@ -69,4 +71,45 @@ export class OrderHeaderService {
   updateOrderStatus(orderId: string, status: orderStatusEnum): Observable<any> {
     return this.http.put<any>(`${this.apiUrl}/update-status/${orderId}`, { status });
   }
+
+
+  public getAllOrderHeaders(): Observable<any>{
+    return this.http.get(ORDERHEADER_URL);
+  }
+
+  public getOrderHeader(orderHeaderId : string): Observable<any>{
+    return this.http.get(ORDERHEADER_URL + "/" + orderHeaderId)
+  }
+
+  public addOrderHeader(orderHeader : OrderHeader): Observable<any>{
+    return this.http.post(ORDERHEADER_URL, orderHeader);
+  }
+
+  public updateOrderHeader(orderHeader : OrderHeader): Observable<any>{
+    return this.http.put(ORDERHEADER_URL, orderHeader);
+  }
+
+  public deleteOrderHeader(orderHeaderId : string): Observable<any>{
+    return this.http.delete(ORDERHEADER_URL + "/" + orderHeaderId)
+  }
+
+  public searchOrderHeaders(firstName?: string, lastName?: string, dateOfBirth?: Date): Observable<any> {
+    let params = new HttpParams();
+    if (firstName) {
+      params = params.append('firstName', firstName);
+    }
+    if (lastName) {
+      params = params.append('lastName', lastName);
+    }
+    if (dateOfBirth) {
+      params = params.append('dateOfBirth', dateOfBirth.toISOString());
+    }
+
+    return this.http.get(`${ORDERHEADER_URL}/search`, { params: params });
+  }
+
+  getOrderHeadersByCustomerId(customerId: string): Observable<OrderHeader[]> {
+    return this.http.get<OrderHeader[]>(`${ORDER_URL}/customer/${customerId}`);
+  }
+
 }

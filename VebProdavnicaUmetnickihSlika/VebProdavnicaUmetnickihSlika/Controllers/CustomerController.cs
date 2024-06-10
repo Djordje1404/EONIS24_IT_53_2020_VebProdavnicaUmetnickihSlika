@@ -40,7 +40,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [HttpHead]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public ActionResult<List<CustomerDto>> GetCustomers([FromQuery] SieveModel model)
         {
             var customers = customerRepository.GetCustomers();
@@ -59,7 +59,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("{customerId}")]
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public ActionResult<CustomerDto> GetCustomer(Guid customerId)
         {
             var customer = customerRepository.GetCustomerById(customerId);

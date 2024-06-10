@@ -192,16 +192,18 @@ export class OrderSummaryComponent implements OnInit {
                 console.error('Error: No orderDetails available to update status');
               }
             });
+            
           },
-          closed: () => {
-            // Ako korisnik zatvori prozor plaćanja, reload stranice
-            if (paymentData.orderDetails.length > 0) {
-              this.updateOrderStatus(paymentData.orderDetails[0].orderId, orderStatusEnum.Failed);
-            }
+           closed: () => {
+             // Ako korisnik zatvori prozor plaćanja, reload stranice
+             if (paymentData.orderDetails.length > 0) {
+               this.updateOrderStatus(paymentData.orderDetails[0].orderId, orderStatusEnum.Failed);
+             }
             setTimeout(() => {
               window.location.reload();
             }, 3500); // Kašnjenje od 1 sekunde
           }
+          
         });
 
         handler.open({

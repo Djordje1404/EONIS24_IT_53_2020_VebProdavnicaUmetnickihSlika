@@ -10,7 +10,8 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository
 
         OrderDetail GetOrderDetailById(Guid orderDetailId);
 
-        List<OrderDetail> GetOrderDetailsByOrderId(Guid orderId, string? includeProperties = null);
+
+        IEnumerable<OrderDetail> GetOrderDetailsByOrderId(Guid orderId, string includeProperties = null);
 
         OrderDetailConfirmation CreateOrderDetail(OrderDetail orderDetail);
 

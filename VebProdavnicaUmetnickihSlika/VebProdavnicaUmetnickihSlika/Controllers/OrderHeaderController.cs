@@ -10,6 +10,7 @@ using VebProdavnicaUmetnickihSlika.Models.DTO;
 using VebProdavnicaUmetnickihSlika.Data.Repositories;
 using Sieve.Services;
 using Sieve.Models;
+using VebProdavnicaUmetnickihSlika.Models.ViewModels;
 
 namespace VebProdavnicaUmetnickihSlika.Controllers
 {
@@ -23,11 +24,13 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         private readonly LinkGenerator linkGenerator;
         private readonly IMapper mapper;
         private readonly SieveProcessor sieveProcessor;
+        private readonly IOrderDetailRepository orderDetailRepository;
         //private readonly IService service;
 
-        public OrderHeaderController(IOrderHeaderRepository orderHeaderRepository, LinkGenerator linkGenerator, IMapper mapper, SieveProcessor sieveProcessor)
+        public OrderHeaderController(IOrderHeaderRepository orderHeaderRepository, IOrderDetailRepository orderDetailRepository, LinkGenerator linkGenerator, IMapper mapper, SieveProcessor sieveProcessor)
         {
             this.orderHeaderRepository = orderHeaderRepository;
+            this.orderDetailRepository = orderDetailRepository;
             this.linkGenerator = linkGenerator;
             this.mapper = mapper;
             this.sieveProcessor = sieveProcessor;
@@ -102,7 +105,38 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
             return Ok(orderHeaders);
         }
 
-        [HttpPost]
+        [HttpGet("status/{status}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        public ActionResult<List<OrderVM>> GetOrdersByStatus(OrderStatusEnum status)
+        {
+            var orderHeaders = orderHeaderRepository.GetOrderHeadersByStatus(status, includeProperties: "Admin,Customer");
+
+            if (orderHeaders == null || !orderHeaders.Any())
+            {
+                return NoContent();
+            }
+
+            var ordersVM = new List<OrderVM>();
+
+            foreach (var orderHeader in orderHeaders)
+            {
+                var orderDetails = orderDetailRepository.GetOrderDetailsByOrderId(orderHeader.OrderId, includeProperties: "Product");
+
+                var orderVM = new OrderVM()
+                {
+                    OrderHeader = orderHeader,
+                    OrderDetail = orderDetails
+                };
+
+                ordersVM.Add(orderVM);
+            }
+
+            return Ok(ordersVM);
+        }
+    
+
+    [HttpPost]
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]

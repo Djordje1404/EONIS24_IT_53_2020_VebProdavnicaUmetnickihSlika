@@ -1,0 +1,110 @@
+<h2 mat-dialog-title *ngIf="action === 'create'">Create New OrderHeader</h2>
+<h2 mat-dialog-title *ngIf="action === 'edit'">Edit OrderHeader</h2>
+<h2 mat-dialog-title *ngIf="action === 'delete'">Delete OrderHeader</h2>
+
+<mat-dialog-content *ngIf="action !== 'delete'">
+    <mat-form-field>
+        <mat-label>AdminId</mat-label>
+        <mat-select [(ngModel)]="orderHeader.adminId">
+            <mat-option *ngFor="let admin of admins" [value]="admin.adminId">
+                {{ admin.firstName }} {{ admin.artistLastName}}
+            </mat-option>
+        </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Customer</mat-label>
+        <mat-select [(ngModel)]="orderHeader.customerId">
+            <mat-option *ngFor="let customer of customers" [value]="customer.customerId">
+                {{ customer.FirstName }} {{ customer.LastName }}
+            </mat-option>
+        </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Order Date</mat-label>
+        <input matInput [matDatepicker]="orderDatePicker" [(ngModel)]="orderHeader.orderDate">
+        <mat-datepicker-toggle matSuffix [for]="orderDatePicker"></mat-datepicker-toggle>
+        <mat-datepicker #orderDatePicker></mat-datepicker>
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Shipping Date</mat-label>
+        <input matInput [matDatepicker]="shippingDatePicker" [(ngModel)]="orderHeader.shippingDate">
+        <mat-datepicker-toggle matSuffix [for]="shippingDatePicker"></mat-datepicker-toggle>
+        <mat-datepicker #shippingDatePicker></mat-datepicker>
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Payment Date</mat-label>
+        <input matInput [matDatepicker]="paymentDatePicker" [(ngModel)]="orderHeader.paymentDate">
+        <mat-datepicker-toggle matSuffix [for]="paymentDatePicker"></mat-datepicker-toggle>
+        <mat-datepicker #paymentDatePicker></mat-datepicker>
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Order Total</mat-label>
+        <input matInput [(ngModel)]="orderHeader.orderTotal">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Order Status</mat-label>
+        <mat-select [(ngModel)]="orderHeader.orderStatus">
+          <mat-option *ngFor="let status of orderStatuses" [value]="status">
+            {{ status }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Payment Method</mat-label>
+        <mat-select [(ngModel)]="orderHeader.paymentMethod">
+          <mat-option *ngFor="let method of paymentMethods" [value]="method">
+            {{ method }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Payment Status</mat-label>
+        <mat-select [(ngModel)]="orderHeader.paymentStatus">
+          <mat-option *ngFor="let status of paymentStatuses" [value]="status">
+            {{ status }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    <mat-form-field>
+        <mat-label>Tracking Number</mat-label>
+        <input matInput [(ngModel)]="orderHeader.trackingNumber">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Carrier</mat-label>
+        <input matInput [(ngModel)]="orderHeader.carrier">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Phone number</mat-label>
+        <input matInput [(ngModel)]="orderHeader.phoneNumber">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Street Address</mat-label>
+        <input matInput [(ngModel)]="orderHeader.streetAddress">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>City</mat-label>
+        <input matInput [(ngModel)]="orderHeader.city">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>State</mat-label>
+        <input matInput [(ngModel)]="orderHeader.state">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Postal Code</mat-label>
+        <input matInput [(ngModel)]="orderHeader.postalCode">
+    </mat-form-field>
+
+
+
+</mat-dialog-content>
+
+<mat-dialog-content *ngIf="action === 'delete'">
+    <p>Are you sure you want to delete this orderHeader?</p>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-button *ngIf="action === 'create'" (click)="onSave()">Create</button>
+    <button mat-button *ngIf="action === 'edit'" (click)="onSave()">Save</button>
+    <button mat-button *ngIf="action === 'delete'" (click)="onDelete()">Delete</button>
+</mat-dialog-actions>

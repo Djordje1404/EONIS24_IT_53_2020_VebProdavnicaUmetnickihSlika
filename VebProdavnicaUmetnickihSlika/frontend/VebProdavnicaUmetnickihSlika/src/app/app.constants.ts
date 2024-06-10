@@ -6,4 +6,5 @@ export const COVERTYPE_URL='http://localhost:7171/api/CoverType'
 export const CUSTOMER_URL='http://localhost:7171/api/Customer'
 export const ORDERHEADER_URL='http://localhost:7171/api/OrderHeader'
 export const ORDERDETAIL_URL='http://localhost:7171/api/OrderDetail'
+export const ORDER_URL='http://localhost:7171/api/Order'
 

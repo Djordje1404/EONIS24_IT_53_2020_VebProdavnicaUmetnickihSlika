@@ -34,6 +34,21 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories
             context.Remove(orderDetail);
         }
 
+        public IEnumerable<OrderDetail> GetOrderDetailsByOrderId(Guid orderId, string includeProperties = null)
+        {
+            IQueryable<OrderDetail> query = context.OrderDetails;
+
+            if (!string.IsNullOrEmpty(includeProperties))
+            {
+                foreach (var includeProperty in includeProperties.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    query = query.Include(includeProperty);
+                }
+            }
+
+            return query.Where(od => od.OrderId == orderId).ToList();
+        }
+
         public IEnumerable<OrderDetail> FindOrderDetails(Guid? orderId, Guid? productId, int? quantity)
         {
             var orderDetails = context.OrderDetails.AsQueryable();
@@ -83,20 +98,7 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories
             return context.OrderDetails.FirstOrDefault(e => e.OrderDetailId == orderDetailId);
         }
 
-        public List<OrderDetail> GetOrderDetailsByOrderId(Guid orderId, string? includeProperties = null)
-        {
-            IQueryable<OrderDetail> query = context.OrderDetails.Where(e => e.OrderId == orderId);
-
-            if (!string.IsNullOrEmpty(includeProperties))
-            {
-                foreach (var includeProp in includeProperties.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
-                {
-                    query = query.Include(includeProp);
-                }
-            }
-
-            return query.ToList();
-        }
+      
 
         public List<OrderDetail> GetOrderDetails(Guid? orderId)
         {

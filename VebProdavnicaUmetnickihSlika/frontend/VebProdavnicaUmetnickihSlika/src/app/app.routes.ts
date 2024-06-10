@@ -17,6 +17,7 @@ import { OrderSummaryComponent } from './components/order-summary/order-summary.
 import { StripePaymentComponent } from './components/stripe-payment/stripe-payment.component';
 import { OrderHeadersComponent } from './components/order-headers/order-headers.component';
 import { OrderDetailsComponent } from './components/order-details/order-details.component';
+import { EditOrderComponent } from './components/edit-order/edit-order.component';
 
 export const routes: Routes = [
     { path: '',         component: HomeComponent},
@@ -34,6 +35,10 @@ export const routes: Routes = [
     { path: 'login', component: LoginComponent },
     { path: 'register', component: RegisterComponent },
     { path: 'stripe-payment', component: StripePaymentComponent },
-    { path: 'orderHeader', component: OrderHeadersComponent },
+    { path: 'orderHeader', component: OrderHeadersComponent, canActivate: [AuthGuard] },
     { path: 'orderDetails', component: OrderDetailsComponent },
+    { path: 'edit-order', component: EditOrderComponent, canActivate: [AuthGuard] },
+    { path: 'edit-order/:id', component: EditOrderComponent, canActivate: [AuthGuard]}
+
+
 ];

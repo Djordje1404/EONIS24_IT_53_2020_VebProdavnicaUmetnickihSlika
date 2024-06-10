@@ -35,6 +35,21 @@ namespace VebProdavnicaUmetnickihSlika.Data.Repositories
             context.Remove(orderHeader);
         }
 
+        public IEnumerable<OrderHeader> GetOrderHeadersByStatus(OrderStatusEnum status, string includeProperties = null)
+        {
+            IQueryable<OrderHeader> query = context.OrderHeaders;
+
+            if (!string.IsNullOrEmpty(includeProperties))
+            {
+                foreach (var includeProperty in includeProperties.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    query = query.Include(includeProperty);
+                }
+            }
+
+            return query.Where(oh => oh.OrderStatus == status).ToList();
+        }
+
         public IEnumerable<OrderHeader> FindOrderHeaders(Guid? adminId, Guid? customerId, DateTime? orderDate, 
             DateTime? shippingDate, decimal? orderTotal, OrderStatusEnum? orderStatus, PaymentMethodEnum? paymentMethod, 
             PaymentStatusEnum? paymentStatus, DateTime? paymentDate, string? trackingNumber, string? carrier, 

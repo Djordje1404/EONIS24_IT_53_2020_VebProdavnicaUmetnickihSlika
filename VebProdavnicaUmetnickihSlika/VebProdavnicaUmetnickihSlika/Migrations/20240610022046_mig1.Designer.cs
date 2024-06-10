@@ -12,7 +12,7 @@ using VebProdavnicaUmetnickihSlika.Data;
 namespace VebProdavnicaUmetnickihSlika.Migrations
 {
     [DbContext(typeof(ApplicationDBContext))]
-    [Migration("20240609115420_mig1")]
+    [Migration("20240610022046_mig1")]
     partial class mig1
     {
         /// <inheritdoc />
