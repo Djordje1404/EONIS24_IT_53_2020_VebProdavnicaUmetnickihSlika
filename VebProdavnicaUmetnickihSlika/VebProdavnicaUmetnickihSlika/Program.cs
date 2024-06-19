@@ -13,6 +13,7 @@ using System.Text;
 using VebProdavnicaUmetnickihSlika.Data;
 using VebProdavnicaUmetnickihSlika.Data.Repositories;
 using VebProdavnicaUmetnickihSlika.Data.Repositories.IRepository;
+using VebProdavnicaUmetnickihSlika.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 var configuration = new ConfigurationBuilder()
@@ -52,6 +53,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 builder.Services.AddSingleton<SieveProcessor>();
+
+builder.Services.AddScoped<UserService>();
 
 builder.Services.AddScoped<IAdminRepository, AdminRepository>();
 builder.Services.AddScoped<IArtistRepository, ArtistRepository>();

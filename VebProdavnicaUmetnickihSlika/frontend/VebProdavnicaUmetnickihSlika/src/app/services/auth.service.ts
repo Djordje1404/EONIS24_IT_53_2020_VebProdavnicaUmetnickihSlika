@@ -70,13 +70,13 @@ export class AuthService {
   getCurrentUser(): Observable<any> {
     const token = this.getToken();
     if (!token) return throwError(() => new Error('No token found'));
-
+  
     const tokenPayload = jwtDecode<any>(token);
     const username = tokenPayload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
-
+  
     return this.http.get<any>(`${this.baseUrl}/user/${username}`).pipe(
       map(user => {
-        console.log("getCurrentUser in authServicets" + user);
+        console.log("getCurrentUser in authService: ", user);
         return user;
       }),
       catchError((error) => {
@@ -85,6 +85,7 @@ export class AuthService {
       })
     );
   }
+  
 
   getCustomerId(): string | null {
     const token = this.getToken();

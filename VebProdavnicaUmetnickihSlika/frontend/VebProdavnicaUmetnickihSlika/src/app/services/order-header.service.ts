@@ -73,24 +73,24 @@ export class OrderHeaderService {
   }
 
 
-  public getAllOrderHeaders(): Observable<any>{
-    return this.http.get(ORDERHEADER_URL);
+  public getAllOrderHeaders(): Observable<any[]> {
+    return this.http.get<any[]>(ORDERHEADER_URL);
   }
 
   public getOrderHeader(orderHeaderId : string): Observable<any>{
-    return this.http.get(ORDERHEADER_URL + "/" + orderHeaderId)
+    return this.http.get<any>(ORDERHEADER_URL + "/" + orderHeaderId);
   }
 
   public addOrderHeader(orderHeader : OrderHeader): Observable<any>{
-    return this.http.post(ORDERHEADER_URL, orderHeader);
+    return this.http.post<any>(ORDERHEADER_URL, orderHeader);
   }
 
   public updateOrderHeader(orderHeader : OrderHeader): Observable<any>{
-    return this.http.put(ORDERHEADER_URL, orderHeader);
+    return this.http.put<any>(ORDERHEADER_URL, orderHeader);
   }
 
   public deleteOrderHeader(orderHeaderId : string): Observable<any>{
-    return this.http.delete(ORDERHEADER_URL + "/" + orderHeaderId)
+    return this.http.delete<any>(ORDERHEADER_URL + "/" + orderHeaderId);
   }
 
   public searchOrderHeaders(firstName?: string, lastName?: string, dateOfBirth?: Date): Observable<any> {
@@ -105,11 +105,11 @@ export class OrderHeaderService {
       params = params.append('dateOfBirth', dateOfBirth.toISOString());
     }
 
-    return this.http.get(`${ORDERHEADER_URL}/search`, { params: params });
+    return this.http.get<any>(`${ORDERHEADER_URL}/search`, { params: params });
   }
 
-  getOrderHeadersByCustomerId(customerId: string): Observable<OrderHeader[]> {
-    return this.http.get<OrderHeader[]>(`${ORDER_URL}/customer/${customerId}`);
+  getOrderHeadersByCustomerId(customerId: string): Observable<any[]> {
+    return this.http.get<any[]>(`${ORDERHEADER_URL}/customer/${customerId}`);
   }
 
 }

@@ -1,23 +1,23 @@
 <!-- Navigation Bar -->
 <div>
     <app-navbar></app-navbar>
-    </div>
-    <!-- Hero Section -->
-    <div class="jumbotron jumbotron-fluid text-center" id="hero">
-        <div class="container-fluid">
-            <div class="overlay">
-                <h1 class="display-4" id="hero-title">Welcome to QuARTer</h1>
-                <p class="lead">Explore a world of art and creativity. Discover stunning artworks, learn about the artists, and find the perfect piece to adorn your space.<br>Join us in celebrating the beauty and power of art.</p>
-                <a class="btn btn-primary btn-lg" href="#main-content" role="button">PRODUCTS</a>
-            </div>
+</div>
+<!-- Hero Section -->
+<div class="jumbotron jumbotron-fluid text-center" id="hero">
+    <div class="container-fluid">
+        <div class="overlay">
+            <h1 class="display-4" id="hero-title">Welcome to QuARTer</h1>
+            <p class="lead">Explore a world of art and creativity. Discover stunning artworks, learn about the artists, and find the perfect piece to adorn your space.<br>Join us in celebrating the beauty and power of art.</p>
+            <a class="btn btn-primary btn-lg" href="#main-content" role="button">PRODUCTS</a>
         </div>
     </div>
-    
-    <!-- Main Content -->
-    <div class="container" id="main-content">
-        <app-product></app-product>
-    </div>
-    
+</div>
+
+<!-- Main Content -->
+<div class="container main-content" id="main-content">
+    <app-product></app-product>
+</div>
+
 <!-- Footer -->
 <footer class="footer mt-auto py-3 bg-dark text-white">
     <div class="container text-center">
@@ -28,3 +28,6 @@
     </div>
 </footer>
 
+<!-- Hidden images to preload background -->
+<img id="hero-background-preload" src="path/to/hero-background-image.jpg" style="display:none;">
+<img id="main-background-preload" src="path/to/main-background-image.jpg" style="display:none;">

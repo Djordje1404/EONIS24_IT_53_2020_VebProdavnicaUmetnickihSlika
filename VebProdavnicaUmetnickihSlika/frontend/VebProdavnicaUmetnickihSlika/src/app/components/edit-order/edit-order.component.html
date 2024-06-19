@@ -1,104 +1,111 @@
 <div>
-    <app-navbar></app-navbar>
-  </div>
-  <div class="container mt-5">
-    <div class="row">
-      <div class="col-md-6">
-        <h3>Order Header</h3>
-        <div *ngIf="orderHeader">
-          <form (ngSubmit)="updateOrderHeader()">
-            <div class="form-group">
-              <label for="orderId"><strong>Order ID:</strong></label>
-              <input type="text" class="form-control" id="orderId" [(ngModel)]="orderHeader.orderId" name="orderId" readonly>
-            </div>
-            <div class="form-group">
-              <label for="orderDate"><strong>Order Date:</strong></label>
-              <input type="date" class="form-control" id="orderDate" [(ngModel)]="orderHeader.orderDate" name="orderDate" [readonly]="userRole !== 'Admin'">
-            </div>
-            <div class="form-group">
-              <label for="shippingDate"><strong>Shipping Date:</strong></label>
-              <input type="date" class="form-control" id="shippingDate" [(ngModel)]="orderHeader.shippingDate" name="shippingDate" [readonly]="userRole !== 'Admin'">
-            </div>
-            <div class="form-group" *ngIf="userRole === 'Admin'">
-              <label for="orderStatus"><strong>Order Status:</strong></label>
-              <select class="form-control" id="orderStatus" [(ngModel)]="orderHeader.orderStatus" name="orderStatus">
-                <option *ngFor="let status of orderStatuses" [value]="status.value">{{ status.display }}</option>
-              </select>
-            </div>
-            <div class="form-group" *ngIf="userRole === 'Admin'">
-              <label for="paymentMethod"><strong>Payment Method:</strong></label>
-              <select class="form-control" id="paymentMethod" [(ngModel)]="orderHeader.paymentMethod" name="paymentMethod">
-                <option *ngFor="let method of paymentMethods" [value]="method.value">{{ method.display }}</option>
-              </select>
-            </div>
-            <div class="form-group" *ngIf="userRole === 'Admin'">
-              <label for="paymentStatus"><strong>Payment Status:</strong></label>
-              <select class="form-control" id="paymentStatus" [(ngModel)]="orderHeader.paymentStatus" name="paymentStatus">
-                <option *ngFor="let status of paymentStatuses" [value]="status.value">{{ status.display }}</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="paymentDate"><strong>Payment Date:</strong></label>
-              <input type="date" class="form-control" id="paymentDate" [(ngModel)]="orderHeader.paymentDate" name="paymentDate" [readonly]="userRole !== 'Admin'">
-            </div>
-            <div class="form-group" *ngIf="userRole === 'Admin'">
-              <label for="trackingNumber"><strong>Tracking Number:</strong></label>
-              <input type="text" class="form-control" id="trackingNumber" [(ngModel)]="orderHeader.trackingNumber" name="trackingNumber">
-            </div>
-            <div class="form-group" *ngIf="userRole === 'Admin'">
-              <label for="carrier"><strong>Carrier:</strong></label>
-              <input type="text" class="form-control" id="carrier" [(ngModel)]="orderHeader.carrier" name="carrier">
-            </div>
-            <div class="form-group">
-              <label for="phoneNumber"><strong>Phone Number:</strong></label>
-              <input type="text" class="form-control" id="phoneNumber" [(ngModel)]="orderHeader.phoneNumber" name="phoneNumber" [readonly]="userRole !== 'Customer'">
-            </div>
-            <div class="form-group">
-              <label for="streetAddress"><strong>Street Address:</strong></label>
-              <input type="text" class="form-control" id="streetAddress" [(ngModel)]="orderHeader.streetAddress" name="streetAddress" [readonly]="userRole !== 'Customer'">
-            </div>
-            <div class="form-group">
-              <label for="city"><strong>City:</strong></label>
-              <input type="text" class="form-control" id="city" [(ngModel)]="orderHeader.city" name="city" [readonly]="userRole !== 'Customer'">
-            </div>
-            <div class="form-group" *ngIf="userRole === 'Admin'">
-              <label for="state"><strong>State:</strong></label>
-              <input type="text" class="form-control" id="state" [(ngModel)]="orderHeader.state" name="state">
-            </div>
-            <div class="form-group" *ngIf="userRole === 'Admin'">
-              <label for="postalCode"><strong>Postal Code:</strong></label>
-              <input type="text" class="form-control" id="postalCode" [(ngModel)]="orderHeader.postalCode" name="postalCode">
-            </div>
-            <button type="submit" class="btn btn-primary mt-3">Update</button>
-            <div *ngIf="updateSuccessMessage" class="alert alert-success mt-3">
-              {{ updateSuccessMessage }}
-              <button type="button" class="btn-close" aria-label="Close" (click)="closeUpdateSuccessMessage()"></button>
-            </div>
-          </form>
-        </div>
+  <app-navbar></app-navbar>
+</div>
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-6">
+      <div *ngIf="updateSuccessMessage" class="alert alert-success mt-3">
+        {{ updateSuccessMessage }}
+        <button type="button" class="btn-close" aria-label="Close" (click)="closeUpdateSuccessMessage()"></button>
       </div>
-      <div class="col-md-6">
-        <h3>Order Details</h3>
-        <table class="table table-bordered table-striped" style="width:100%">
-          <thead>
-            <tr>
-              <th>Product Name</th>
-              <th>Quantity</th>
-              <th>Price</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let detail of orderDetails">
-              <td>{{ productMap[detail.productId]?.productName }}</td>
-              <td>{{ detail.quantity }}</td>
-              <td>{{ calculatePrice(detail) | currency }}</td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="order-total">
-          <p><strong>Order Total:</strong> {{ orderHeader?.orderTotal | currency }}</p>
-        </div>
+      <h3>Order Header</h3>
+      <div *ngIf="orderHeader">
+        <form (ngSubmit)="updateOrderHeader()">
+          <div class="form-group">
+            <label for="orderId"><strong>Order ID:</strong></label>
+            <input type="text" class="form-control" id="orderId" [(ngModel)]="orderHeader.orderId" name="orderId" readonly>
+          </div>
+          <div class="form-group" *ngIf="userRole === 'Admin'">
+            <label for="admin"><strong>Admin:</strong></label>
+            <select class="form-control" id="admin" [(ngModel)]="orderHeader.adminId" name="admin">
+              <option *ngFor="let admin of admins" [value]="admin.adminId">{{ admin.firstName }} {{ admin.lastName }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="orderDate"><strong>Order Date:</strong></label>
+            <input type="date" class="form-control" id="orderDate" [(ngModel)]="orderHeader.orderDate" name="orderDate" [readonly]="userRole !== 'Admin'">
+          </div>
+          <div class="form-group">
+            <label for="shippingDate"><strong>Shipping Date:</strong></label>
+            <input type="date" class="form-control" id="shippingDate" [(ngModel)]="orderHeader.shippingDate" name="shippingDate" [readonly]="userRole !== 'Admin'">
+          </div>
+          <div class="form-group" *ngIf="userRole === 'Admin'">
+            <label for="orderStatus"><strong>Order Status:</strong></label>
+            <select class="form-control" id="orderStatus" [(ngModel)]="orderHeader.orderStatus" name="orderStatus">
+              <option *ngFor="let status of getValidOrderStatuses(orderHeader.orderStatus)" [ngValue]="status.value">{{ status.display }}</option>
+            </select>
+          </div>
+          <div class="form-group" *ngIf="userRole === 'Admin'">
+            <label for="paymentMethod"><strong>Payment Method:</strong></label>
+            <select class="form-control" id="paymentMethod" [(ngModel)]="orderHeader.paymentMethod" name="paymentMethod">
+              <option *ngFor="let method of paymentMethods" [value]="method.value">{{ method.display }}</option>
+            </select>
+          </div>
+          <div class="form-group" *ngIf="userRole === 'Admin'">
+            <label for="paymentStatus"><strong>Payment Status:</strong></label>
+            <select class="form-control" id="paymentStatus" [(ngModel)]="orderHeader.paymentStatus" name="paymentStatus">
+              <option *ngFor="let status of paymentStatuses" [value]="status.value">{{ status.display }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="paymentDate"><strong>Payment Date:</strong></label>
+            <input type="date" class="form-control" id="paymentDate" [(ngModel)]="orderHeader.paymentDate" name="paymentDate" [readonly]="userRole !== 'Admin'">
+          </div>
+          <div class="form-group">
+            <label for="trackingNumber"><strong>Tracking Number:</strong></label>
+            <input type="text" class="form-control" id="trackingNumber" [(ngModel)]="orderHeader.trackingNumber" name="trackingNumber" [readonly]="userRole !== 'Admin'">
+          </div>
+          <div class="form-group">
+            <label for="carrier"><strong>Carrier:</strong></label>
+            <input type="text" class="form-control" id="carrier" [(ngModel)]="orderHeader.carrier" name="carrier" [readonly]="userRole !== 'Admin'">
+          </div>
+          <div class="form-group" >
+            <label for="phoneNumber"><strong>Phone Number:</strong></label>
+            <input type="text" class="form-control" id="phoneNumber" [(ngModel)]="orderHeader.phoneNumber" name="phoneNumber">
+          </div>
+          <div class="form-group">
+            <label for="streetAddress"><strong>Street Address:</strong></label>
+            <input type="text" class="form-control" id="streetAddress" [(ngModel)]="orderHeader.streetAddress" name="streetAddress">
+          </div>
+          <div class="form-group">
+            <label for="city"><strong>City:</strong></label>
+            <input type="text" class="form-control" id="city" [(ngModel)]="orderHeader.city" name="city">
+          </div>
+          <div class="form-group">
+            <label for="state"><strong>State:</strong></label>
+            <input type="text" class="form-control" id="state" [(ngModel)]="orderHeader.state" name="state" [readonly]="userRole !== 'Admin'">
+          </div>
+          <div class="form-group">
+            <label for="postalCode"><strong>Postal Code:</strong></label>
+            <input type="text" class="form-control" id="postalCode" [(ngModel)]="orderHeader.postalCode" name="postalCode">
+          </div>
+          <button type="submit" class="btn btn-primary mt-3">Update</button>
+          
+        </form>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <h3>Order Details</h3>
+      <table class="table table-bordered table-striped" style="width:100%">
+        <thead>
+          <tr>
+            <th>Product Name</th>
+            <th>Quantity</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let detail of orderDetails">
+            <td>{{ productMap[detail.productId]?.productName }}</td>
+            <td>{{ detail.quantity }}</td>
+            <td>{{ calculatePrice(detail) | currency }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="order-total">
+        <p><strong>Order Total:</strong> {{ orderHeader?.orderTotal | currency }}</p>
       </div>
     </div>
   </div>
-  
+</div>
+

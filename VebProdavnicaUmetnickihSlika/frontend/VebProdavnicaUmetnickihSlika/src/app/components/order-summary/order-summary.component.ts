@@ -29,7 +29,7 @@ export class OrderSummaryComponent implements OnInit {
   productMap: { [key: string]: any } = {};
 
   constructor(
-    private authService: AuthService,
+    public authService: AuthService,
     private cartService: CartService,
     private productService: ProductService,
     private stripeService: StripeService,
@@ -80,6 +80,8 @@ export class OrderSummaryComponent implements OnInit {
   }
 
   proceedToPayment(): void {
+    if (this.authService.isAdmin()) return; 
+
     const amount = this.cart.reduce((total, item) => total + this.getPrice(item), 0) * 100; // Amount in cents
 
     // Kreiramo privremeni OrderHeader

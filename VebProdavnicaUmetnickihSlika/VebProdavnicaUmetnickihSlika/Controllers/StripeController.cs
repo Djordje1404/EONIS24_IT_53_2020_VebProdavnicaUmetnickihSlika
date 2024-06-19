@@ -49,8 +49,8 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                     AdminId = Guid.Parse("52436E2E-38B0-4F4B-9469-86B6E0F71F56"),
                     CustomerId = Guid.Parse(customerId),
                     OrderDate = DateTime.Now,
-                    ShippingDate = DateTime.MinValue,
-                    OrderTotal = paymentDto.Amount / 100, // Pretpostavljamo da je Amount u centima
+                    ShippingDate = DateTime.Now,
+                    OrderTotal = paymentDto.Amount / 100,
                     OrderStatus = OrderStatusEnum.Approved,
                     PaymentMethod = PaymentMethodEnum.Card,
                     PaymentStatus = PaymentStatusEnum.Approved,
@@ -76,7 +76,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                         OrderId = orderHeader.OrderId,
                         ProductId = detail.ProductId,
                         Quantity = detail.Quantity,
-                        // Dodajte ovde ostale potrebne podatke, kao što su cena, popusti, itd.
+                        
                     };
 
                     _context.OrderDetails.Add(orderDetail);

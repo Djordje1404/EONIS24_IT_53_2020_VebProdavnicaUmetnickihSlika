@@ -141,11 +141,23 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                     return NotFound();
                 }
                 Admin adminEntity = mapper.Map<Admin>(admin);
+
+                // Kriptovanje password-a ako je unesen novi password
+                if (!string.IsNullOrEmpty(admin.Password))
+                {
+                    string passwordHash = BCrypt.Net.BCrypt.HashPassword(admin.Password);
+                    adminEntity.Password = passwordHash;
+                }
+                else
+                {
+                    // Ako password nije unesen, zadržite stari password
+                    adminEntity.Password = oldAdmin.Password;
+                }
+
                 mapper.Map(adminEntity, oldAdmin);
                 adminRepository.SaveChanges();
                 return Ok(mapper.Map<AdminDto>(oldAdmin));
             }
-
             catch (Exception)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError, "Update error");

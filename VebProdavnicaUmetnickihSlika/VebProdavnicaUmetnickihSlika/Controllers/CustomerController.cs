@@ -133,19 +133,30 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                     return NotFound();
                 }
 
-
-
                 Customer customerEntity = mapper.Map<Customer>(customer);
+
+                // Kriptovanje password-a ako je unesen novi password
+                if (!string.IsNullOrEmpty(customer.Password))
+                {
+                    string passwordHash = BCrypt.Net.BCrypt.HashPassword(customer.Password);
+                    customerEntity.Password = passwordHash;
+                }
+                else
+                {
+                    // Ako password nije unesen, zadržite stari password
+                    customerEntity.Password = oldCustomer.Password;
+                }
+
                 mapper.Map(customerEntity, oldCustomer);
                 customerRepository.SaveChanges();
                 return Ok(mapper.Map<CustomerDto>(oldCustomer));
             }
-
             catch (Exception)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError, "Update error");
             }
         }
+
 
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
