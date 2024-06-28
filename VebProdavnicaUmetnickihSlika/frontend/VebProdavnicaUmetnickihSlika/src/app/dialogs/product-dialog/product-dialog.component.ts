@@ -1,36 +1,36 @@
 import { CommonModule } from '@angular/common';
-import { Component, Inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { MatNativeDateModule } from '@angular/material/core';
-import { MatDatepickerModule } from '@angular/material/datepicker';
+import { Component, Inject, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSelectModule } from '@angular/material/select';
 import { Product } from '../../models/Product';
 import { ProductService } from '../../services/product.service';
 import { ArtPeriodService } from '../../services/art-period.service';
 import { ArtistService } from '../../services/artist.service';
 import { CoverTypeService } from '../../services/cover-type.service';
-import { MatSelectModule } from '@angular/material/select'
 
 @Component({
   selector: 'app-product-dialog',
   standalone: true,
   imports: [
-    CommonModule, 
-    MatDialogModule, 
-    MatFormFieldModule, 
-    MatInputModule, 
+    CommonModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatIconModule,
+    MatSelectModule,
     FormsModule,
-    MatDatepickerModule,
-    MatNativeDateModule,
-    MatSelectModule
+    ReactiveFormsModule
   ],
   templateUrl: './product-dialog.component.html',
-  styleUrl: './product-dialog.component.css'
+  styleUrls: ['./product-dialog.component.css']
 })
-export class ProductDialogComponent {
-  product: Product;
+export class ProductDialogComponent implements OnInit {
+  productForm: FormGroup;
   action: string;
   artists: any[] = [];
   coverTypes: any[] = [];
@@ -42,16 +42,31 @@ export class ProductDialogComponent {
     private productService: ProductService,
     private artistService: ArtistService,
     private coverTypeService: CoverTypeService,
-    private artPeriodService: ArtPeriodService
+    private artPeriodService: ArtPeriodService,
+    private fb: FormBuilder
   ) {
     this.action = data.action;
 
+    this.productForm = this.fb.group({
+      productName: ['', Validators.required],
+      description: ['', Validators.required],
+      code: ['', Validators.required],
+      listPrice: ['', [Validators.required, Validators.pattern('^[0-9]*$')]],
+      price: ['', [Validators.required, Validators.pattern('^[0-9]*$')]],
+      price5: ['', [Validators.required, Validators.pattern('^[0-9]*$')]],
+      price10: ['', [Validators.required, Validators.pattern('^[0-9]*$')]],
+      technique: ['', Validators.required],
+      quantityOnStock: ['', [Validators.required, Validators.pattern('^[0-9]*$')]],
+      imageUrl: ['', Validators.required],
+      artPeriodId: ['', Validators.required],
+      coverTypeId: ['', Validators.required],
+      artistId: ['', Validators.required]
+    });
+
     if (this.action === 'edit' && data.id) {
       this.productService.getProduct(data.id).subscribe((product: Product) => {
-        this.product = product;
+        this.productForm.patchValue(product);
       });
-    } else {
-      this.product = new Product();
     }
   }
 
@@ -80,14 +95,22 @@ export class ProductDialogComponent {
   }
 
   onSave(): void {
+    if (this.productForm.invalid) return;
+
+    const formValue = this.productForm.value;
+    const product: Product = { ...formValue };
+
     if (this.action === 'create') {
-      this.productService.addProduct(this.product).subscribe(() => {
+      this.productService.addProduct(product).subscribe(() => {
         this.dialogRef.close(true);
       });
     } else if (this.action === 'edit') {
-      this.productService.updateProduct(this.product).subscribe(() => {
-        this.dialogRef.close(true);
-      });
+      if (this.data.id) {  // Ensure data.id is defined
+        product.productId = this.data.id;
+        this.productService.updateProduct(product).subscribe(() => {
+          this.dialogRef.close(true);
+        });
+      }
     }
   }
 

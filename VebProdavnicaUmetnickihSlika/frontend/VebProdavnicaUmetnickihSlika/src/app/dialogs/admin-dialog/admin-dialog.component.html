@@ -3,58 +3,95 @@
 <h2 mat-dialog-title *ngIf="action === 'delete'">Delete Admin</h2>
 
 <mat-dialog-content *ngIf="action !== 'delete'">
-    <mat-form-field>
-      <mat-label>First Name</mat-label>
-      <input matInput [(ngModel)]="admin.firstName">
+  <form [formGroup]="adminForm" >
+    <mat-form-field class="full-width">
+      <label>First Name</label>
+      <input matInput formControlName="firstName">
+      <mat-error *ngIf="adminForm.get('firstName')?.hasError('required')">
+        First Name is required
+      </mat-error>
     </mat-form-field>
-    <mat-form-field>
-        <mat-label>Last Name</mat-label>
-        <input matInput [(ngModel)]="admin.lastName">
+    <mat-form-field class="full-width">
+      <label>Last Name</label>
+      <input matInput formControlName="lastName">
+      <mat-error *ngIf="adminForm.get('lastName')?.hasError('required')">
+        Last Name is required
+      </mat-error>
     </mat-form-field>
-    <mat-form-field>
-        <mat-label>Username</mat-label>
-        <input matInput [(ngModel)]="admin.username">
+    <mat-form-field class="full-width">
+      <label>Username</label>
+      <input matInput formControlName="userName">
+      <mat-error *ngIf="adminForm.get('userName')?.hasError('required')">
+        Username is required
+      </mat-error>
+      <mat-error *ngIf="adminForm.get('userName')?.hasError('exists')">
+        {{ usernameError }}
+      </mat-error>
+    </mat-form-field >
+    <div class="form-group full-width">
+      <label for="state"><strong>State:</strong></label>
+      <select id="state" class="form-control" formControlName="state">
+        <option *ngFor="let state of states" [value]="state">{{ state }}</option>
+      </select>
+      <mat-error *ngIf="adminForm.get('state')?.hasError('required')">
+        State is required
+      </mat-error>
+    </div>   
+    <mat-form-field class="full-width">
+      <label>City</label>
+      <input matInput formControlName="city">
+      <mat-error *ngIf="adminForm.get('city')?.hasError('required')">
+        City is required
+      </mat-error>
     </mat-form-field>
-    <mat-form-field>
-        <mat-label>State</mat-label>
-        <input matInput [(ngModel)]="admin.state">
+    <mat-form-field class="full-width">
+      <label>Street Address</label>
+      <input matInput formControlName="streetAddress">
+      <mat-error *ngIf="adminForm.get('streetAddress')?.hasError('required')">
+        Street Address is required
+      </mat-error>
     </mat-form-field>
-    <mat-form-field>
-        <mat-label>City</mat-label>
-        <input matInput [(ngModel)]="admin.city">
+    <mat-form-field class="full-width">
+      <label>Postal Code</label>
+      <input matInput formControlName="postalCode">
+      <mat-error *ngIf="adminForm.get('postalCode')?.hasError('required')">
+        Postal Code is required
+      </mat-error>
+      <mat-error *ngIf="adminForm.get('postalCode')?.hasError('pattern')">
+        Please enter a valid 5-digit Postal Code
+      </mat-error>
     </mat-form-field>
-    <mat-form-field>
-        <mat-label>Street Address</mat-label>
-        <input matInput [(ngModel)]="admin.streetAddress">
+    <mat-form-field class="full-width">
+      <label>Email</label>
+      <input matInput formControlName="email">
+      <mat-error *ngIf="adminForm.get('email')?.hasError('required')">
+        Email is required
+      </mat-error>
+      <mat-error *ngIf="adminForm.get('email')?.hasError('email')">
+        Please enter a valid email address
+      </mat-error>
+      <mat-error *ngIf="adminForm.get('email')?.hasError('exists')">
+        {{ emailError }}
+      </mat-error>
     </mat-form-field>
-    <mat-form-field>
-        <mat-label>PostalCode</mat-label>
-        <input matInput [(ngModel)]="admin.postalCode">
+    <div class="form-group full-width">
+      <label for="phoneNumber"><strong>Phone Number:</strong></label>
+      <div class="input-group">
+        <select class="form-control" formControlName="countryCode">
+          <option *ngFor="let code of countryCodes" [value]="code">{{ code }}</option>
+        </select>
+        <input type="text" class="form-control" formControlName="phoneNumber">
+      </div>
+      <mat-error *ngIf="adminForm.get('phoneNumber')?.hasError('required')">
+        Phone Number is required
+      </mat-error>
+    </div>    
+    <mat-form-field class="full-width">
+      <label>Password</label>
+      <input matInput formControlName="password" type="password">
     </mat-form-field>
-    <mat-form-field>
-        <mat-label>Role</mat-label>
-        <mat-select [(ngModel)]="admin.role" disabled>
-          <mat-option [value]="getRoleValue('Admin')">Admin</mat-option>
-        </mat-select>
-      </mat-form-field>
-    <mat-form-field>
-        <mat-label>Email</mat-label>
-        <input matInput [(ngModel)]="admin.email">
-    </mat-form-field>
-    <mat-form-field>
-        <mat-label>PhoneNumber</mat-label>
-        <input matInput [(ngModel)]="admin.phoneNumber">
-    </mat-form-field>
-    <mat-form-field>
-        <mat-label>Password</mat-label>
-        <input matInput [(ngModel)]="admin.password">
-    </mat-form-field>
-    <mat-form-field>
-        <mat-label>Salt</mat-label>
-        <input matInput [(ngModel)]="admin.salt">
-    </mat-form-field>
-    
-  </mat-dialog-content>
+  </form>
+</mat-dialog-content>
 
 <mat-dialog-content *ngIf="action === 'delete'">
   <p>Are you sure you want to delete this admin?</p>
@@ -62,7 +99,7 @@
 
 <mat-dialog-actions>
   <button mat-button (click)="onCancel()">Cancel</button>
-  <button mat-button *ngIf="action === 'create'" (click)="onSave()">Create</button>
-  <button mat-button *ngIf="action === 'edit'" (click)="onSave()">Save</button>
+  <button mat-button *ngIf="action === 'create'" (click)="onSave()" [disabled]="adminForm.invalid">Create</button>
+  <button mat-button *ngIf="action === 'edit'" (click)="onSave()" [disabled]="adminForm.invalid">Save</button>
   <button mat-button *ngIf="action === 'delete'" (click)="onDelete()">Delete</button>
 </mat-dialog-actions>

@@ -1,65 +1,105 @@
 import { CommonModule } from '@angular/common';
-import { Component, Inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { MatNativeDateModule } from '@angular/material/core';
-import { MatDatepickerModule } from '@angular/material/datepicker';
+import { Component, Inject, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
 import { ArtPeriod } from '../../models/ArtPeriod';
 import { ArtPeriodService } from '../../services/art-period.service';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-art-period-dialog',
   standalone: true,
   imports: [
-    CommonModule, 
-    MatDialogModule, 
-    MatFormFieldModule, 
-    MatInputModule, 
+    CommonModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatIconModule,
     FormsModule,
-    MatDatepickerModule,
-    MatNativeDateModule
+    ReactiveFormsModule
   ],
   templateUrl: './art-period-dialog.component.html',
-  styleUrl: './art-period-dialog.component.css'
+  styleUrls: ['./art-period-dialog.component.css']
 })
-export class ArtPeriodDialogComponent {
-
-  artPeriod: ArtPeriod;
+export class ArtPeriodDialogComponent implements OnInit {
+  artPeriodForm: FormGroup;
   action: string;
+  artPeriodId: string | undefined;
 
   constructor(
     public dialogRef: MatDialogRef<ArtPeriodDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: { action: string, id?: string },
-    private artPeriodService: ArtPeriodService
+    private artPeriodService: ArtPeriodService,
+    private fb: FormBuilder
   ) {
     this.action = data.action;
+    this.artPeriodId = data.id;
+    console.log('Constructor - artPeriodId:', this.artPeriodId); // Log initial ID
+
+    this.artPeriodForm = this.fb.group({
+      artPeriodName: ['', Validators.required],
+      startDate: ['', Validators.required],
+      endDate: ['', Validators.required]
+    });
 
     if (this.action === 'edit' && data.id) {
       this.artPeriodService.getArtPeriod(data.id).subscribe((artPeriod: ArtPeriod) => {
-        this.artPeriod = artPeriod;
+        this.artPeriodId = artPeriod.artPeriodId; // Ensure artPeriodId is set
+        console.log('Edit action - artPeriodId:', this.artPeriodId); // Log ID after fetching from service
+        this.artPeriodForm.patchValue({
+          artPeriodName: artPeriod.artPeriodName,
+          startDate: this.formatDate(artPeriod.startDate),
+          endDate: this.formatDate(artPeriod.endDate)
+        });
       });
-    } else {
-      this.artPeriod = new ArtPeriod();
     }
   }
 
+  ngOnInit(): void {}
+
+  formatDate(date: Date): string {
+    const d = new Date(date);
+    let month = '' + (d.getMonth() + 1);
+    let day = '' + d.getDate();
+    const year = d.getFullYear();
+
+    if (month.length < 2) month = '0' + month;
+    if (day.length < 2) day = '0' + day;
+
+    return [year, month, day].join('-');
+  }
+
   onSave(): void {
+    if (this.artPeriodForm.invalid) return;
+
+    const formValue = this.artPeriodForm.value;
+    const artPeriod: ArtPeriod = {
+      ...formValue,
+      artPeriodId: this.artPeriodId,
+      startDate: new Date(formValue.startDate).toISOString(),
+      endDate: new Date(formValue.endDate).toISOString()
+    };
+
+    console.log('onSave - artPeriod:', artPeriod); // Log artPeriod object before save
+
     if (this.action === 'create') {
-      this.artPeriodService.addArtPeriod(this.artPeriod).subscribe(() => {
+      this.artPeriodService.addArtPeriod(artPeriod).subscribe(() => {
         this.dialogRef.close(true);
       });
     } else if (this.action === 'edit') {
-      this.artPeriodService.updateArtPeriod(this.artPeriod).subscribe(() => {
+      this.artPeriodService.updateArtPeriod(artPeriod).subscribe(() => {
         this.dialogRef.close(true);
       });
     }
   }
 
   onDelete(): void {
-    if (this.action === 'delete' && this.data.id) {
-      this.artPeriodService.deleteArtPeriod(this.data.id).subscribe(() => {
+    console.log('onDelete - artPeriodId:', this.artPeriodId); // Log ID before delete
+    if (this.action === 'delete' && this.artPeriodId) {
+      this.artPeriodService.deleteArtPeriod(this.artPeriodId).subscribe(() => {
         this.dialogRef.close(true);
       });
     }

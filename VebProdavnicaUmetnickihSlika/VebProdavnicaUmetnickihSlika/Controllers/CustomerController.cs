@@ -21,18 +21,22 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
     public class CustomerController : ControllerBase
     {
         private readonly ICustomerRepository customerRepository;
+        private readonly IAdminRepository adminRepository;
         private readonly LinkGenerator linkGenerator;
         private readonly IMapper mapper;
         private readonly SieveProcessor sieveProcessor;
         private readonly ApplicationDBContext context;
+        private readonly UserService _userService;
         //private readonly IService service;
 
-        public CustomerController(ICustomerRepository customerRepository, LinkGenerator linkGenerator, IMapper mapper, SieveProcessor sieveProcessor)
+        public CustomerController(ICustomerRepository customerRepository, IAdminRepository adminRepository, LinkGenerator linkGenerator, IMapper mapper, SieveProcessor sieveProcessor, UserService userService)
         {
             this.customerRepository = customerRepository;
+            this.adminRepository = adminRepository;
             this.linkGenerator = linkGenerator;
             this.mapper = mapper;
             this.sieveProcessor = sieveProcessor;
+            this._userService = userService;
             //service;
         }
 
@@ -86,11 +90,25 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
             return Ok(customers);
         }
 
+        [HttpGet("username-exists")]
+        public async Task<ActionResult<bool>> UserNameExists(string userName)
+        {
+            var exists = await _userService.UserNameExistsAsync(userName);
+            return Ok(exists);
+        }
+
+        [HttpGet("email-exists")]
+        public async Task<ActionResult<bool>> EmailExists(string email)
+        {
+            var exists = await _userService.EmailExistsAsync(email);
+            return Ok(exists);
+        }
+
         [HttpPost]
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public ActionResult<CustomerConfirmationDto> CreateCustomer([FromBody] CustomerCreationDto customer)
+        public async Task<ActionResult<CustomerConfirmationDto>> CreateCustomer([FromBody] CustomerCreationDto customer)
         {
             try
             {
@@ -99,7 +117,15 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                     return BadRequest(ModelState); // Vraćajte 400 Bad Request za validacione greške
                 }
 
+                if (await _userService.UserNameExistsAsync(customer.UserName))
+                {
+                    return BadRequest(new { message = "Username already exists. Please choose another one." });
+                }
 
+                if (await _userService.EmailExistsAsync(customer.Email))
+                {
+                    return BadRequest(new { message = "Email already exists. Please choose another one." });
+                }
 
                 string passwordHash = BCrypt.Net.BCrypt.HashPassword(customer.Password);
                 customer.Password = passwordHash;
@@ -108,11 +134,11 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 CustomerConfirmation confirmationCustomer = customerRepository.CreateCustomer(mappedCustomer);
                 customerRepository.SaveChanges();
 
-
                 return Ok(confirmationCustomer);
             }
-            catch
+            catch (Exception ex) 
             {
+                Console.WriteLine($"Error during customer creation: {ex.Message}");
                 return StatusCode(StatusCodes.Status500InternalServerError, "Create Error");
             }
         }
@@ -123,7 +149,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [Authorize(Roles = "Admin,Customer")]
-        public ActionResult<CustomerDto> UpdateCustomer(CustomerUpdateDto customer)
+        public async Task<ActionResult<CustomerDto>> UpdateCustomer(CustomerUpdateDto customer)
         {
             try
             {
@@ -131,6 +157,16 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 if (oldCustomer == null)
                 {
                     return NotFound();
+                }
+
+                if (await _userService.UserNameExistsAsync(customer.UserName) && oldCustomer.UserName != customer.UserName)
+                {
+                    return BadRequest(new { message = "Username already exists. Please choose another one." });
+                }
+
+                if (await _userService.EmailExistsAsync(customer.Email) && oldCustomer.Email != customer.Email)
+                {
+                    return BadRequest(new { message = "Email already exists. Please choose another one." });
                 }
 
                 Customer customerEntity = mapper.Map<Customer>(customer);

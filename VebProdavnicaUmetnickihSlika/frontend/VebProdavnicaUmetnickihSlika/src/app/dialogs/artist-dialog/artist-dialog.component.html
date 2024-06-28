@@ -2,38 +2,46 @@
 <h2 mat-dialog-title *ngIf="action === 'edit'">Edit Artist</h2>
 <h2 mat-dialog-title *ngIf="action === 'delete'">Delete Artist</h2>
 
-<mat-dialog-content *ngIf="action !== 'delete'">
-  <mat-form-field >
-    <mat-label>First Name</mat-label>
-    <input matInput [(ngModel)]="artist.artistFirstName">
-  </mat-form-field>
-  <mat-form-field>
-    <mat-label>Last Name</mat-label>
-    <input matInput [(ngModel)]="artist.artistLastName">
-  </mat-form-field>
-  <mat-form-field>
-    <mat-label>Date of Birth</mat-label>
-    <input matInput [matDatepicker]="picker" [(ngModel)]="artist.dateOfBirth">
-    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-    <mat-datepicker #picker></mat-datepicker>
-  </mat-form-field>
-  <mat-form-field>
-    <mat-label>Desc</mat-label>
-    <input matInput [(ngModel)]="artist.desc">
-  </mat-form-field>
-  <mat-form-field>
-    <mat-label>ImageURL</mat-label>
-    <input matInput [(ngModel)]="artist.imageUrl">
-  </mat-form-field>
+<mat-dialog-content *ngIf="action !== 'delete'" style="width: 100%; max-width: 400px; padding: 16px;">
+  <form [formGroup]="artistForm" (ngSubmit)="onSave()">
+    <mat-form-field class="custom-form-field" style="width: 100%; margin-top: 8px;">
+      <label class="custom-label" style="margin-top: -10px; white-space: normal; overflow: visible; text-overflow: initial;">First Name</label>
+      <input matInput formControlName="artistFirstName" required style="margin-top: -8px; width: 100%; height: 40px; padding-top: 20px;">
+      <mat-icon *ngIf="artistForm.controls['artistFirstName'].invalid && artistForm.controls['artistFirstName'].touched" color="warn">warning</mat-icon>
+    </mat-form-field>
+    <mat-form-field class="custom-form-field" style="width: 100%; margin-top: 8px;">
+      <label class="custom-label" style="margin-top: -10px; white-space: normal; overflow: visible; text-overflow: initial;">Last Name</label>
+      <input matInput formControlName="artistLastName" required style="margin-top: -8px; width: 100%; height: 40px; padding-top: 20px;">
+      <mat-icon *ngIf="artistForm.controls['artistLastName'].invalid && artistForm.controls['artistLastName'].touched" color="warn">warning</mat-icon>
+    </mat-form-field>
+    <div class="form-group" style="width: 100%; margin-top: 8px;">
+      <label class="custom-label" style="white-space: normal; overflow: visible; text-overflow: initial;">Date of Birth</label>
+      <input type="date" class="form-control" formControlName="dateOfBirth" required style="margin-top: -8px; width: 100%; height: 40px; padding-top: 20px;">
+      <mat-icon *ngIf="artistForm.controls['dateOfBirth'].invalid && artistForm.controls['dateOfBirth'].touched" color="warn">warning</mat-icon>
+    </div>
+    <mat-form-field class="custom-form-field" style="width: 100%; margin-top: 8px;">
+      <label class="custom-label" style="margin-top: -10px; white-space: normal; overflow: visible; text-overflow: initial;">Description</label>
+      <input matInput formControlName="desc" required style="margin-top: -8px; width: 100%; height: 40px; padding-top: 20px;">
+      <mat-icon *ngIf="artistForm.controls['desc'].invalid && artistForm.controls['desc'].touched" color="warn">warning</mat-icon>
+    </mat-form-field>
+    <mat-form-field class="custom-form-field" style="width: 100%; margin-top: 8px;">
+      <label class="custom-label" style="margin-top: -10px; white-space: normal; overflow: visible; text-overflow: initial;">ImageURL</label>
+      <input matInput formControlName="imageUrl" required style="margin-top: -8px; width: 100%; height: 40px; padding-top: 20px;">
+      <mat-icon *ngIf="artistForm.controls['imageUrl'].invalid && artistForm.controls['imageUrl'].touched" color="warn">warning</mat-icon>
+    </mat-form-field>
+    <mat-dialog-actions style="display: flex; justify-content: flex-end; padding: 8px 24px;">
+      <button mat-button type="button" (click)="onCancel()" style="background-color: #9e9e9e; color: white;">Cancel</button>
+      <button mat-button type="submit" [disabled]="artistForm.invalid" *ngIf="action === 'create'" style="background-color: #4caf50; color: white;">Create</button>
+      <button mat-button type="submit" [disabled]="artistForm.invalid" *ngIf="action === 'edit'" style="background-color: #ffeb3b; color: black;">Save</button>
+    </mat-dialog-actions>
+  </form>
 </mat-dialog-content>
 
-<mat-dialog-content *ngIf="action === 'delete'">
+<mat-dialog-content *ngIf="action === 'delete'" style="width: 100%; max-width: 400px; padding: 16px;">
   <p>Are you sure you want to delete this artist?</p>
 </mat-dialog-content>
 
-<mat-dialog-actions>
-  <button mat-button (click)="onCancel()">Cancel</button>
-  <button mat-button *ngIf="action === 'create'" (click)="onSave()">Create</button>
-  <button mat-button *ngIf="action === 'edit'" (click)="onSave()">Save</button>
-  <button mat-button *ngIf="action === 'delete'" (click)="onDelete()">Delete</button>
+<mat-dialog-actions style="display: flex; justify-content: flex-end; padding: 8px 24px;" *ngIf="action === 'delete'">
+  <button mat-button (click)="onCancel()" style="background-color: #9e9e9e; color: white;">Cancel</button>
+  <button mat-button (click)="onDelete()" style="background-color: #f44336; color: white;">Delete</button>
 </mat-dialog-actions>

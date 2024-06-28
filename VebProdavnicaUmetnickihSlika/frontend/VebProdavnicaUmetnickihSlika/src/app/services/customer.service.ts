@@ -45,4 +45,12 @@ export class CustomerService {
 
     return this.httpClient.get(`${CUSTOMER_URL}/search`, { params: params });
   }
+
+  userNameExists(userName: string): Observable<boolean> {
+    return this.httpClient.get<boolean>(`${CUSTOMER_URL}/username-exists?userName=${userName}`);
+  }
+
+  emailExists(email: string): Observable<boolean> {
+    return this.httpClient.get<boolean>(`${CUSTOMER_URL}/email-exists?email=${email}`);
+  }
 }

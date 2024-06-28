@@ -15,7 +15,7 @@ export class Admin {
     email: string;
     phoneNumber: string;
     password: string;
-    username: string;
+    userName: string;
     salt: string;
 
 }

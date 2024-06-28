@@ -20,10 +20,12 @@ export class AdminService {
   }
 
   public addAdmin(admin : Admin): Observable<any>{
+    console.log('Adding Admin:', admin);
     return this.httpClient.post(ADMIN_URL, admin);
   }
 
   public updateAdmin(admin : Admin): Observable<any>{
+    console.log('Updating Admin:', admin);
     return this.httpClient.put(ADMIN_URL, admin);
   }
 
@@ -44,6 +46,14 @@ export class AdminService {
     }
 
     return this.httpClient.get(`${ADMIN_URL}/search`, { params: params });
+  }
+
+  userNameExists(userName: string): Observable<boolean> {
+    return this.httpClient.get<boolean>(`${ADMIN_URL}/username-exists?userName=${userName}`);
+  }
+
+  emailExists(email: string): Observable<boolean> {
+    return this.httpClient.get<boolean>(`${ADMIN_URL}/email-exists?email=${email}`);
   }
 }
 

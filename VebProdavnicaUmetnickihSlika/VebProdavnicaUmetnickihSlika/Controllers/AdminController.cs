@@ -27,15 +27,17 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         private readonly IMapper mapper;
         private readonly ApplicationDBContext context;
         private readonly SieveProcessor sieveProcessor;
+        private readonly UserService _userService;
         //private readonly IService service;
 
-        public AdminController(IAdminRepository adminRepository, LinkGenerator linkGenerator, IMapper mapper, ApplicationDBContext context, SieveProcessor sieveProcessor)
+        public AdminController(IAdminRepository adminRepository, LinkGenerator linkGenerator, IMapper mapper, ApplicationDBContext context, SieveProcessor sieveProcessor, UserService userService)
         {
             this.adminRepository = adminRepository;
             this.linkGenerator = linkGenerator;
             this.mapper = mapper;
             this.context = context;
             this.sieveProcessor = sieveProcessor;
+            this._userService = userService;
             //service;
         }
 
@@ -89,12 +91,27 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
             return Ok(admins);
         }
 
+        [HttpGet("username-exists")]
+        public async Task<ActionResult<bool>> UserNameExists(string userName)
+        {
+            var exists = await _userService.UserNameExistsAsync(userName);
+            return Ok(exists);
+        }
+
+        [HttpGet("email-exists")]
+        public async Task<ActionResult<bool>> EmailExists(string email)
+        {
+            var exists = await _userService.EmailExistsAsync(email);
+            return Ok(exists);
+        }
+
+
         [HttpPost]
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         //[Authorize(Roles = "Admin")]
-        public ActionResult<AdminConfirmationDto> CreateAdmin([FromBody] AdminCreationDto admin)
+        public async Task<ActionResult<AdminConfirmationDto>> CreateAdmin([FromBody] AdminCreationDto admin)
         {
             try
             {
@@ -103,9 +120,14 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                     return BadRequest(ModelState); // Vraćajte 400 Bad Request za validacione greške
                 }
 
-                if (context.Admins.Any(a => a.UserName == admin.UserName) || context.Customers.Any(c => c.UserName == admin.UserName))
+                if (await _userService.UserNameExistsAsync(admin.UserName))
                 {
-                    return BadRequest("Username already exists.");
+                    return BadRequest(new { message = "Username already exists. Please choose another one." });
+                }
+
+                if (await _userService.EmailExistsAsync(admin.Email))
+                {
+                    return BadRequest(new { message = "Email already exists. Please choose another one." });
                 }
 
                 string passwordHash = BCrypt.Net.BCrypt.HashPassword(admin.Password);
@@ -115,14 +137,13 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 AdminConfirmation confirmationAdmin = adminRepository.CreateAdmin(mappedAdmin);
                 adminRepository.SaveChanges();
 
-
                 return Ok(confirmationAdmin);
             }
-            catch
+            catch (Exception ex)
             {
+                Console.WriteLine($"Error during admin creation: {ex.Message}");
                 return StatusCode(StatusCodes.Status500InternalServerError, "Create Error");
             }
-
         }
 
         [HttpPut]
@@ -131,7 +152,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [Authorize(Roles = "Admin")]
-        public ActionResult<AdminDto> UpdateAdmin(AdminUpdateDto admin)
+        public async Task<ActionResult<AdminDto>> UpdateAdmin(AdminUpdateDto admin)
         {
             try
             {
@@ -140,6 +161,17 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
                 {
                     return NotFound();
                 }
+
+                if (await _userService.UserNameExistsAsync(admin.UserName) && oldAdmin.UserName != admin.UserName)
+                {
+                    return BadRequest(new { message = "Username already exists. Please choose another one." });
+                }
+
+                if (await _userService.EmailExistsAsync(admin.Email) && oldAdmin.Email != admin.Email)
+                {
+                    return BadRequest(new { message = "Email already exists. Please choose another one." });
+                }
+
                 Admin adminEntity = mapper.Map<Admin>(admin);
 
                 // Kriptovanje password-a ako je unesen novi password

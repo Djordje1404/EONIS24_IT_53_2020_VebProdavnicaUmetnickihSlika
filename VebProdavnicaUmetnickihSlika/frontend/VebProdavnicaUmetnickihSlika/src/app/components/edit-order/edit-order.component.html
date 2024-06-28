@@ -59,9 +59,15 @@
             <label for="carrier"><strong>Carrier:</strong></label>
             <input type="text" class="form-control" id="carrier" [(ngModel)]="orderHeader.carrier" name="carrier" [readonly]="userRole !== 'Admin'">
           </div>
-          <div class="form-group" >
+          <div class="form-group">
             <label for="phoneNumber"><strong>Phone Number:</strong></label>
-            <input type="text" class="form-control" id="phoneNumber" [(ngModel)]="orderHeader.phoneNumber" name="phoneNumber">
+            <div class="input-group">
+              <select class="form-control" [(ngModel)]="selectedCountryCode" name="countryCode">
+                <option value="">Select Code</option>
+                <option *ngFor="let code of countryCodes" [value]="code">{{ code }}</option>
+              </select>
+              <input type="text" class="form-control" id="phoneNumber" [(ngModel)]="orderHeader.phoneNumber" name="phoneNumber">
+            </div>
           </div>
           <div class="form-group">
             <label for="streetAddress"><strong>Street Address:</strong></label>
@@ -73,14 +79,15 @@
           </div>
           <div class="form-group">
             <label for="state"><strong>State:</strong></label>
-            <input type="text" class="form-control" id="state" [(ngModel)]="orderHeader.state" name="state" [readonly]="userRole !== 'Admin'">
+            <select id="state" class="form-control" [(ngModel)]="orderHeader.state" name="state" [disabled]="userRole !== 'Admin'">
+              <option *ngFor="let state of states" [value]="state">{{ state }}</option>
+            </select>
           </div>
           <div class="form-group">
             <label for="postalCode"><strong>Postal Code:</strong></label>
-            <input type="text" class="form-control" id="postalCode" [(ngModel)]="orderHeader.postalCode" name="postalCode">
+            <input type="text" class="form-control" id="postalCode" [(ngModel)]="orderHeader.postalCode" name="postalCode" pattern="^[0-9]{5}$">
           </div>
           <button type="submit" class="btn btn-primary mt-3">Update</button>
-          
         </form>
       </div>
     </div>
@@ -108,4 +115,3 @@
     </div>
   </div>
 </div>
-
