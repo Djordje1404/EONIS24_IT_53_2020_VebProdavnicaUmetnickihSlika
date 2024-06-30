@@ -37,4 +37,5 @@ export class OrderHeader {
     postalCode!: string;
     customerId!: string;
     adminId!: string;
+    paymentIntentId!: string;
 }

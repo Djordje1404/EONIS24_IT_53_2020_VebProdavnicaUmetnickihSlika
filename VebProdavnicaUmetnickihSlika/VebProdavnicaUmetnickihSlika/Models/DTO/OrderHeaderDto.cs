@@ -31,6 +31,7 @@ namespace VebProdavnicaUmetnickihSlika.Models.DTO
         [Required]
         public string State { get; set; }
         public string PostalCode { get; set; }
+        public string? PaymentIntentId { get; set; }
 
         //public List<OrderDetail>? Details { get; set; }
     }

@@ -27,6 +27,7 @@ namespace VebProdavnicaUmetnickihSlika.Models
         [Sieve(CanFilter = true, CanSort = true)] public PaymentMethodEnum? PaymentMethod { get; set; }
         [Sieve(CanFilter = true, CanSort = true)] public PaymentStatusEnum? PaymentStatus { get; set; }
         [Sieve(CanFilter = true, CanSort = true)] public DateTime PaymentDate { get; set; }
+        public string? PaymentIntentId { get; set; }
         [Sieve(CanFilter = true, CanSort = true)] public string? TrackingNumber { get; set; }
         [Sieve(CanFilter = true, CanSort = true)] public string? Carrier { get; set; }
 

@@ -18,15 +18,45 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
             _context = context;
         }
 
+        [HttpPost("create-payment-intent")]
+        public async Task<IActionResult> CreatePaymentIntent([FromBody] StripePaymentDto paymentDto)
+        {
+            var orderId = paymentDto.OrderDetails.First().OrderId.ToString();
+
+            var options = new PaymentIntentCreateOptions
+            {
+                Amount = paymentDto.Amount * 100,
+                Currency = "usd",
+                PaymentMethodTypes = new List<string> { "card" },
+                Metadata = new Dictionary<string, string>
+        {
+            { "OrderId", orderId }
+        }
+            };
+
+            var service = new PaymentIntentService();
+            var paymentIntent = await service.CreateAsync(options);
+
+            return Ok(new { id = paymentIntent.Id, clientSecret = paymentIntent.ClientSecret });
+        }
+
+
         [HttpPost("process-payment")]
         public async Task<IActionResult> ProcessPayment([FromBody] StripePaymentDto paymentDto)
         {
+            // Pretpostavljamo da svi OrderDetails dele isti OrderId
+            var orderId = paymentDto.OrderDetails.First().OrderId.ToString();
+
             var options = new ChargeCreateOptions
             {
-                Amount = paymentDto.Amount,
+                Amount = paymentDto.Amount * 100,
                 Currency = "usd",
                 Description = "Order Payment",
-                Source = paymentDto.Token
+                Source = paymentDto.Token,
+                Metadata = new Dictionary<string, string>
+                {
+                    { "OrderId", orderId }
+                }
             };
 
             var service = new ChargeService();
@@ -34,57 +64,7 @@ namespace VebProdavnicaUmetnickihSlika.Controllers
 
             if (charge.Status == "succeeded")
             {
-                // Koristimo customerId iz paymentDto
-                var customerId = paymentDto.CustomerId;
-
-                if (string.IsNullOrEmpty(customerId))
-                {
-                    return BadRequest(new { message = "Customer not found." });
-                }
-
-                // Kreiranje OrderHeader
-                var orderHeader = new OrderHeader
-                {
-                    OrderId = Guid.NewGuid(),
-                    AdminId = Guid.Parse("52436E2E-38B0-4F4B-9469-86B6E0F71F56"),
-                    CustomerId = Guid.Parse(customerId),
-                    OrderDate = DateTime.Now,
-                    ShippingDate = DateTime.Now,
-                    OrderTotal = paymentDto.Amount / 100,
-                    OrderStatus = OrderStatusEnum.Approved,
-                    PaymentMethod = PaymentMethodEnum.Card,
-                    PaymentStatus = PaymentStatusEnum.Approved,
-                    PaymentDate = DateTime.Now,
-                    TrackingNumber = null,
-                    Carrier = null,
-                    PhoneNumber = paymentDto.PhoneNumber,
-                    StreetAddress = paymentDto.StreetAddress,
-                    City = paymentDto.City,
-                    State = paymentDto.State,
-                    PostalCode = paymentDto.PostalCode
-                };
-
-                _context.OrderHeaders.Add(orderHeader);
-                await _context.SaveChangesAsync();
-
-                // Kreiranje OrderDetails
-                foreach (var detail in paymentDto.OrderDetails)
-                {
-                    var orderDetail = new OrderDetail
-                    {
-                        OrderDetailId = Guid.NewGuid(),
-                        OrderId = orderHeader.OrderId,
-                        ProductId = detail.ProductId,
-                        Quantity = detail.Quantity,
-                        
-                    };
-
-                    _context.OrderDetails.Add(orderDetail);
-                }
-
-                await _context.SaveChangesAsync();
-
-                return Ok(new { message = "Payment successful and order created.", orderId = orderHeader.OrderId });
+                return Ok(new { message = "Payment successful.", paymentIntentId = paymentDto.PaymentIntentId });
             }
             else
             {

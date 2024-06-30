@@ -72,6 +72,12 @@ export class OrderHeaderService {
     return this.http.put<any>(`${this.apiUrl}/update-status/${orderId}`, { status });
   }
 
+  updateOrderPaymentIntent(orderId: string, paymentIntentId: string): Observable<void> {
+    const url = `http://localhost:7171/api/OrderHeader/${orderId}/UpdatePaymentIntent`;
+    return this.http.put<void>(url, { paymentIntentId });
+  }
+  
+
 
   public getAllOrderHeaders(): Observable<any[]> {
     return this.http.get<any[]>(ORDERHEADER_URL);

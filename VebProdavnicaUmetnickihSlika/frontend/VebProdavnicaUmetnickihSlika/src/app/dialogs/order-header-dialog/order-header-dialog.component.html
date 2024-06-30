@@ -20,6 +20,10 @@
         </mat-select>
     </mat-form-field>
     <mat-form-field>
+        <mat-label>Payment Intent ID</mat-label>
+        <input matInput [(ngModel)]="orderHeader.paymentIntentId">
+    </mat-form-field>
+    <mat-form-field>
         <mat-label>Order Date</mat-label>
         <input matInput [matDatepicker]="orderDatePicker" [(ngModel)]="orderHeader.orderDate">
         <mat-datepicker-toggle matSuffix [for]="orderDatePicker"></mat-datepicker-toggle>

@@ -10,6 +10,8 @@ export class StripePaymentDto {
   state: string;
   postalCode: string;
   customerId: string;
+  paymentIntentId: string;
+  orderId: string;
 
   constructor(
     amount: number,
@@ -20,7 +22,9 @@ export class StripePaymentDto {
     city: string,
     state: string,
     postalCode: string,
-    customerId: string
+    customerId: string,
+    paymentIntentId: string,
+    orderId: string
   ) {
     this.amount = amount;
     this.token = token;
@@ -31,5 +35,7 @@ export class StripePaymentDto {
     this.state = state;
     this.postalCode = postalCode;
     this.customerId = customerId;
+    this.paymentIntentId = paymentIntentId;
+    this.orderId = orderId;
   }
 }

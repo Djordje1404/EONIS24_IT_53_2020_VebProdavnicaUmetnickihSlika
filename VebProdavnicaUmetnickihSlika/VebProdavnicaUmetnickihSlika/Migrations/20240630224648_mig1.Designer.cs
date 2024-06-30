@@ -12,7 +12,7 @@ using VebProdavnicaUmetnickihSlika.Data;
 namespace VebProdavnicaUmetnickihSlika.Migrations
 {
     [DbContext(typeof(ApplicationDBContext))]
-    [Migration("20240610022046_mig1")]
+    [Migration("20240630224648_mig1")]
     partial class mig1
     {
         /// <inheritdoc />
@@ -312,9 +312,9 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
                         {
                             CustomerId = new Guid("90a3b671-6489-4984-b40d-ec38e8c579aa"),
                             City = "Novi Sad",
-                            Email = "milanmilanovic@gmail.com",
-                            FirstName = "Milan",
-                            LastName = "Milanovic",
+                            Email = "stefanstefanovic@gmail.com",
+                            FirstName = "Stefan",
+                            LastName = "Stefanovic",
                             Password = "password2",
                             PhoneNumber = "01112346234",
                             PostalCode = "22000",
@@ -322,7 +322,7 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
                             Salt = "salt2",
                             State = "Serbia",
                             StreetAddress = "Trg Mladenaca 47",
-                            UserName = "MilanMilanovic"
+                            UserName = "StefanStefanovic"
                         });
                 });
 
@@ -392,6 +392,9 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
 
                     b.Property<DateTime>("PaymentDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("PaymentIntentId")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("PaymentMethod")
                         .HasColumnType("int");

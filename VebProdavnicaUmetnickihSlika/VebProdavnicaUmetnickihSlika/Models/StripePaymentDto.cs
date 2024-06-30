@@ -13,6 +13,7 @@ namespace VebProdavnicaUmetnickihSlika.Models
         public string State { get; set; }
         public string PostalCode { get; set; }
         public string CustomerId { get; set; }
+        public string PaymentIntentId { get; set; }
     }
 
 

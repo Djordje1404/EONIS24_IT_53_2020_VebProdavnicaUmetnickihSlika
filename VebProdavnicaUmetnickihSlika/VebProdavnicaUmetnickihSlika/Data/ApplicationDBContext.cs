@@ -227,15 +227,15 @@ namespace VebProdavnicaUmetnickihSlika.Data
                 .HasData(new
                 {
                     CustomerId = Guid.Parse("90a3b671-6489-4984-b40d-ec38e8c579aa"),
-                    FirstName = "Milan",
-                    LastName = "Milanovic",
-                    UserName = "MilanMilanovic",
+                    FirstName = "Stefan",
+                    LastName = "Stefanovic",
+                    UserName = "StefanStefanovic",
                     State = "Serbia",
                     City = "Novi Sad",
                     StreetAddress = "Trg Mladenaca 47",
                     PostalCode = "22000",
                     Role = RoleEnum.Customer,
-                    Email = "milanmilanovic@gmail.com",
+                    Email = "stefanstefanovic@gmail.com",
                     PhoneNumber = "01112346234",
                     Password = "password2",
                     Salt = "salt2"
@@ -260,7 +260,8 @@ namespace VebProdavnicaUmetnickihSlika.Data
                     StreetAddress = "Trg Mladenaca 47",
                     City = "Novi Sad",
                     State = "Serbia",
-                    PostalCode = "22000"
+                    PostalCode = "22000",
+                    PaymentIntentId = (string?)null
 
                 });
             builder.Entity<Product>()

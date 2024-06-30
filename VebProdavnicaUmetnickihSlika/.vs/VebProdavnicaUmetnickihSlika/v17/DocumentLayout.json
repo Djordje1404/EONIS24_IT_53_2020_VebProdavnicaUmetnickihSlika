@@ -3,156 +3,32 @@
   "WorkspaceRootPath": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\controllers\\stripecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\controllers\\stripecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\migrations\\20240630224648_mig1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\migrations\\20240630224648_mig1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\controllers\\webhookcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\controllers\\webhookcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\admin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\admin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\controllers\\customercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\controllers\\customercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\dto\\orderdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\dto\\orderdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\dto\\ordercreationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\dto\\ordercreationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\orderheader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\orderheader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\controllers\\stripecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\controllers\\stripecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\controllers\\orderheadercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\controllers\\orderheadercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\data\\repositories\\orderdetailrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\data\\repositories\\orderdetailrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\data\\repositories\\irepository\\iorderdetailrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\data\\repositories\\irepository\\iorderdetailrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\data\\repositories\\irepository\\iorderheaderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\data\\repositories\\irepository\\iorderheaderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\controllers\\orderdetailcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\controllers\\orderdetailcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\data\\repositories\\orderheaderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\data\\repositories\\orderheaderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\orderstatusenum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\orderstatusenum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Migrations\\20240609111311_mig1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:VebProdavnicaUmetnickihSlika\\Migrations\\20240609111311_mig1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Migrations\\20240609095549_mig1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:VebProdavnicaUmetnickihSlika\\Migrations\\20240609095549_mig1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\dto\\orderstatusupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\dto\\orderstatusupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\dto\\orderdetaildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\dto\\orderdetaildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Migrations\\20240609055608_mig1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:VebProdavnicaUmetnickihSlika\\Migrations\\20240609055608_mig1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\dto\\orderdetailcreationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\dto\\orderdetailcreationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\dto\\orderheadercreationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\dto\\orderheadercreationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\dto\\orderheaderdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\dto\\orderheaderdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\dto\\productconfirmationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\dto\\productconfirmationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\dto\\orderdetailupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\dto\\orderdetailupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\dto\\orderconfirmationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\dto\\orderconfirmationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\dto\\orderheaderconfirmationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\dto\\orderheaderconfirmationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\models\\dto\\orderheaderupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\models\\dto\\orderheaderupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\controllers\\covertypecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\controllers\\covertypecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\controllers\\artperiodcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\controllers\\artperiodcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\controllers\\artistcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\controllers\\artistcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|c:\\users\\djord\\git\\eonis24_it_53_2020_vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\vebprodavnicaumetnickihslika\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C293AC7-095E-4E41-A293-B9B10B0E2920}|VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika.csproj|solutionrelative:vebprodavnicaumetnickihslika\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -161,467 +37,99 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 213,
-          "SelectedChildIndex": 8,
+          "DockedWidth": 262,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "UserService.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\UserService.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\UserService.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\UserService.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\UserService.cs",
-              "ViewState": "AQIAAAEAAAAAAAAAAAAhwBUAAAA6AAAA",
+              "DocumentIndex": 1,
+              "Title": "20240630224648_mig1.cs",
+              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Migrations\\20240630224648_mig1.cs",
+              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Migrations\\20240630224648_mig1.cs",
+              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Migrations\\20240630224648_mig1.cs",
+              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Migrations\\20240630224648_mig1.cs",
+              "ViewState": "AQIAAA0AAAAAAAAAAAAzwAAAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-14T14:42:25.665Z",
+              "WhenOpened": "2024-06-30T22:46:51.408Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "AuthController.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\AuthController.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Controllers\\AuthController.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\AuthController.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Controllers\\AuthController.cs",
-              "ViewState": "AQIAAH0AAAAAAAAAAAAqwMEAAABTAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T16:12:06.532Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "OrderCreationDto.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderCreationDto.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderCreationDto.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderCreationDto.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderCreationDto.cs",
-              "ViewState": "AQIAAAsAAAAAAAAAAAA3wA4AAAAgAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T20:31:47.366Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Program.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Program.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Program.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Program.cs",
-              "ViewState": "AQIAADEAAAAAAAAAAAAAADgAAAAmAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T14:54:50.54Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 4,
               "Title": "OrderHeaderController.cs",
               "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\OrderHeaderController.cs",
               "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Controllers\\OrderHeaderController.cs",
               "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\OrderHeaderController.cs",
               "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Controllers\\OrderHeaderController.cs",
-              "ViewState": "AQIAAHEAAAAAAAAAAAAAACAAAAA/AAAA",
+              "ViewState": "AQIAAKEAAAAAAAAAAAAwwLMAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-09T09:36:44.396Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ApplicationDBContext.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Data\\ApplicationDBContext.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Data\\ApplicationDBContext.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Data\\ApplicationDBContext.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Data\\ApplicationDBContext.cs",
-              "ViewState": "AQIAADkAAAAAAAAAAAAAAEAAAAAsAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-09T11:34:20.681Z",
+              "WhenOpened": "2024-06-29T21:44:24.242Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "CustomerController.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\CustomerController.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Controllers\\CustomerController.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\CustomerController.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Controllers\\CustomerController.cs",
-              "ViewState": "AQIAAKkAAAAAAAAAAAAIwKoAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T12:49:30.124Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Admin.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\Admin.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\Admin.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\Admin.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\Admin.cs",
-              "ViewState": "AQIAAAYAAAAAAAAAAAASwBEAAAAeAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T23:46:22.018Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "StripeController.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\StripeController.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Controllers\\StripeController.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\StripeController.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Controllers\\StripeController.cs",
-              "ViewState": "AQIAACgAAAAAAAAAAAAAADwAAAA9AAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T14:43:27.503Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
               "Title": "OrderController.cs",
               "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\OrderController.cs",
               "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Controllers\\OrderController.cs",
               "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\OrderController.cs",
               "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Controllers\\OrderController.cs",
-              "ViewState": "AQIAAAwAAAAAAAAAAAAAAGAAAAAAAAAA",
+              "ViewState": "AQIAABoAAAAAAAAAAAAAwAAAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-09T19:05:18.072Z"
+              "WhenOpened": "2024-06-29T21:42:41.766Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "OrderHeader.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\OrderHeader.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\OrderHeader.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\OrderHeader.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\OrderHeader.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABsAAABKAAAA",
+              "DocumentIndex": 0,
+              "Title": "ApplicationDBContext.cs",
+              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Data\\ApplicationDBContext.cs",
+              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Data\\ApplicationDBContext.cs",
+              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Data\\ApplicationDBContext.cs",
+              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Data\\ApplicationDBContext.cs",
+              "ViewState": "AQIAAEwBAAAAAAAAAAAmwGEBAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T20:28:18.372Z"
+              "WhenOpened": "2024-06-29T18:10:02.698Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "AdminController.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\AdminController.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Controllers\\AdminController.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\AdminController.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Controllers\\AdminController.cs",
-              "ViewState": "AQIAAJoAAAAAAAAAAAApwKQAAAA6AAAA",
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Program.cs",
+              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Program.cs",
+              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Program.cs",
+              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Program.cs",
+              "ViewState": "AQIAAFYAAAAAAAAAAADwv3MAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T20:38:55.713Z"
+              "WhenOpened": "2024-06-29T17:27:44.319Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "WebhookController.cs",
+              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\WebhookController.cs",
+              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Controllers\\WebhookController.cs",
+              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\WebhookController.cs",
+              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Controllers\\WebhookController.cs",
+              "ViewState": "AQIAAGEAAAAAAAAAAAAewHIAAAAIAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-06-29T17:26:57.31Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "Customer.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\Customer.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\Customer.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\Customer.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\Customer.cs",
-              "ViewState": "AQIAAAYAAAAAAAAAAAASwBEAAAAeAAAA",
+              "Title": "StripeController.cs",
+              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\StripeController.cs",
+              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Controllers\\StripeController.cs",
+              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\StripeController.cs",
+              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Controllers\\StripeController.cs",
+              "ViewState": "AQIAABUAAAAAAAAAAAAUwDEAAAAxAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-27T20:41:27.396Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "OrderDto.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderDto.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderDto.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderDto.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderDto.cs",
-              "ViewState": "AQIAAA8AAAAAAAAAAAA7wBMAAAAgAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T20:31:20.823Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "IOrderDetailRepository.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Data\\Repositories\\IRepository\\IOrderDetailRepository.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Data\\Repositories\\IRepository\\IOrderDetailRepository.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Data\\Repositories\\IRepository\\IOrderDetailRepository.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Data\\Repositories\\IRepository\\IOrderDetailRepository.cs",
-              "ViewState": "AQIAAAQAAAAAAAAAAAAMwAsAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-09T19:34:42.528Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "IOrderHeaderRepository.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Data\\Repositories\\IRepository\\IOrderHeaderRepository.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Data\\Repositories\\IRepository\\IOrderHeaderRepository.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Data\\Repositories\\IRepository\\IOrderHeaderRepository.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Data\\Repositories\\IRepository\\IOrderHeaderRepository.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABAAAAByAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-09T09:45:14.123Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "OrderDetailController.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\OrderDetailController.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Controllers\\OrderDetailController.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\OrderDetailController.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Controllers\\OrderDetailController.cs",
-              "ViewState": "AQIAABkAAAAAAAAAAAAtwF4AAABeAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T12:50:42.22Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "OrderDetailCreationDto.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderDetailCreationDto.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderDetailCreationDto.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderDetailCreationDto.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderDetailCreationDto.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-09T03:02:51.57Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "OrderDetailRepository.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Data\\Repositories\\OrderDetailRepository.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Data\\Repositories\\OrderDetailRepository.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Data\\Repositories\\OrderDetailRepository.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Data\\Repositories\\OrderDetailRepository.cs",
-              "ViewState": "AQIAABoAAAAAAAAAAAAiwGQAAAAGAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-09T05:22:21.072Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "OrderHeaderRepository.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Data\\Repositories\\OrderHeaderRepository.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Data\\Repositories\\OrderHeaderRepository.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Data\\Repositories\\OrderHeaderRepository.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Data\\Repositories\\OrderHeaderRepository.cs",
-              "ViewState": "AQIAAB8AAAAAAAAAAAAAACcAAABBAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-09T05:22:48.992Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "20240609055608_mig1.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Migrations\\20240609055608_mig1.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Migrations\\20240609055608_mig1.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Migrations\\20240609055608_mig1.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Migrations\\20240609055608_mig1.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-09T05:56:08.952Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "20240609111311_mig1.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Migrations\\20240609111311_mig1.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Migrations\\20240609111311_mig1.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Migrations\\20240609111311_mig1.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Migrations\\20240609111311_mig1.cs",
-              "ViewState": "AQIAAAMAAAAAAAAAAAAAAAAAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-09T11:13:12.01Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "OrderStatusEnum.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\OrderStatusEnum.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\OrderStatusEnum.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\OrderStatusEnum.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\OrderStatusEnum.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAIAAAAfAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-09T06:05:37.044Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "OrderStatusUpdateDto.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderStatusUpdateDto.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderStatusUpdateDto.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderStatusUpdateDto.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderStatusUpdateDto.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAUAAAAFAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-09T09:43:16.915Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "20240609095549_mig1.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Migrations\\20240609095549_mig1.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Migrations\\20240609095549_mig1.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Migrations\\20240609095549_mig1.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Migrations\\20240609095549_mig1.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-09T09:55:49.217Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\appsettings.json",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\appsettings.json",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\appsettings.json",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\appsettings.json",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA0AAAAfAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2024-06-08T15:07:47.306Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "OrderDetailDto.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderDetailDto.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderDetailDto.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderDetailDto.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderDetailDto.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAuwAYAAAAfAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T15:29:21.582Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "OrderHeaderDto.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderHeaderDto.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderHeaderDto.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderHeaderDto.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderHeaderDto.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-09T05:23:35.654Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "OrderHeaderCreationDto.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderHeaderCreationDto.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderHeaderCreationDto.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderHeaderCreationDto.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderHeaderCreationDto.cs",
-              "ViewState": "AQIAAA4AAAAAAAAAAAA9wBkAAAAuAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T20:30:51.024Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "ProductConfirmationDto.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\ProductConfirmationDto.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\ProductConfirmationDto.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\ProductConfirmationDto.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\ProductConfirmationDto.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T20:31:13.838Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 30,
-              "Title": "OrderDetailUpdateDto.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderDetailUpdateDto.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderDetailUpdateDto.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderDetailUpdateDto.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderDetailUpdateDto.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T20:31:37.267Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 31,
-              "Title": "OrderConfirmationDto.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderConfirmationDto.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderConfirmationDto.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderConfirmationDto.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderConfirmationDto.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T20:31:56.783Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 33,
-              "Title": "OrderHeaderUpdateDto.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderHeaderUpdateDto.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderHeaderUpdateDto.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderHeaderUpdateDto.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderHeaderUpdateDto.cs",
-              "ViewState": "AQIAABAAAAAAAAAAAAA/wBsAAAAuAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T20:31:06.409Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 32,
-              "Title": "OrderHeaderConfirmationDto.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderHeaderConfirmationDto.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderHeaderConfirmationDto.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderHeaderConfirmationDto.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Models\\DTO\\OrderHeaderConfirmationDto.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAgAAAA5AAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T20:30:46.626Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 34,
-              "Title": "CoverTypeController.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\CoverTypeController.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Controllers\\CoverTypeController.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\CoverTypeController.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Controllers\\CoverTypeController.cs",
-              "ViewState": "AQIAACUAAAAAAAAAAAAQwDgAAAA3AAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T12:48:47.265Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 35,
-              "Title": "ProductController.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\ProductController.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Controllers\\ProductController.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\ProductController.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Controllers\\ProductController.cs",
-              "ViewState": "AQIAACgAAAAAAAAAAAAQwDoAAABCAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T12:50:51.018Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 36,
-              "Title": "ArtPeriodController.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\ArtPeriodController.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Controllers\\ArtPeriodController.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\ArtPeriodController.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Controllers\\ArtPeriodController.cs",
-              "ViewState": "AQIAAI4AAAAAAAAAAAAwwIkAAAAIAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T12:47:56.721Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 37,
-              "Title": "ArtistController.cs",
-              "DocumentMoniker": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\ArtistController.cs",
-              "RelativeDocumentMoniker": "VebProdavnicaUmetnickihSlika\\Controllers\\ArtistController.cs",
-              "ToolTip": "C:\\Users\\djord\\git\\EONIS24_IT_53_2020_VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\VebProdavnicaUmetnickihSlika\\Controllers\\ArtistController.cs",
-              "RelativeToolTip": "VebProdavnicaUmetnickihSlika\\Controllers\\ArtistController.cs",
-              "ViewState": "AQIAACwAAAAAAAAAAAAQwCcAAAAIAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-06-08T12:47:39.097Z"
+              "WhenOpened": "2024-06-29T16:00:05.471Z",
+              "EditorCaption": ""
             }
           ]
         }

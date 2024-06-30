@@ -160,6 +160,7 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
                     PaymentMethod = table.Column<int>(type: "int", nullable: true),
                     PaymentStatus = table.Column<int>(type: "int", nullable: true),
                     PaymentDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    PaymentIntentId = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     TrackingNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Carrier = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -251,12 +252,12 @@ namespace VebProdavnicaUmetnickihSlika.Migrations
             migrationBuilder.InsertData(
                 table: "Customers",
                 columns: new[] { "CustomerId", "City", "Email", "FirstName", "LastName", "Password", "PhoneNumber", "PostalCode", "Role", "Salt", "State", "StreetAddress", "UserName" },
-                values: new object[] { new Guid("90a3b671-6489-4984-b40d-ec38e8c579aa"), "Novi Sad", "milanmilanovic@gmail.com", "Milan", "Milanovic", "password2", "01112346234", "22000", 1, "salt2", "Serbia", "Trg Mladenaca 47", "MilanMilanovic" });
+                values: new object[] { new Guid("90a3b671-6489-4984-b40d-ec38e8c579aa"), "Novi Sad", "stefanstefanovic@gmail.com", "Stefan", "Stefanovic", "password2", "01112346234", "22000", 1, "salt2", "Serbia", "Trg Mladenaca 47", "StefanStefanovic" });
 
             migrationBuilder.InsertData(
                 table: "OrderHeaders",
-                columns: new[] { "OrderId", "AdminId", "Carrier", "City", "CustomerId", "OrderDate", "OrderStatus", "OrderTotal", "PaymentDate", "PaymentMethod", "PaymentStatus", "PhoneNumber", "PostalCode", "ShippingDate", "State", "StreetAddress", "TrackingNumber" },
-                values: new object[] { new Guid("dda25e9a-8d2f-4b1b-99ff-8b1454b6f455"), new Guid("52436e2e-38b0-4f4b-9469-86b6e0f71f56"), "DHL Express", "Novi Sad", new Guid("90a3b671-6489-4984-b40d-ec38e8c579aa"), new DateTime(2024, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified), 3, 62000m, new DateTime(2024, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified), 1, 1, "01112346234", "22000", new DateTime(2024, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified), "Serbia", "Trg Mladenaca 47", "DHLEXP123456" });
+                columns: new[] { "OrderId", "AdminId", "Carrier", "City", "CustomerId", "OrderDate", "OrderStatus", "OrderTotal", "PaymentDate", "PaymentIntentId", "PaymentMethod", "PaymentStatus", "PhoneNumber", "PostalCode", "ShippingDate", "State", "StreetAddress", "TrackingNumber" },
+                values: new object[] { new Guid("dda25e9a-8d2f-4b1b-99ff-8b1454b6f455"), new Guid("52436e2e-38b0-4f4b-9469-86b6e0f71f56"), "DHL Express", "Novi Sad", new Guid("90a3b671-6489-4984-b40d-ec38e8c579aa"), new DateTime(2024, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified), 3, 62000m, new DateTime(2024, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, 1, "01112346234", "22000", new DateTime(2024, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified), "Serbia", "Trg Mladenaca 47", "DHLEXP123456" });
 
             migrationBuilder.InsertData(
                 table: "Products",

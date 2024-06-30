@@ -15,4 +15,9 @@ export class StripeService {
   processPayment(paymentData: StripePaymentDto): Observable<any> {
     return this.http.post<any>(`${this.baseUrl}/process-payment`, paymentData);
   }
+
+  createPaymentIntent(paymentData: StripePaymentDto): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl}/create-payment-intent`, paymentData);
+  }
+
 }
